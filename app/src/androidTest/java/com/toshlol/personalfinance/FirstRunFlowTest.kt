@@ -195,9 +195,11 @@ class FirstRunFlowTest {
 
     private fun assertCurrentNavigationArea(): Unit {
         if (composeRule.onAllNodesWithTag("tab-Overview").fetchSemanticsNodes().isEmpty()) {
-            composeRule.onNodeWithTag("current-area").assert(
-                SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Current tab"),
+            composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+            composeRule.onNodeWithTag("drawer-Overview").assert(
+                SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Current section"),
             )
+            composeRule.onNodeWithTag("drawer-Overview").performClick()
         } else {
             composeRule.onNodeWithTag("tab-Overview").assert(
                 SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Current tab"),

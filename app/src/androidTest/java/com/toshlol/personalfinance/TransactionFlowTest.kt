@@ -27,6 +27,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -133,6 +134,132 @@ class TransactionFlowTest {
     @Before
     fun selectCashForOverview() {
         ui.selectOverviewAccount("Cash")
+    }
+
+    @Test
+    fun navigateReferenceShellAndBottomActions(): Unit {
+        composeRule.onAllNodesWithTag("tab-Overview").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("tab-Expenses").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("tab-Income").assertCountEquals(0)
+        verifyReferenceDrawerDestinations()
+        listOf("Overview", "Expenses", "Incomes").forEach { area ->
+            navigateTo(area)
+            if (area == "Overview") saveEvidenceScreenshot("ui-reference-refresh-01", "overview-normal.png")
+            verifyBottomActions()
+        }
+        navigateTo("Categories & Tags")
+        ui.showText("Category name", "category-tag-list")
+        closeClassificationManagement()
+        navigateTo("Budgets")
+        ui.showText("Monthly expense limits")
+        navigateTo("Accounts")
+        ui.showText("Add Account")
+        navigateTo("Settings")
+        ui.showText("Currency: EUR")
+    }
+
+    private fun verifyReferenceDrawerDestinations(): Unit {
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        listOf("Overview", "Expenses", "Incomes", "Budgets", "Categories & Tags", "Accounts", "Settings").forEach { destination ->
+            composeRule.onNodeWithTag("drawer-$destination").assertIsDisplayed()
+        }
+        composeRule.onNodeWithTag("drawer-Overview").assertIsDisplayed()
+        saveEvidenceScreenshot("ui-reference-refresh-01", "drawer-normal.png")
+        composeRule.onAllNodesWithTag("drawer-Export").assertCountEquals(0)
+        composeRule.onNodeWithTag("drawer-Settings").performClick()
+    }
+
+    private fun verifyBottomActions(): Unit {
+        listOf("Add expense", "Add income").forEach { action ->
+            ui.clickText(action)
+            val direction: String = if (action == "Add expense") "EXPENSE" else "INCOME"
+            composeRule.onNodeWithTag("transaction-direction-$direction").assertIsSelected()
+            ui.clickText("Cancel")
+        }
+        ui.clickText("Transfer money")
+        ui.showText("New Transfer")
+        ui.clickText("Cancel")
+    }
+
+    @Test
+    fun preserveSelectedMonthFinanceAndTransferRules(): Unit {
+        ui.showText("CLOSING BALANCE")
+        assertOverviewSummaryValue("EUR 80.00")
+        assertOverviewSummaryValue("30.00")
+        assertOverviewSummaryValue("10.00")
+        assertOverviewSummaryValue("20.00")
+        ui.showText("Transfer · EUR 40.00")
+        assertOverviewSectionsAppearInReferenceOrder()
+    }
+
+    private fun seedOverviewTransferFixture(): Unit {
+        val context: Context = getApplicationContext()
+        runBlocking {
+            val fixtures: FinanceTestFixtures = FinanceTestFixtures(AppDatabase.getInstance(context))
+            val accounts: List<Account> = fixtures.accounts.loadSetup().accounts
+            val cash: Account = accounts.single { it.name == "Cash" }
+            val savings: Account = fixtures.createAdditionalAccount("Savings")
+            val today: LocalDate = LocalDate.now()
+            fixtures.accounts.saveAccount(cash.id, cash.name, 10_000L, today.toEpochDay())
+            fixtures.accounts.saveAccount(savings.id, savings.name, 0L, today.toEpochDay())
+            fixtures.transactions.save(
+                TransactionDraft(
+                    accountId = cash.id,
+                    amountMinor = 3_000L,
+                    direction = TransactionDirection.INCOME,
+                    date = today.toEpochDay(),
+                    note = "Pay",
+                ),
+            )
+            fixtures.transactions.save(
+                TransactionDraft(
+                    accountId = cash.id,
+                    amountMinor = 1_000L,
+                    direction = TransactionDirection.EXPENSE,
+                    date = today.toEpochDay(),
+                    note = "Meal",
+                ),
+            )
+            RoomTransferRepository(AppDatabase.getInstance(context)).save(
+                TransferDraft(
+                    sourceAccountId = cash.id,
+                    destinationAccountId = savings.id,
+                    amountMinor = 4_000L,
+                    date = today.toEpochDay(),
+                ),
+            )
+            RoomRecurringBudgetRepository(AppDatabase.getInstance(context)).save(
+                RecurringBudgetDraft(null, "Household", 50_000L, setOf(cash.id)),
+                YearMonth.now(),
+            )
+        }
+    }
+
+    private fun assertOverviewSectionsAppearInReferenceOrder(): Unit {
+        val accountPosition: Float =
+            composeRule
+                .onNodeWithTag("overview-accounts-heading")
+                .fetchSemanticsNode()
+                .boundsInRoot.top
+        val budgetPosition: Float =
+            composeRule
+                .onNodeWithTag("overview-budget-heading")
+                .fetchSemanticsNode()
+                .boundsInRoot.top
+        val activityPosition: Float =
+            composeRule
+                .onNodeWithTag("overview-recent-activity-heading")
+                .performScrollTo()
+                .fetchSemanticsNode()
+                .boundsInRoot.top
+        assertTrue("Account cards precede Budget progress", accountPosition < budgetPosition)
+        assertTrue("Budget progress precedes recent activity", budgetPosition < activityPosition)
+    }
+
+    private fun assertOverviewSummaryValue(value: String): Unit {
+        composeRule
+            .onNode(hasText(value) and hasAnyAncestor(hasTestTag("overview-summary")), useUnmergedTree = true)
+            .assertIsDisplayed()
     }
 
     @Test
@@ -961,7 +1088,7 @@ class TransactionFlowTest {
     private fun showPreviousMonthBudget(fixture: ClassificationJourneyFixture): Unit {
         navigateTo("Overview")
         composeRule.onNodeWithTag("previous-month").performScrollTo().performClick()
-        composeRule.onNodeWithTag("open-budgets").performScrollTo().performClick()
+        navigateTo("Budgets")
         ui.showText(fixture.budgetName)
         navigateTo("Expenses")
         ui.showText(fixture.monthLabel)
@@ -1180,7 +1307,7 @@ class TransactionFlowTest {
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun createMonthFilterBudgetWithFoodAndLunch(): Unit {
-        composeRule.onNodeWithTag("open-budgets").performClick()
+        navigateTo("Budgets")
         ui.enterText("Budget name", "Household")
         ui.enterText("Monthly limit (EUR)", "20.00")
         composeRule.onNodeWithTag("budget-account-${accountId("Cash")}").performScrollTo().performClick()
@@ -1284,7 +1411,7 @@ class TransactionFlowTest {
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun createFoodBudgetWithLunchRestriction(): Unit {
-        composeRule.onNodeWithTag("open-budgets").performClick()
+        navigateTo("Budgets")
         ui.enterText("Budget name", "Household")
         ui.enterText("Monthly limit (EUR)", "100.00")
         composeRule.onNodeWithTag("budget-account-${accountId("Cash")}").performScrollTo().performClick()
@@ -1443,9 +1570,14 @@ class TransactionFlowTest {
     }
 
     private fun navigateTo(area: String) {
-        val navigationTag: String = "drawer-$area"
+        val navigationArea: String = if (area == "Income") "Incomes" else area
+        val navigationTag: String = "drawer-$navigationArea"
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag(navigationTag).performClick()
+        if (area == "Categories & Tags") {
+            ui.showText("Category name", "category-tag-list")
+            return
+        }
         composeRule.waitUntil(15_000) {
             runCatching {
                 composeRule
@@ -1460,7 +1592,7 @@ class TransactionFlowTest {
         val screenText: String =
             when (area) {
                 "Expenses" -> "Add expense"
-                "Income" -> "Add income"
+                "Income", "Incomes" -> "Add income"
                 "Accounts" -> "Balance · EUR 0.00"
                 "Budgets" -> "Monthly expense limits"
                 else -> "Currency: EUR"
@@ -1793,6 +1925,10 @@ class TransactionFlowTest {
 
     private inner class SeedLedgerRule : TestWatcher() {
         override fun starting(description: Description) {
+            if (description.methodName == "preserveSelectedMonthFinanceAndTransferRules") {
+                seedOverviewTransferFixture()
+                return
+            }
             if (description.methodName == "accountManagementWrapsArchiveActionAndKeepsArchivedHistoryReadOnly") {
                 seedArchivedReserveHistory()
                 return

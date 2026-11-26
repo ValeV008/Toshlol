@@ -45,7 +45,6 @@ class BackupImportUiTest {
         const val BACKUP_DOCUMENT_NAME_TIMESTAMP_MODULUS: Long = 100_000L
         const val DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS: Long = 10_000L
         const val DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS: Long = 2_000L
-        const val FINANCE_APPLICATION_PACKAGE_NAME: String = "com.toshlol.finance"
     }
 
     private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity> = createAndroidComposeRule()
@@ -127,7 +126,6 @@ class BackupImportUiTest {
         composeRule.onNodeWithText("Choose Backup").performClick()
         assertDocumentPickerOpen(device, "Confirmed Overwrite did not open the Android document picker")
         selectBackupFromDownloads(device)
-        returnFromBackupPicker(device)
         waitForBackupStatus("Backup overwrite completed successfully.", substring = true)
     }
 
@@ -139,10 +137,19 @@ class BackupImportUiTest {
         val downloadsLocation: UiObject2? = device.wait(Until.findObject(By.text("Downloads")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Downloads was not available in Android Documents", downloadsLocation != null)
         downloadsLocation!!.click()
-        device.pressBack()
+        val rootsDrawerClosed: Boolean =
+            device.wait(
+                Until.gone(By.text("Open from")),
+                DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS,
+            )
+        if (!rootsDrawerClosed) device.pressBack()
         assertTrue(
             "Android document picker navigation drawer did not close",
             device.wait(Until.gone(By.text("Open from")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS),
+        )
+        assertTrue(
+            "Android document picker closed while selecting Downloads",
+            device.wait(Until.hasObject(By.pkg("com.android.documentsui")), DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS),
         )
         val backupDocument: UiObject2? = device.wait(Until.findObject(By.text(backupDocumentName)), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Replacement Backup was not visible in Android Documents", backupDocument != null)
@@ -248,7 +255,8 @@ class BackupImportUiTest {
         ui.showOverview()
         val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
-        composeRule.onNodeWithTag("drawer-Export").performClick()
+        composeRule.onNodeWithTag("drawer-Settings").performClick()
+        composeRule.onNodeWithText("Export Backup").performScrollTo().performClick()
         assertTrue(
             "Android document picker did not open for the Export destination",
             device.wait(Until.hasObject(By.pkg("com.android.documentsui")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS),
@@ -257,7 +265,7 @@ class BackupImportUiTest {
         composeRule.waitUntil(15_000) {
             composeRule.onAllNodesWithTag("backup-status").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("settings-title").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings-title").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Backup export canceled.").assertIsDisplayed()
         composeRule.onNodeWithText("Currency: EUR").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Account: Cash").performScrollTo().assertIsDisplayed()
@@ -349,28 +357,5 @@ class BackupImportUiTest {
         context.contentResolver.openOutputStream(destination).use { output ->
             requireNotNull(output).write(FinanceBackupCodec.encode(backup).toByteArray())
         }
-    }
-
-    @Suppress("ktlint:standard:no-unit-return")
-    private fun returnFromBackupPicker(device: UiDevice): Unit {
-        val returnedToApp: Boolean =
-            device.wait(
-                Until.hasObject(By.pkg(FINANCE_APPLICATION_PACKAGE_NAME)),
-                DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS,
-            )
-        if (!returnedToApp) {
-            val openButton: UiObject2? =
-                device.wait(
-                    Until.findObject(By.text("Open")),
-                    DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS,
-                )
-            if (openButton != null) {
-                openButton.click()
-            }
-        }
-        assertTrue(
-            "Choosing the backup did not return to the app",
-            device.wait(Until.hasObject(By.pkg(FINANCE_APPLICATION_PACKAGE_NAME)), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS),
-        )
     }
 }

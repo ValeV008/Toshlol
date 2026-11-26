@@ -92,7 +92,7 @@ class IntegratedAndroid10Test {
         ui.clickText("Income · EUR 30.00")
         ui.enterText("Note (optional)", "Wages edited", "transaction-form")
         ui.clickText("Save")
-        navigateTo("Income")
+        navigateTo("Incomes")
         ui.showText("Wages edited", substring = true)
         ui.showText("EUR 30.00")
     }
@@ -137,7 +137,7 @@ class IntegratedAndroid10Test {
         ui.showText("-EUR 6.00 · Transfer out")
         ui.showText("EUR 12.00")
         capture("transfer-expenses-paired.png")
-        navigateTo("Income")
+        navigateTo("Incomes")
         ui.showText("+EUR 6.00 · Transfer in")
         ui.showText("EUR 30.00")
         capture("transfer-income-paired.png")
@@ -218,7 +218,7 @@ class IntegratedAndroid10Test {
         navigateTo("Expenses")
         ui.showText("EUR 0.00")
         ui.showText("No Expenses activity for this month and Account selection.")
-        navigateTo("Income")
+        navigateTo("Incomes")
         ui.showText("EUR 0.00")
         ui.showText("No Income activity for this month and Account selection.")
         navigateTo("Overview")
@@ -264,7 +264,8 @@ class IntegratedAndroid10Test {
 
     private fun completeAndCancelPickerFlows(device: UiDevice): Unit {
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
-        composeRule.onNodeWithTag("drawer-Export").performClick()
+        composeRule.onNodeWithTag("drawer-Settings").performClick()
+        composeRule.onNodeWithText("Export Backup").performScrollTo().performClick()
         assertTrue(device.wait(Until.hasObject(By.pkg("com.android.documentsui")), 10_000L))
         saveExportInDownloads(device)
         ui.showText("Backup exported successfully.")

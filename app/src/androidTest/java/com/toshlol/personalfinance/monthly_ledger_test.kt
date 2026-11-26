@@ -60,7 +60,8 @@ class MonthlyLedgerTest {
         }
         saveEvidenceScreenshot("navigation-drawer")
         composeRule.onNodeWithTag("drawer-Overview").performClick()
-        composeRule.onNodeWithTag("tab-Expenses").performClick()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Expenses").performClick()
         composeRule.waitUntil(15_000L) {
             composeRule.onAllNodesWithText("EUR 5.00").fetchSemanticsNodes().size == 1
         }
@@ -73,7 +74,8 @@ class MonthlyLedgerTest {
         composeRule.onAllNodesWithText("-EUR 3.00 · Transfer out").assertCountEquals(0)
         composeRule.onNodeWithText("Category: Food").performClick()
         composeRule.onNodeWithText("All Category").performClick()
-        composeRule.onNodeWithTag("tab-Income").performClick()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Incomes").performClick()
         composeRule.waitUntil(15_000L) {
             composeRule.onAllNodesWithText("EUR 7.00").fetchSemanticsNodes().size == 1
         }
@@ -91,7 +93,8 @@ class MonthlyLedgerTest {
         composeRule.onNodeWithText("Close").performClick()
         ui.showText("No Income activity for this month and Account selection.")
         saveEvidenceScreenshot("empty-income")
-        composeRule.onNodeWithTag("tab-Expenses").performClick()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Expenses").performClick()
         ui.showText("EUR 5.00")
         ui.showText("-EUR 3.00 · Transfer out")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()

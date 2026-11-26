@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,9 +39,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -58,7 +60,7 @@ import com.toshlol.personalfinance.ui.viewmodel.FirstRunUiState
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
 import kotlinx.coroutines.launch
 
-private const val LARGE_FONT_SCALE: Float = 1.2f
+private val NavigationBlue: Color = Color(0xFF2878B8)
 
 data class LedgerNavigationActions(
     val selectArea: (String) -> Unit = {},
@@ -187,34 +189,51 @@ fun PersonalFinanceApp(
         drawerContent = {
             ModalDrawerSheet {
                 if (uiState.isSetupComplete) {
-                    Text("Navigate", Modifier.padding(20.dp), style = androidx.compose.material3.MaterialTheme.typography.titleLarge)
-                    listOf(
-                        "Overview",
-                        "Expenses",
-                        "Income",
-                        "Accounts",
-                        "Categories & Tags",
-                        "Budgets",
-                        "Export",
-                        "Settings",
-                    ).forEach { destination ->
+                    Column(Modifier.fillMaxSize()) {
+                        Text("Navigate", Modifier.padding(20.dp), style = MaterialTheme.typography.titleLarge)
+                        listOf("Overview", "Expenses", "Incomes", "Budgets", "Categories & Tags", "Accounts").forEach { destination ->
+                            TextButton(
+                                onClick = {
+                                    coroutineScope.launch { drawerState.close() }
+                                    when (destination) {
+                                        "Categories & Tags" -> actions.organizer.open()
+                                        "Incomes" -> actions.navigation.selectArea("Income")
+                                        else -> actions.navigation.selectArea(destination)
+                                    }
+                                },
+                                modifier =
+                                    Modifier.fillMaxWidth().testTag("drawer-$destination").semantics {
+                                        val selectedArea: String =
+                                            if (transactionsState.selectedArea ==
+                                                "Income"
+                                            ) {
+                                                "Incomes"
+                                            } else {
+                                                transactionsState.selectedArea
+                                            }
+                                        val isSelected: Boolean =
+                                            if (destination ==
+                                                "Categories & Tags"
+                                            ) {
+                                                transactionsState.isOrganizerVisible
+                                            } else {
+                                                selectedArea == destination
+                                            }
+                                        stateDescription = if (isSelected) "Current section" else "Section"
+                                    },
+                            ) { Text(destination, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) }
+                        }
+                        Spacer(Modifier.weight(1f))
                         TextButton(
                             onClick = {
                                 coroutineScope.launch { drawerState.close() }
-                                when (destination) {
-                                    "Categories & Tags" -> actions.organizer.open()
-                                    "Export" -> {
-                                        actions.navigation.selectArea("Settings")
-                                        actions.exportBackup()
-                                    }
-                                    else -> actions.navigation.selectArea(destination)
-                                }
+                                actions.navigation.selectArea("Settings")
                             },
                             modifier =
-                                Modifier.fillMaxWidth().testTag("drawer-$destination").semantics {
-                                    stateDescription = if (transactionsState.selectedArea == destination) "Current section" else "Section"
+                                Modifier.fillMaxWidth().testTag("drawer-Settings").semantics {
+                                    stateDescription = if (transactionsState.selectedArea == "Settings") "Current section" else "Section"
                                 },
-                        ) { Text(destination, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) }
+                        ) { Text("Settings", modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) }
                     }
                 }
             }
@@ -223,6 +242,7 @@ fun PersonalFinanceApp(
         Surface(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             Column(modifier = Modifier.fillMaxSize()) {
                 if (uiState.isSetupComplete &&
+                    transactionsState.selectedArea != "Overview" &&
                     transactionsState.isLoaded &&
                     transactionsState.accountHistoryAccountId == null &&
                     !transactionsState.isOrganizerVisible
@@ -230,7 +250,6 @@ fun PersonalFinanceApp(
                     ShowPersonalFinanceTopNavigation(
                         transactionsState.selectedArea,
                         onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
-                        onAreaSelected = actions.navigation.selectArea,
                     )
                 }
                 BackupStatusNotice(actions.backupStatus)
@@ -348,14 +367,13 @@ fun PersonalFinanceApp(
                                         create = actions.transactions.create,
                                         edit = actions.transactions.edit,
                                         delete = actions.transactions.delete,
-                                        openOrganizer = actions.organizer.open,
-                                        openBudgets = actions.budgets.open,
                                         createTransfer = actions.transfers.create,
                                         editTransfer = actions.transfers.edit,
                                         openAccountHistory = actions.accountHistory.open,
                                         monthChanged = actions.navigation.monthChanged,
                                         overviewAccountToggled = actions.navigation.overviewAccountToggled,
                                         accountDrawerChanged = actions.navigation.accountDrawerChanged,
+                                        openNavigationDrawer = { coroutineScope.launch { drawerState.open() } },
                                     ),
                             )
                         else ->
@@ -415,43 +433,26 @@ internal data class SettingsActions(
 internal fun ShowPersonalFinanceTopNavigation(
     selectedArea: String,
     onOpenDrawer: () -> Unit,
-    onAreaSelected: (String) -> Unit,
 ): Unit {
-    val useLargeFontNavigation: Boolean = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
+    val areaLabel: String = if (selectedArea == "Income") "Incomes" else selectedArea
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+        Modifier.fillMaxWidth().background(NavigationBlue).padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TextButton(onClick = onOpenDrawer, modifier = Modifier.heightIn(min = 48.dp).testTag("open-navigation-drawer")) {
-            Text("Menu")
-        }
-        if (selectedArea in setOf("Overview", "Expenses", "Income")) {
-            if (useLargeFontNavigation) {
-                Text(
-                    selectedArea,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 2,
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .padding(horizontal = 12.dp)
-                            .semantics {
-                                stateDescription = "Current tab"
-                            }.testTag("current-area"),
-                )
-            } else {
-                listOf("Overview", "Expenses", "Income").forEach { area ->
-                    TextButton(
-                        onClick = { onAreaSelected(area) },
-                        modifier =
-                            Modifier.weight(1f).heightIn(min = 48.dp).testTag("tab-$area").semantics {
-                                stateDescription = if (selectedArea == area) "Current tab" else "Tab"
-                            },
-                    ) { Text(area, maxLines = 1, softWrap = false) }
-                }
-            }
-        }
+        TextButton(
+            onClick = onOpenDrawer,
+            modifier =
+                Modifier.heightIn(min = 48.dp).testTag("open-navigation-drawer").semantics {
+                    contentDescription = "Open navigation drawer"
+                },
+        ) { Text("☰", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+        Text(
+            areaLabel,
+            color = Color.White,
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.testTag("current-area").semantics { stateDescription = "Current section" },
+        )
     }
 }
 

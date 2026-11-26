@@ -14,11 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,6 +50,7 @@ import java.time.YearMonth
 import java.util.Currency
 
 private val Charcoal: Color = Color(0xFF292B2F)
+private val OverviewBlue: Color = Color(0xFF2878B8)
 private val OverviewYellow: Color = Color(0xFFFFD23F)
 private val PageGray: Color = Color(0xFFF1F2F4)
 private val IncomeGreen: Color = Color(0xFF24834A)
@@ -65,14 +65,13 @@ data class OverviewScreenActions(
     val create: (TransactionDirection) -> Unit,
     val edit: (FinanceTransaction) -> Unit,
     val delete: (String) -> Unit,
-    val openOrganizer: () -> Unit,
-    val openBudgets: () -> Unit,
     val createTransfer: () -> Unit,
     val editTransfer: (FinanceTransfer) -> Unit,
     val openAccountHistory: (String) -> Unit,
     val monthChanged: (String) -> Unit,
     val overviewAccountToggled: (String) -> Unit,
     val accountDrawerChanged: (Boolean) -> Unit,
+    val openNavigationDrawer: () -> Unit = {},
 )
 
 private data class OverviewScreenContentState(
@@ -156,7 +155,7 @@ private fun OverviewScreenScaffold(
             contentState,
             actions,
         )
-        if (!contentState.useStackedActions) FixedOverviewActions(actions)
+        if (!contentState.useStackedActions) ReferenceQuickActions(actions.create, actions.createTransfer, false)
     }
     if (state.isAccountDrawerOpen) AccountSelectionDrawer(state, contentState.projection, actions)
 }
@@ -181,13 +180,12 @@ private fun OverviewScrollableContent(
                     )
             },
     ) {
-        OverviewMonthHeader(contentState.selectedMonth, actions.monthChanged, contentState.useStackedActions)
+        OverviewMonthHeader(contentState.selectedMonth, actions.monthChanged, contentState.useStackedActions, actions.openNavigationDrawer)
         Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             OverviewSummaryCard(contentState.projection, state.currency, contentState.useStackedActions)
-            if (contentState.useStackedActions) ShowOverviewActions(actions)
-            OverviewBudgetSection(state, contentState.budgets, contentState.recurringBudgets)
-            OverviewOrganizerActions(actions)
+            if (contentState.useStackedActions) ReferenceQuickActions(actions.create, actions.createTransfer, true)
             OverviewAccountSection(state, contentState.projection, actions.openAccountHistory)
+            OverviewBudgetSection(state, contentState.budgets, contentState.recurringBudgets)
             OverviewActivitySection(contentState.activity, state, actions)
         }
     }
@@ -200,7 +198,11 @@ private fun OverviewSummaryCard(
     currency: String,
     useStackedActions: Boolean,
 ): Unit {
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(22.dp)) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        shape = RoundedCornerShape(22.dp),
+        modifier = Modifier.testTag("overview-summary"),
+    ) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("CLOSING BALANCE", color = Color(0xFF686B70), style = MaterialTheme.typography.labelLarge)
             Text("$currency ${formatMoney(projection.closingBalanceMinor, currency)}", style = MaterialTheme.typography.headlineLarge)
@@ -239,7 +241,11 @@ private fun OverviewBudgetSection(
     recurringBudgets: List<RecurringBudgetProgress>,
 ): Unit {
     if (budgets.isEmpty() && recurringBudgets.isEmpty()) return
-    Text("Budget progress", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+    Text(
+        "Budget progress",
+        style = MaterialTheme.typography.titleLarge,
+        modifier = Modifier.semantics { heading() }.testTag("overview-budget-heading"),
+    )
     recurringBudgets.forEach { budget ->
         BudgetProgressCard(budget.toBudgetProgressCardState(state.categories, state.tags), state.accounts, state.currency)
     }
@@ -250,21 +256,16 @@ private fun OverviewBudgetSection(
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
-private fun OverviewOrganizerActions(actions: OverviewScreenActions): Unit {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = actions.openOrganizer, modifier = Modifier.weight(1f)) { Text("Categories & Tags") }
-        OutlinedButton(onClick = actions.openBudgets, modifier = Modifier.weight(1f).testTag("open-budgets")) { Text("Budgets") }
-    }
-}
-
-@Composable
-@Suppress("ktlint:standard:no-unit-return")
 private fun OverviewAccountSection(
     state: TransactionsUiState,
     projection: MonthlyOverview,
     openAccountHistory: (String) -> Unit,
 ): Unit {
-    Text("Accounts", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+    Text(
+        "Accounts",
+        style = MaterialTheme.typography.titleLarge,
+        modifier = Modifier.semantics { heading() }.testTag("overview-accounts-heading"),
+    )
     state.accounts.filter { it.id in state.selectedOverviewAccountIds }.forEach { account ->
         AccountCard(account, projection.closingBalancesMinor[account.id] ?: 0L, state.currency, openAccountHistory)
     }
@@ -277,7 +278,11 @@ private fun OverviewActivitySection(
     state: TransactionsUiState,
     actions: OverviewScreenActions,
 ): Unit {
-    Text("Recent activity", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+    Text(
+        "Recent activity",
+        style = MaterialTheme.typography.titleLarge,
+        modifier = Modifier.semantics { heading() }.testTag("overview-recent-activity-heading"),
+    )
     if (activity.isEmpty()) {
         Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Text("No activity for this month and Account selection.", Modifier.padding(18.dp))
@@ -289,26 +294,30 @@ private fun OverviewActivitySection(
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
-private fun FixedOverviewActions(actions: OverviewScreenActions): Unit {
-    Row(
-        Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 10.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Button(onClick = { actions.create(TransactionDirection.EXPENSE) }, modifier = Modifier.weight(1f)) { Text("Add expense") }
-        Button(onClick = { actions.create(TransactionDirection.INCOME) }, modifier = Modifier.weight(1f)) { Text("Add income") }
-        OutlinedButton(onClick = actions.createTransfer, modifier = Modifier.weight(1f)) { Text("Transfer money") }
-    }
-}
-
-@Composable
-@Suppress("ktlint:standard:no-unit-return")
 private fun OverviewMonthHeader(
     month: YearMonth,
     monthChanged: (String) -> Unit,
     useStackedActions: Boolean,
+    openNavigationDrawer: () -> Unit,
 ): Unit {
-    Column(Modifier.fillMaxWidth().background(Charcoal).padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = 18.dp)) {
-        Text("Overview", color = Color.White, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+    Column(Modifier.fillMaxWidth().background(OverviewBlue).padding(start = 12.dp, end = 18.dp, top = 10.dp, bottom = 12.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(
+                onClick = openNavigationDrawer,
+                modifier =
+                    Modifier.heightIn(min = 48.dp).testTag("open-navigation-drawer").semantics {
+                        contentDescription = "Open navigation drawer"
+                    },
+            ) {
+                Text("☰", color = Color.White, style = MaterialTheme.typography.titleLarge)
+            }
+            Text(
+                "Overview",
+                color = Color.White,
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+        }
         if (useStackedActions) {
             Text(
                 month.format(
@@ -348,22 +357,6 @@ private fun OverviewMonthHeader(
                     modifier = Modifier.heightIn(min = 48.dp).testTag("next-month").semantics { contentDescription = "Next month" },
                 ) { Text("›", color = OverviewYellow, style = MaterialTheme.typography.headlineMedium) }
             }
-        }
-    }
-}
-
-@Composable
-@Suppress("ktlint:standard:no-unit-return")
-private fun ShowOverviewActions(actions: OverviewScreenActions): Unit {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { actions.create(TransactionDirection.EXPENSE) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Add expense")
-        }
-        Button(onClick = { actions.create(TransactionDirection.INCOME) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Add income")
-        }
-        OutlinedButton(onClick = actions.createTransfer, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Transfer money")
         }
     }
 }

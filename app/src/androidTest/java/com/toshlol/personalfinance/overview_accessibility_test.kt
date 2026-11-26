@@ -2,6 +2,8 @@
 
 package com.toshlol.personalfinance
 
+import android.content.Context
+import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -24,7 +26,9 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.AccountType
 import com.toshlol.personalfinance.data.CategoryBudget
@@ -38,6 +42,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
+import java.io.OutputStream
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -56,6 +62,8 @@ class OverviewAccessibilityTest {
         renderLargeFontOverview()
         assertLargeFontHeaderAndSummary()
         assertLargeFontBudgetAndActions()
+        composeRule.onNodeWithText("CLOSING BALANCE").performScrollTo()
+        saveLargeFontOverviewScreenshot()
     }
 
     @Test
@@ -132,6 +140,27 @@ class OverviewAccessibilityTest {
         assertTrue("newer dates precede older dates", sameDateATop < olderDateTop)
     }
 
+    private fun saveLargeFontOverviewScreenshot(): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val outputRoot: File =
+            InstrumentationRegistry
+                .getArguments()
+                .getString("additionalTestOutputDir")
+                ?.takeIf(String::isNotBlank)
+                ?.let(::File)
+                ?: context.cacheDir
+        val outputDirectory: File = File(outputRoot, "ui-reference-refresh-01")
+        check(outputDirectory.mkdirs() || outputDirectory.isDirectory)
+        val screenshot: Bitmap = checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+        try {
+            File(outputDirectory, "overview-large-font.png").outputStream().use { output: OutputStream ->
+                check(screenshot.compress(Bitmap.CompressFormat.PNG, 100, output))
+            }
+        } finally {
+            screenshot.recycle()
+        }
+    }
+
     private fun activityItemTop(label: String): Float =
         composeRule
             .onNodeWithText(label)
@@ -188,8 +217,6 @@ class OverviewAccessibilityTest {
             create = {},
             edit = {},
             delete = {},
-            openOrganizer = {},
-            openBudgets = {},
             createTransfer = {},
             editTransfer = {},
             openAccountHistory = {},

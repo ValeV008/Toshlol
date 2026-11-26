@@ -141,7 +141,6 @@ class AccessibilityTest {
                     ShowPersonalFinanceTopNavigation(
                         selectedArea = "Overview",
                         onOpenDrawer = { menuOpenCount += 1 },
-                        onAreaSelected = {},
                     )
                 }
             }
@@ -149,7 +148,7 @@ class AccessibilityTest {
         composeRule
             .onNodeWithTag("current-area")
             .assertIsDisplayed()
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Current tab"))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Current section"))
         composeRule.onAllNodesWithTag("tab-Overview").assertCountEquals(0)
         composeRule.onNodeWithTag("open-navigation-drawer").assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(1, menuOpenCount)

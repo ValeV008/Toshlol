@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -151,34 +150,10 @@ fun MonthlyLedgerScreen(
                     days.forEach { day -> LedgerDayCard(day, direction, state, actions) }
                 }
             }
-            LedgerEntryActions(actions)
+            ReferenceQuickActions(actions.create, actions.createTransfer, LocalDensity.current.fontScale >= 1.2f)
         }
         if (state.isAccountDrawerOpen) {
             LedgerAccountSelectionDrawer(state, actions)
-        }
-    }
-}
-
-@Composable
-@Suppress("ktlint:standard:no-unit-return")
-private fun LedgerEntryActions(actions: MonthlyLedgerActions): Unit {
-    if (LocalDensity.current.fontScale >= 1.2f) {
-        Column(
-            Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Button(onClick = { actions.create(TransactionDirection.EXPENSE) }, modifier = Modifier.fillMaxWidth()) { Text("Add expense") }
-            Button(onClick = { actions.create(TransactionDirection.INCOME) }, modifier = Modifier.fillMaxWidth()) { Text("Add income") }
-            OutlinedButton(onClick = actions.createTransfer, modifier = Modifier.fillMaxWidth()) { Text("Transfer money") }
-        }
-    } else {
-        Row(
-            Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 10.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Button(onClick = { actions.create(TransactionDirection.EXPENSE) }, modifier = Modifier.weight(1f)) { Text("Add expense") }
-            Button(onClick = { actions.create(TransactionDirection.INCOME) }, modifier = Modifier.weight(1f)) { Text("Add income") }
-            OutlinedButton(onClick = actions.createTransfer, modifier = Modifier.weight(1f)) { Text("Transfer money") }
         }
     }
 }

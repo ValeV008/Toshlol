@@ -154,9 +154,11 @@ data class BudgetActions(
     val create: () -> Unit,
     val edit: (RecurringBudgetProgress) -> Unit,
     val save: () -> Unit,
+    val closeEditor: () -> Unit = {},
     val accountDrawerChanged: (Boolean) -> Unit = {},
     val overviewAccountToggled: (String) -> Unit = {},
     val overviewAllAccountsToggled: () -> Unit = {},
+    val openNavigationDrawer: () -> Unit = {},
 )
 
 data class AccountHistoryActions(
@@ -250,7 +252,8 @@ fun PersonalFinanceApp(
                     transactionsState.selectedArea != "Overview" &&
                     transactionsState.isLoaded &&
                     transactionsState.accountHistoryAccountId == null &&
-                    !transactionsState.isOrganizerVisible
+                    !transactionsState.isOrganizerVisible &&
+                    transactionsState.selectedArea != "Budgets"
                 ) {
                     ShowPersonalFinanceTopNavigation(
                         transactionsState.selectedArea,
@@ -302,7 +305,10 @@ fun PersonalFinanceApp(
                         uiState.isSetupComplete && transactionsState.selectedArea == "Budgets" ->
                             BudgetsScreen(
                                 state = transactionsState.copy(currency = uiState.currency),
-                                actions = actions.budgets,
+                                actions =
+                                    actions.budgets.copy(
+                                        openNavigationDrawer = { coroutineScope.launch { drawerState.open() } },
+                                    ),
                                 onAddTransaction = { actions.transactions.create(TransactionDirection.EXPENSE) },
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Accounts" ->

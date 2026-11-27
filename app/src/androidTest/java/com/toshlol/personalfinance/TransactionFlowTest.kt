@@ -1759,6 +1759,7 @@ class TransactionFlowTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun createMonthFilterBudgetWithFoodAndLunch(): Unit {
         navigateTo("Budgets")
+        composeRule.onNodeWithTag("budget-add").performClick()
         ui.enterText("Budget name", "Household")
         ui.enterText("Monthly limit (EUR)", "20.00")
         ui.dismissKeyboard()
@@ -1793,7 +1794,7 @@ class TransactionFlowTest {
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun verifyBudgetTagCanBeRemoved(): Unit {
-        ui.clickText("Edit Budget")
+        openBudgetEditor("Household")
         composeRule.onNodeWithTag("budget-name").assert(hasText("Household"))
         composeRule.onNodeWithTag("budget-limit").assert(hasText("20.00"))
         composeRule.onNodeWithTag("budget-category-${categoryId("Food")}").performScrollTo().assertIsSelected()
@@ -1813,7 +1814,7 @@ class TransactionFlowTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun swipeBudgetEditorToTheTop(): Unit {
         composeRule.onNodeWithTag("budget-limit").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("budgets-screen").performTouchInput {
+        composeRule.onNodeWithTag("budget-editor-screen").performTouchInput {
             swipe(start = center.copy(y = center.y * 0.8f), end = center.copy(y = center.y * 0.2f), durationMillis = 450)
         }
         composeRule.onNodeWithTag("budget-name").assertIsDisplayed()
@@ -1866,6 +1867,7 @@ class TransactionFlowTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun createFoodBudgetWithLunchRestriction(): Unit {
         navigateTo("Budgets")
+        composeRule.onNodeWithTag("budget-add").performClick()
         ui.enterText("Budget name", "Household")
         ui.enterText("Monthly limit (EUR)", "100.00")
         composeRule.onNodeWithTag("budget-account-${accountId("Cash")}").performScrollTo().performClick()
@@ -1877,7 +1879,7 @@ class TransactionFlowTest {
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun editBudgetToDiningAndWeekendRestrictions(): Unit {
-        ui.clickText("Edit Budget")
+        openBudgetEditor("Household")
         composeRule.onNodeWithTag("budget-category-${categoryId("Food")}").performScrollTo().performClick()
         composeRule.onNodeWithTag("budget-category-${categoryId("Dining")}").performScrollTo().performClick()
         composeRule.onNodeWithTag("budget-tag-${tagId("Lunch")}").performScrollTo().performClick()
@@ -2161,6 +2163,17 @@ class TransactionFlowTest {
                 AppDatabase.getInstance(context),
             ).accounts.loadSetup().accounts.single { it.name == name }.id
         }
+    }
+
+    private fun openBudgetEditor(name: String): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val budget: RecurringBudgetProgress =
+            runBlocking {
+                RoomRecurringBudgetRepository(AppDatabase.getInstance(context))
+                    .load(YearMonth.now())
+                    .single { it.name == name }
+            }
+        composeRule.onNodeWithTag("budget-card-${budget.id}").performClick()
     }
 
     private fun transactionRepository(): com.toshlol.personalfinance.data.RoomTransactionRepository {

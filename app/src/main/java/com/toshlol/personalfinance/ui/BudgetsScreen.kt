@@ -5,16 +5,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -29,7 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.toshlol.personalfinance.data.CategoryBudget
 import com.toshlol.personalfinance.data.TransactionDirection
@@ -37,15 +39,10 @@ import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 
-private data class BudgetChoiceState(
-    val id: String,
-    val label: String,
-    val isSelected: Boolean,
-    val testTag: String,
-)
+private val BudgetBlue: Color = Color(0xFF2878B8)
 
 @Composable
-@Suppress("ktlint:standard:no-unit-return")
+@Suppress("ktlint:standard:no-unit-return", "UNUSED_PARAMETER")
 fun BudgetsScreen(
     state: TransactionsUiState,
     actions: BudgetActions,
@@ -54,48 +51,15 @@ fun BudgetsScreen(
     val selectedMonth: YearMonth? = runCatching { YearMonth.parse(state.budgetMonth) }.getOrNull()
     val legacyBudgets: List<CategoryBudget> = state.budgets.filter { it.month.toString() == state.budgetMonth }
     Box(Modifier.fillMaxSize().referenceAccountDrawerGesture(state.isAccountDrawerOpen, actions.accountDrawerChanged)) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .testTag("budgets-screen")
-                .verticalScroll(rememberScrollState())
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(
-                Modifier.fillMaxWidth().background(Color(0xFF2878B8)).padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    "Budgets",
-                    color = Color.White,
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.semantics { heading() },
-                )
-                TextButton(
-                    onClick = { actions.accountDrawerChanged(true) },
-                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Open account selection" },
-                ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+        Column(Modifier.fillMaxSize()) {
+            BudgetHeader(state, actions)
+            Box(Modifier.weight(1f)) {
+                if (state.isBudgetEditorVisible) {
+                    BudgetEditorScreen(state, actions)
+                } else {
+                    BudgetListScreen(state, actions, selectedMonth, legacyBudgets)
+                }
             }
-            BudgetMonthNavigation(selectedMonth, actions.monthChanged)
-            Text("Monthly expense limits", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            state.recurringBudgets.forEach { budget ->
-                BudgetProgressCard(
-                    state = budget.toBudgetProgressCardState(state.categories, state.tags),
-                    accounts = state.accounts,
-                    currency = state.currency,
-                    onEdit = { actions.edit(budget) },
-                )
-            }
-            legacyBudgets.forEach { budget ->
-                BudgetProgressCard(budget.toBudgetProgressCardState(), state.accounts, state.currency)
-            }
-            if (state.recurringBudgets.isEmpty() && legacyBudgets.isEmpty()) Text("No Budgets for this month.")
-            OutlinedButton(onClick = actions.close, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back to overview") }
-            OutlinedButton(onClick = onAddTransaction, modifier = Modifier.heightIn(min = 48.dp)) { Text("Add transaction") }
-            Button(onClick = actions.create, modifier = Modifier.heightIn(min = 48.dp).testTag("budget-create")) { Text("Create Budget") }
-            BudgetEditor(state, actions)
         }
         if (state.isAccountDrawerOpen) {
             ReferenceAccountDrawer(
@@ -113,26 +77,143 @@ fun BudgetsScreen(
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
+private fun BudgetListScreen(
+    state: TransactionsUiState,
+    actions: BudgetActions,
+    selectedMonth: YearMonth?,
+    legacyBudgets: List<CategoryBudget>,
+): Unit {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .testTag("budgets-screen")
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        BudgetMonthNavigation(selectedMonth, actions.monthChanged)
+        Text("All budgets", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        state.recurringBudgets.forEach { budget ->
+            BudgetProgressCard(
+                state = budget.toBudgetProgressCardState(state.categories, state.tags),
+                accounts = state.accounts,
+                currency = state.currency,
+                onEdit = { actions.edit(budget) },
+            )
+        }
+        legacyBudgets.forEach { budget ->
+            BudgetProgressCard(budget.toBudgetProgressCardState(), state.accounts, state.currency)
+        }
+        if (state.recurringBudgets.isEmpty() && legacyBudgets.isEmpty()) {
+            Text("No Budgets for this month.", modifier = Modifier.testTag("budget-empty-state"))
+        }
+        state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        OutlinedButton(onClick = actions.close, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back to overview") }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
 private fun BudgetMonthNavigation(
     selectedMonth: YearMonth?,
     onMonthChanged: (String) -> Unit,
 ): Unit {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        OutlinedButton(
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        IconButton(
             onClick = { selectedMonth?.minusMonths(1)?.let { onMonthChanged(it.toString()) } },
             enabled = selectedMonth != null,
-            modifier = Modifier.heightIn(min = 48.dp).testTag("budget-previous-month"),
-        ) { Text("Previous month") }
+            modifier =
+                Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .testTag("budget-previous-month")
+                    .semantics { contentDescription = "Previous month" },
+        ) { Text("‹", style = MaterialTheme.typography.headlineSmall) }
         Text(
             selectedMonth?.format(DateTimeFormatter.ofPattern("MMMM yyyy")).orEmpty(),
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.semantics { heading() },
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            modifier = Modifier.weight(1f).semantics { heading() }.testTag("budget-selected-month"),
         )
-        OutlinedButton(
+        IconButton(
             onClick = { selectedMonth?.plusMonths(1)?.let { onMonthChanged(it.toString()) } },
             enabled = selectedMonth != null,
-            modifier = Modifier.heightIn(min = 48.dp).testTag("budget-next-month"),
-        ) { Text("Next month") }
+            modifier =
+                Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .testTag("budget-next-month")
+                    .semantics { contentDescription = "Next month" },
+        ) { Text("›", style = MaterialTheme.typography.headlineSmall) }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun BudgetEditorScreen(
+    state: TransactionsUiState,
+    actions: BudgetActions,
+): Unit {
+    Column(
+        Modifier.fillMaxSize(),
+    ) {
+        Column(
+            Modifier
+                .weight(1f)
+                .testTag("budget-editor-screen")
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            BudgetEditor(state, actions)
+        }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun BudgetHeader(
+    state: TransactionsUiState,
+    actions: BudgetActions,
+): Unit {
+    Row(
+        Modifier.fillMaxWidth().background(BudgetBlue).padding(horizontal = 12.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (state.isBudgetEditorVisible) {
+            TextButton(onClick = actions.closeEditor, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Back", color = Color.White)
+            }
+            Text(
+                if (state.editingBudgetId == null) "New Budget" else "Edit Budget",
+                color = Color.White,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() }.testTag("budget-editor"),
+            )
+        } else {
+            TextButton(
+                onClick = actions.openNavigationDrawer,
+                modifier =
+                    Modifier.heightIn(min = 48.dp).testTag("open-navigation-drawer").semantics {
+                        contentDescription = "Open navigation drawer"
+                    },
+            ) { Text("☰", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+            Text(
+                "Budgets",
+                color = Color.White,
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+            Spacer(Modifier.weight(1f))
+            TextButton(
+                onClick = { actions.accountDrawerChanged(true) },
+                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Open account selection" },
+            ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+            IconButton(
+                onClick = actions.create,
+                modifier = Modifier.testTag("budget-add").semantics { contentDescription = "Create Budget" },
+            ) { Text("+", color = Color.White, style = MaterialTheme.typography.headlineMedium) }
+        }
     }
 }
 
@@ -142,11 +223,6 @@ private fun BudgetEditor(
     state: TransactionsUiState,
     actions: BudgetActions,
 ): Unit {
-    Text(
-        if (state.editingBudgetId == null) "New recurring Budget" else "Edit recurring Budget",
-        style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.semantics { heading() }.testTag("budget-editor"),
-    )
     OutlinedTextField(
         value = state.budgetName,
         onValueChange = actions.nameChanged,
@@ -158,7 +234,10 @@ private fun BudgetEditor(
         value = state.budgetAmount,
         onValueChange = actions.amountChanged,
         label = { Text("Monthly limit (${state.currency})") },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        keyboardOptions =
+            androidx.compose.foundation.text.KeyboardOptions(
+                keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal,
+            ),
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag("budget-limit"),
     )
@@ -203,7 +282,7 @@ private fun BudgetEditor(
             actions.scope.tagToggled,
         )
     }
-    state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+    state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("budget-error")) }
     Button(
         onClick = actions.save,
         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("budget-save"),
@@ -211,13 +290,20 @@ private fun BudgetEditor(
     Text("Budgets repeat each month. Only Expenses in selected Accounts count.", style = MaterialTheme.typography.bodySmall)
 }
 
+private data class BudgetChoiceState(
+    val id: String,
+    val label: String,
+    val isSelected: Boolean,
+    val testTag: String,
+)
+
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
 private fun BudgetChoiceRow(
     choice: BudgetChoiceState,
     onToggled: (String) -> Unit,
 ): Unit {
-    Row(
+    androidx.compose.foundation.layout.Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)

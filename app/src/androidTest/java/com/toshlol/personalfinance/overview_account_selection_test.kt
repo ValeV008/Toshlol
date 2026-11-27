@@ -5,11 +5,15 @@ package com.toshlol.personalfinance
 import android.app.Instrumentation
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertRangeInfoEquals
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -18,11 +22,13 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -35,6 +41,7 @@ import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExternalResource
@@ -114,15 +121,8 @@ class OverviewAccountSelectionTest {
     fun persistSelectedAndExplicitlyEmptyAccountIdsInDataStore(): Unit {
         val context: Context = ApplicationProvider.getApplicationContext()
         val initialPreferences: AppPreferences = AppPreferences(context)
+        val accountId: String = accountId(context, "Cash")
         runBlocking {
-            val accountId: String =
-                requireNotNull(
-                    AppDatabase
-                        .getInstance(context)
-                        .accountDao()
-                        .loadAccounts()
-                        .firstOrNull(),
-                ).id
             initialPreferences.saveOverviewAccountIds(setOf(accountId))
             assertEquals(setOf(accountId), AppPreferences(context).loadOverviewAccountIds())
             initialPreferences.saveOverviewAccountIds(emptySet())
@@ -192,18 +192,10 @@ class OverviewAccountSelectionTest {
     fun archiveSelectedAccountAndKeepHistoricalData(): Unit {
         ui.showOverview()
         val context: Context = ApplicationProvider.getApplicationContext()
-        val cashAccountId: String =
-            runBlocking {
-                requireNotNull(
-                    AppDatabase
-                        .getInstance(context)
-                        .accountDao()
-                        .loadAccounts()
-                        .firstOrNull { it.name == "Cash" },
-                ).id
-            }
+        val cashAccountId: String = accountId(context, "Cash")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").performClick()
+        composeRule.onNodeWithTag("budget-add").performClick()
         composeRule.onNodeWithTag("budget-name").performScrollTo().performTextReplacement("Travel")
         composeRule.onNodeWithTag("budget-limit").performScrollTo().performTextReplacement("150.00")
         ui.dismissKeyboard()
@@ -254,33 +246,123 @@ class OverviewAccountSelectionTest {
     }
 
     @Test
+    fun preserveBudgetModelAndSeparateEditor(): Unit {
+        ui.showOverview()
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val cashAccountId: String = accountId(context, "Cash")
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Budgets").performClick()
+        composeRule.onAllNodesWithTag("budget-editor").assertCountEquals(0)
+        composeRule.onNodeWithTag("budget-previous-month").assertIsDisplayed()
+        composeRule
+            .onNodeWithTag("budget-next-month")
+            .assertIsDisplayed()
+            .assertWidthIsAtLeast(48.dp)
+        val rootWidth: Float =
+            composeRule
+                .onRoot()
+                .fetchSemanticsNode()
+                .boundsInRoot.width
+        val nextMonthRight: Float =
+            composeRule
+                .onNodeWithTag("budget-next-month")
+                .fetchSemanticsNode()
+                .boundsInRoot.right
+        assertTrue("The Next month control should fit within the screen", nextMonthRight <= rootWidth)
+        composeRule.onNodeWithTag("budget-add").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("budget-editor").assertIsDisplayed()
+        saveScreenshot("budget-creation-normal.png")
+        composeRule.onNodeWithTag("budget-name").performTextReplacement("Household")
+        composeRule.onNodeWithTag("budget-limit").performTextReplacement("1.00")
+        composeRule.onNodeWithTag("budget-account-$cashAccountId").performScrollTo().performClick()
+        ui.dismissKeyboard()
+        composeRule.onNodeWithTag("budget-save").performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Household").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("budget-editor").fetchSemanticsNodes().isEmpty()
+        }
+        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
+        composeRule.onNodeWithText("Spent  EUR 0.00").assertIsDisplayed()
+        composeRule.onNodeWithText("Limit  EUR 1.00").assertIsDisplayed()
+        composeRule.onNodeWithText("Remaining  EUR 1.00").assertIsDisplayed()
+        val savedBudget: com.toshlol.personalfinance.data.RecurringBudgetProgress =
+            runBlocking {
+                com.toshlol.personalfinance.data
+                    .RoomRecurringBudgetRepository(AppDatabase.getInstance(context))
+                    .load(YearMonth.now())
+                    .single()
+            }
+        assertEquals(setOf(cashAccountId), savedBudget.accountIds)
+        composeRule
+            .onNodeWithTag("budget-progress-${savedBudget.id}")
+            .assertRangeInfoEquals(ProgressBarRangeInfo(0f, 0f..1f))
+        composeRule.onNodeWithTag("budget-card-${savedBudget.id}").performClick()
+        composeRule.onNodeWithTag("budget-editor").assertIsDisplayed()
+        composeRule.onNodeWithTag("budget-name").assertTextContains("Household")
+        composeRule.onNodeWithTag("budget-limit").assertTextContains("1.00")
+        composeRule.onNodeWithTag("budget-account-$cashAccountId").assertIsSelected()
+        saveScreenshot("budget-editing-normal.png")
+        composeRule.onNodeWithTag("budget-name").performTextReplacement("Household updated")
+        composeRule.onNodeWithTag("budget-limit").performTextReplacement("2.00")
+        ui.dismissKeyboard()
+        composeRule.onNodeWithTag("budget-save").performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Household updated").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("budget-editor").fetchSemanticsNodes().isEmpty()
+        }
+        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
+        composeRule.onNodeWithText("Limit  EUR 2.00").assertIsDisplayed()
+        val updatedBudget: com.toshlol.personalfinance.data.RecurringBudgetProgress =
+            runBlocking {
+                com.toshlol.personalfinance.data
+                    .RoomRecurringBudgetRepository(AppDatabase.getInstance(context))
+                    .load(YearMonth.now())
+                    .single()
+            }
+        assertEquals(savedBudget.id, updatedBudget.id)
+        assertEquals(setOf(cashAccountId), updatedBudget.accountIds)
+        assertEquals(200L, updatedBudget.totals.limitMinor)
+        saveScreenshot("budget-list-normal.png")
+    }
+
+    @Test
     fun operateBudgetDrawerWithoutChangingBudgetScope(): Unit {
         ui.showOverview()
         val context: Context = ApplicationProvider.getApplicationContext()
-        val cashAccountId: String =
-            runBlocking {
-                requireNotNull(
-                    AppDatabase
-                        .getInstance(context)
-                        .accountDao()
-                        .loadAccounts()
-                        .firstOrNull { it.name == "Cash" },
-                ).id
-            }
+        val cashAccountId: String = accountId(context, "Cash")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").performClick()
+        composeRule.onNodeWithTag("budget-add").performClick()
+        composeRule.onNodeWithTag("budget-name").performTextReplacement("Travel")
+        composeRule.onNodeWithTag("budget-limit").performTextReplacement("100.00")
         composeRule.onNodeWithTag("budget-account-$cashAccountId").performScrollTo().performClick()
-        composeRule.onNodeWithContentDescription("Open account selection").performScrollTo().performClick()
+        ui.dismissKeyboard()
+        composeRule.onNodeWithTag("budget-save").performScrollTo().performClick()
+        composeRule.waitUntil(10_000L) {
+            composeRule.onAllNodesWithText("Travel").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("budget-editor").fetchSemanticsNodes().isEmpty()
+        }
+        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Open account selection").performClick()
         saveScreenshot("budget-account-drawer.png")
         composeRule.onNodeWithContentDescription("Cash Account selection").performClick().assertIsOn()
         composeRule.onNodeWithTag("account-drawer-close").performClick()
+        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
+        composeRule.onNodeWithText("Travel").assertIsDisplayed()
+        composeRule.onNodeWithText("Spent  EUR 0.00").assertIsDisplayed()
+        composeRule.onNodeWithText("Remaining  EUR 100.00").assertIsDisplayed()
+        val savedBudget: com.toshlol.personalfinance.data.RecurringBudgetProgress =
+            runBlocking {
+                com.toshlol.personalfinance.data
+                    .RoomRecurringBudgetRepository(AppDatabase.getInstance(context))
+                    .load(YearMonth.now())
+                    .single()
+            }
         composeRule
-            .onNodeWithTag("budget-account-$cashAccountId")
-            .performScrollTo()
-            .assertIsDisplayed()
-            .assertIsSelected()
+            .onNodeWithTag("budget-progress-${savedBudget.id}")
+            .assertRangeInfoEquals(ProgressBarRangeInfo(0f, 0f..1f))
         composeRule.onAllNodesWithTag("open-account-drawer").assertCountEquals(0)
-        composeRule.onNodeWithTag("budget-create").assertIsDisplayed()
+        composeRule.onNodeWithTag("budget-add").assertIsDisplayed()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Overview").performClick()
         composeRule.onNodeWithTag("open-account-drawer").performClick()
@@ -338,6 +420,19 @@ class OverviewAccountSelectionTest {
             composeRule.activityRule.scenario.recreate()
         }
     }
+
+    private fun accountId(
+        context: Context,
+        name: String,
+    ): String =
+        runBlocking {
+            FinanceTestFixtures(AppDatabase.getInstance(context))
+                .accounts
+                .loadSetup()
+                .accounts
+                .single { it.name == name }
+                .id
+        }
 
     private class SeedOverviewDataRule : ExternalResource() {
         override fun before(): Unit {

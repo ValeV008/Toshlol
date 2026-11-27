@@ -264,6 +264,7 @@ class MainActivity : ComponentActivity() {
                                     create = transactionsViewModel::beginBudgetCreate,
                                     edit = transactionsViewModel::beginBudgetEdit,
                                     save = transactionsViewModel::saveBudget,
+                                    closeEditor = transactionsViewModel::closeBudgetEditor,
                                     accountDrawerChanged = transactionsViewModel::setAccountDrawerOpen,
                                     overviewAccountToggled = transactionsViewModel::toggleOverviewAccount,
                                     overviewAllAccountsToggled = transactionsViewModel::toggleAllOverviewAccounts,

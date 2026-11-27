@@ -425,6 +425,11 @@ fun PersonalFinanceApp(
                                 form =
                                     TransactionFormActions(
                                         close = actions.transactions.form.close,
+                                        discard = actions.transactions.form.discard,
+                                        cancelDiscard = actions.transactions.form.cancelDiscard,
+                                        openPicker = actions.transactions.form.openPicker,
+                                        closePicker = actions.transactions.form.closePicker,
+                                        closeNote = actions.transactions.form.closeNote,
                                         amountChanged = actions.transactions.form.amountChanged,
                                         dateChanged = actions.transactions.form.dateChanged,
                                         noteChanged = actions.transactions.form.noteChanged,

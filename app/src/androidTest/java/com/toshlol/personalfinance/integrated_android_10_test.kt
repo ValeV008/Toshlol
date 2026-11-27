@@ -111,7 +111,7 @@ class IntegratedAndroid10Test {
         ui.showText("Expense · EUR 12.00")
         ui.clickText("Expense · EUR 12.00")
         ui.clickText("Edit")
-        ui.showText("Selected account: Cash", "transaction-form")
+        ui.showText("Cash", "transaction-form")
         ui.enterText("Note (optional)", "Market edited", "transaction-form")
         ui.clickText("Save")
         composeRule.onNodeWithContentDescription("Back").performClick()

@@ -67,6 +67,10 @@ data class TransactionsUiState(
     val categories: List<FinanceCategory> = emptyList(),
     val tags: List<FinanceTag> = emptyList(),
     val isFormVisible: Boolean = false,
+    val transactionPicker: String? = null,
+    val isNoteEditorVisible: Boolean = false,
+    val isDiscardConfirmationVisible: Boolean = false,
+    val isFormDirty: Boolean = false,
     val editingId: String? = null,
     val amount: String = "",
     val transactionAccountId: String? = null,
@@ -287,6 +291,10 @@ class TransactionsViewModel(
         mutableUiState.value =
             state.copy(
                 isFormVisible = true,
+                transactionPicker = null,
+                isNoteEditorVisible = false,
+                isDiscardConfirmationVisible = false,
+                isFormDirty = false,
                 editingId = null,
                 amount = "",
                 direction = direction,
@@ -428,6 +436,10 @@ class TransactionsViewModel(
         mutableUiState.value =
             uiState.value.copy(
                 isFormVisible = true,
+                transactionPicker = null,
+                isNoteEditorVisible = false,
+                isDiscardConfirmationVisible = false,
+                isFormDirty = false,
                 editingId = transaction.id,
                 amount =
                     java.math.BigDecimal
@@ -444,28 +456,71 @@ class TransactionsViewModel(
     }
 
     fun closeForm() {
-        mutableUiState.value = uiState.value.copy(isFormVisible = false, error = null)
+        val state: TransactionsUiState = uiState.value
+        if (state.isFormDirty) {
+            mutableUiState.value = state.copy(isDiscardConfirmationVisible = true, transactionPicker = null, isNoteEditorVisible = false)
+            return
+        }
+        discardForm()
+    }
+
+    fun cancelDiscardForm() {
+        mutableUiState.value = uiState.value.copy(isDiscardConfirmationVisible = false)
+    }
+
+    fun discardForm() {
+        mutableUiState.value =
+            uiState.value.copy(
+                isFormVisible = false,
+                transactionPicker = null,
+                isNoteEditorVisible = false,
+                isDiscardConfirmationVisible = false,
+                isFormDirty = false,
+                error = null,
+            )
+    }
+
+    fun openTransactionPicker(picker: String) {
+        if (picker == "Note") {
+            mutableUiState.value = uiState.value.copy(isNoteEditorVisible = true)
+            return
+        }
+        mutableUiState.value = uiState.value.copy(transactionPicker = picker)
+    }
+
+    fun closeTransactionPicker() {
+        mutableUiState.value = uiState.value.copy(transactionPicker = null)
+    }
+
+    fun closeNoteEditor() {
+        mutableUiState.value = uiState.value.copy(isNoteEditorVisible = false)
     }
 
     fun updateAmount(value: String) {
-        mutableUiState.value = uiState.value.copy(amount = value, error = null)
+        val state: TransactionsUiState = uiState.value
+        mutableUiState.value = state.copy(amount = value, isFormDirty = state.isFormDirty || value != state.amount, error = null)
     }
 
     fun updateTransactionAccount(id: String) {
-        mutableUiState.value = uiState.value.copy(transactionAccountId = id, error = null)
+        val state: TransactionsUiState = uiState.value
+        mutableUiState.value =
+            state.copy(transactionAccountId = id, isFormDirty = state.isFormDirty || id != state.transactionAccountId, error = null)
     }
 
     fun updateDate(value: String) {
-        mutableUiState.value = uiState.value.copy(date = value, error = null)
+        val state: TransactionsUiState = uiState.value
+        mutableUiState.value = state.copy(date = value, isFormDirty = state.isFormDirty || value != state.date, error = null)
     }
 
     fun updateNote(value: String) {
-        mutableUiState.value = uiState.value.copy(note = value, error = null)
+        val state: TransactionsUiState = uiState.value
+        mutableUiState.value = state.copy(note = value, isFormDirty = state.isFormDirty || value != state.note, error = null)
     }
 
     fun updateCategory(value: String?) {
+        val state: TransactionsUiState = uiState.value
         mutableUiState.value =
-            uiState.value.copy(
+            state.copy(
                 categoryId = value,
                 tagIds =
                     uiState.value.tagIds.filterTo(mutableSetOf()) { tagId ->
@@ -474,13 +529,16 @@ class TransactionsViewModel(
                             ?.categoryId
                             .let { it == null || it == value }
                     },
+                isFormDirty = state.isFormDirty || value != state.categoryId,
+                transactionPicker = null,
                 error = null,
             )
     }
 
     fun toggleTag(id: String) {
-        val selected: Set<String> = uiState.value.tagIds
-        mutableUiState.value = uiState.value.copy(tagIds = if (id in selected) selected - id else selected + id, error = null)
+        val state: TransactionsUiState = uiState.value
+        val selected: Set<String> = state.tagIds
+        mutableUiState.value = state.copy(tagIds = if (id in selected) selected - id else selected + id, isFormDirty = true, error = null)
     }
 
     fun showOrganizer() {
@@ -1057,6 +1115,7 @@ class TransactionsViewModel(
                         accounts = accounts,
                         transactionAccountId = transactionAccountId,
                         isFormVisible = false,
+                        isFormDirty = false,
                         isSaving = false,
                     )
             } catch (

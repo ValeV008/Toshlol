@@ -2,14 +2,14 @@
 
 Parent: [UI Reference Refresh and Transaction Splits](spec.md)
 
-Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 ticket sizes and blocking edges on 2026-11-23. Implementation of ticket 01 was separately authorized via `implement-spec` on 2026-11-26.
+Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 ticket sizes and blocking edges on 2026-11-23. Implementation of tickets 01 and 02 was separately authorized via `implement-spec`.
 
 ## Implementation map
 
 | Issue | Blocked by | Status |
 | --- | --- | --- |
 | [01: Reference navigation shell and Overview](issues/01-reference-navigation-shell-and-overview.md) | None | resolved |
-| [02: Active Account drawer and archived Account journeys](issues/02-active-account-drawer-and-archived-account-journeys.md) | 01 | ready-for-agent |
+| [02: Active Account drawer and archived Account journeys](issues/02-active-account-drawer-and-archived-account-journeys.md) | 01 | resolved |
 | [03: Transaction details and immutable direction](issues/03-transaction-details-and-immutable-direction.md) | 01 | ready-for-agent |
 | [04: Reference Transaction editors and picker flows](issues/04-reference-transaction-editors-and-picker-flows.md) | 03 | ready-for-agent |
 | [05: Reference By date Expense and Income lists](issues/05-reference-by-date-expense-and-income-lists.md) | 02, 03 | ready-for-agent |
@@ -25,8 +25,8 @@ Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 tick
 
 ## Work frontier
 
-- Ticket 01 is resolved after its acceptance criteria and completion checklist passed.
-- Dependency-eligible: [02: Active Account drawer and archived Account journeys](issues/02-active-account-drawer-and-archived-account-journeys.md), [03: Transaction details and immutable direction](issues/03-transaction-details-and-immutable-direction.md), [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md), [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md), and [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
+- Tickets 01 and 02 are resolved after their acceptance criteria and completion checklists passed.
+- Dependency-eligible: [03: Transaction details and immutable direction](issues/03-transaction-details-and-immutable-direction.md), [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md), [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md), and [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
 - Tickets 04-10 and 14 remain blocked until every listed prerequisite is resolved. A ready-for-agent triage label does not bypass blocking edges.
 
 ## Dependency graph

@@ -9,6 +9,8 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isEnabled
@@ -64,7 +66,8 @@ class FinanceUiDriver(
         containerTag: String? = null,
     ) {
         val node: SemanticsNodeInteraction = show(matcher, containerTag)
-        rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodes(matcher and isEnabled()).fetchSemanticsNodes().size == 1 }
+        val scopedMatcher: SemanticsMatcher = scopeToContainer(matcher, containerTag)
+        rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodes(scopedMatcher and isEnabled()).fetchSemanticsNodes().size == 1 }
         node.assertHasClickAction().performClick()
     }
 
@@ -90,8 +93,9 @@ class FinanceUiDriver(
     ): SemanticsNodeInteraction {
         dismissKeyboard()
         if (containerTag != null) showInContainer(matcher, containerTag)
-        rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodes(matcher).fetchSemanticsNodes().size == 1 }
-        val node: SemanticsNodeInteraction = rule.onNode(matcher)
+        val scopedMatcher: SemanticsMatcher = scopeToContainer(matcher, containerTag)
+        rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodes(scopedMatcher).fetchSemanticsNodes().size == 1 }
+        val node: SemanticsNodeInteraction = rule.onNode(scopedMatcher)
         if (!node.isDisplayed()) node.performScrollTo()
         rule.waitUntil(TIMEOUT_MILLIS) { node.isDisplayed() }
         return node.assertIsDisplayed()
@@ -123,6 +127,11 @@ class FinanceUiDriver(
             }
         }
     }
+
+    private fun scopeToContainer(
+        matcher: SemanticsMatcher,
+        containerTag: String?,
+    ): SemanticsMatcher = if (containerTag == null) matcher else matcher and hasAnyAncestor(hasTestTag(containerTag))
 
     private companion object {
         const val TIMEOUT_MILLIS: Long = 15_000L

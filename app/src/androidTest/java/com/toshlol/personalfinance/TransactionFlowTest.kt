@@ -133,7 +133,19 @@ class TransactionFlowTest {
 
     @Before
     fun selectCashForOverview() {
-        ui.selectOverviewAccount("Cash")
+        val hasActiveCash: Boolean =
+            runBlocking {
+                FinanceTestFixtures(AppDatabase.getInstance(ApplicationProvider.getApplicationContext()))
+                    .accounts
+                    .loadSetup()
+                    .accounts
+                    .any { account -> account.name == "Cash" && !account.isArchived }
+            }
+        if (hasActiveCash) {
+            ui.selectOverviewAccount("Cash")
+        } else {
+            ui.showOverview()
+        }
     }
 
     @Test
@@ -274,9 +286,13 @@ class TransactionFlowTest {
         ui.showText("No account activity yet")
         ui.clickText("Back")
         ui.clickText("Archive Cash")
+        waitForAccountCardToDisappear("Cash")
+        composeRule.onNodeWithTag("accounts-view-Archived").performClick()
+        assertArchivedTabSelected()
         ui.showText("Type · Cash")
-        ui.showText("Archived")
-        ui.clickText("View Cash history")
+        val cashCardTag: String = "account-card-${accountId("Cash")}"
+        ui.showText("Archived", cashCardTag)
+        ui.clickText("View Cash history", cashCardTag)
         ui.showText("Cash history")
         ui.showText("Balance  EUR 0.00")
         ui.showText("No account activity yet")
@@ -358,9 +374,13 @@ class TransactionFlowTest {
         composeRule.onNodeWithTag("drawer-Accounts").performClick()
         ui.showText("Archive Reserve")
         ui.clickText("Archive Reserve")
-        ui.showText("Archived")
+        waitForAccountCardToDisappear("Reserve")
+        composeRule.onNodeWithTag("accounts-view-Archived").performClick()
+        assertArchivedTabSelected()
+        val reserveCardTag: String = "account-card-${accountId("Reserve")}"
+        ui.showText("Archived", reserveCardTag)
         composeRule.onAllNodesWithText("Edit Reserve").assertCountEquals(0)
-        ui.clickText("View Reserve history")
+        ui.clickText("View Reserve history", reserveCardTag)
         ui.showText("Reserve history")
         ui.showText("Balance  EUR 3.50")
         ui.showText("Archived")
@@ -369,6 +389,19 @@ class TransactionFlowTest {
         ui.showText("+EUR 1.00 · Transfer in")
         ui.showText("From Cash", substring = true)
         ui.clickText("Back")
+    }
+
+    private fun assertArchivedTabSelected(): Unit {
+        composeRule
+            .onNodeWithTag("accounts-view-Archived")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Selected"))
+    }
+
+    private fun waitForAccountCardToDisappear(name: String): Unit {
+        val accountCardTag: String = "account-card-${accountId(name)}"
+        composeRule.waitUntil(15_000) {
+            composeRule.onAllNodesWithTag(accountCardTag).fetchSemanticsNodes().isEmpty()
+        }
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -392,7 +425,10 @@ class TransactionFlowTest {
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun verifyArchivedHistoryMonthRetention(): Unit {
-        ui.clickText("View Reserve history")
+        composeRule.onNodeWithTag("accounts-view-Archived").performClick()
+        assertArchivedTabSelected()
+        val reserveCardTag: String = "account-card-${accountId("Reserve")}"
+        ui.clickText("View Reserve history", reserveCardTag)
         val previousMonthLabel: String =
             YearMonth
                 .now()

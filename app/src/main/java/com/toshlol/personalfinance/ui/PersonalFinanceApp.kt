@@ -70,6 +70,7 @@ data class LedgerNavigationActions(
     val tagChanged: (String?) -> Unit = {},
     val overviewAccountToggled: (String) -> Unit = {},
     val accountDrawerChanged: (Boolean) -> Unit = {},
+    val overviewAllAccountsToggled: () -> Unit = {},
 )
 
 data class SetupActions(
@@ -153,6 +154,9 @@ data class BudgetActions(
     val create: () -> Unit,
     val edit: (RecurringBudgetProgress) -> Unit,
     val save: () -> Unit,
+    val accountDrawerChanged: (Boolean) -> Unit = {},
+    val overviewAccountToggled: (String) -> Unit = {},
+    val overviewAllAccountsToggled: () -> Unit = {},
 )
 
 data class AccountHistoryActions(
@@ -326,6 +330,7 @@ fun PersonalFinanceApp(
                                     actions.transfers.create,
                                     actions.navigation.overviewAccountToggled,
                                     actions.navigation.accountDrawerChanged,
+                                    actions.navigation.overviewAllAccountsToggled,
                                 ),
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Income" ->
@@ -344,6 +349,7 @@ fun PersonalFinanceApp(
                                     actions.transfers.create,
                                     actions.navigation.overviewAccountToggled,
                                     actions.navigation.accountDrawerChanged,
+                                    actions.navigation.overviewAllAccountsToggled,
                                 ),
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Settings" ->
@@ -374,6 +380,7 @@ fun PersonalFinanceApp(
                                         overviewAccountToggled = actions.navigation.overviewAccountToggled,
                                         accountDrawerChanged = actions.navigation.accountDrawerChanged,
                                         openNavigationDrawer = { coroutineScope.launch { drawerState.open() } },
+                                        overviewAllAccountsToggled = actions.navigation.overviewAllAccountsToggled,
                                     ),
                             )
                         else ->

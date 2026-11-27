@@ -216,6 +216,7 @@ class OverviewAccessibilityTest {
         OverviewScreenActions(
             create = {},
             edit = {},
+            openDetails = {},
             delete = {},
             createTransfer = {},
             editTransfer = {},

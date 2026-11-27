@@ -49,6 +49,7 @@ data class MonthlyLedgerActions(
     val tagChanged: (String?) -> Unit,
     val create: (TransactionDirection) -> Unit,
     val edit: (FinanceTransaction) -> Unit,
+    val openDetails: (FinanceTransaction) -> Unit,
     val delete: (String) -> Unit,
     val editTransfer: (FinanceTransfer) -> Unit,
     val deleteTransfer: (String) -> Unit,
@@ -254,7 +255,7 @@ private fun LedgerTransactionRow(
 ): Unit {
     val canEdit: Boolean = state.accounts.firstOrNull { it.id == transaction.accountId }?.isArchived == false
     Column {
-        TextButton(onClick = { actions.edit(transaction) }, enabled = canEdit, modifier = Modifier.fillMaxWidth()) {
+        TextButton(onClick = { actions.openDetails(transaction) }, enabled = canEdit, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth()) {
                 val sign: String = if (isExpense) "-" else "+"
                 Text(
@@ -272,7 +273,6 @@ private fun LedgerTransactionRow(
                 )
             }
         }
-        TextButton(onClick = { actions.delete(transaction.id) }, enabled = canEdit) { Text("Delete") }
     }
 }
 

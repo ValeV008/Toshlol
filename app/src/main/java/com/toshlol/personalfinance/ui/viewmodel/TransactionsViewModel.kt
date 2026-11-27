@@ -969,29 +969,6 @@ class TransactionsViewModel(
         mutableUiState.value = uiState.value.copy(isSaving = false, error = message)
     }
 
-    fun updateDirection(value: TransactionDirection) {
-        val currentState: TransactionsUiState = uiState.value
-        if (currentState.direction == value) {
-            mutableUiState.value = currentState.copy(error = null)
-            return
-        }
-        val categoryTagIds: Set<String> =
-            currentState.categoryId
-                ?.let { categoryId ->
-                    currentState.tags
-                        .filter { it.categoryId == categoryId }
-                        .map { it.id }
-                        .toSet()
-                }.orEmpty()
-        mutableUiState.value =
-            currentState.copy(
-                direction = value,
-                categoryId = null,
-                tagIds = currentState.tagIds - categoryTagIds,
-                error = null,
-            )
-    }
-
     fun requestDelete(id: String) {
         mutableUiState.value = uiState.value.copy(pendingDeleteId = id)
     }

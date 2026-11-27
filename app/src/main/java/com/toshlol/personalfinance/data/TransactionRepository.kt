@@ -61,6 +61,9 @@ class RoomTransactionRepository(
                                 identifier
                         }
                     }
+                require(existing == null || existing.direction == draft.direction.name) {
+                    "A Transaction's direction cannot be changed."
+                }
                 val account: AccountEntity? = database.transactionDao().loadAccounts().firstOrNull { it.id == draft.accountId }
                 require(account != null && !account.archived) { "Choose an active Account." }
                 val timestamp: Long = currentTime()

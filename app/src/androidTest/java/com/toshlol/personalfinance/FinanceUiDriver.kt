@@ -108,7 +108,6 @@ class FinanceUiDriver(
             }
         }
         val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-        if (device.findObject(By.pkg("com.google.android.inputmethod.latin")) != null) device.pressBack()
         rule.waitUntil(TIMEOUT_MILLIS) {
             device.findObject(By.pkg("com.google.android.inputmethod.latin")) == null
         }

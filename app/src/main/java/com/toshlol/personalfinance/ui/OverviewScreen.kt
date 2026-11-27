@@ -58,6 +58,7 @@ private const val LARGE_FONT_SCALE: Float = 1.2f
 data class OverviewScreenActions(
     val create: (TransactionDirection) -> Unit,
     val edit: (FinanceTransaction) -> Unit,
+    val openDetails: (FinanceTransaction) -> Unit,
     val delete: (String) -> Unit,
     val createTransfer: () -> Unit,
     val editTransfer: (FinanceTransfer) -> Unit,
@@ -435,7 +436,7 @@ private fun ActivityCard(
         Column(Modifier.fillMaxWidth().padding(14.dp)) {
             if (transaction != null) {
                 val isEditable: Boolean = state.accounts.firstOrNull { it.id == transaction.accountId }?.isArchived == false
-                TextButton(onClick = { actions.edit(transaction) }, enabled = isEditable) {
+                TextButton(onClick = { actions.openDetails(transaction) }, enabled = isEditable) {
                     Text(
                         "${transaction.direction.name.lowercase().replaceFirstChar(
                             Char::uppercase,
@@ -449,7 +450,6 @@ private fun ActivityCard(
                         prefix = " · ",
                     ).orEmpty()}${transaction.note?.let { " · $it" }.orEmpty()}",
                 )
-                TextButton(onClick = { actions.delete(transaction.id) }, enabled = isEditable) { Text("Delete") }
             } else if (transfer != null) {
                 val canEdit: Boolean =
                     state.accounts

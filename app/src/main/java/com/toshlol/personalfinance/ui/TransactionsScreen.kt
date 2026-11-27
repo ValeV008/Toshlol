@@ -34,6 +34,7 @@ import java.time.YearMonth
 data class TransactionsScreenActions(
     val create: (TransactionDirection) -> Unit,
     val edit: (FinanceTransaction) -> Unit,
+    val openDetails: (FinanceTransaction) -> Unit,
     val delete: (String) -> Unit,
     val monthChanged: (String) -> Unit,
     val accountChanged: (String?) -> Unit,
@@ -100,7 +101,7 @@ fun TransactionsScreen(
                 Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
                     val isAccountActive: Boolean = state.accounts.firstOrNull { it.id == transaction.accountId }?.isArchived == false
                     val displayedTags: List<String> = formatTransactionTags(transaction, state.tags)
-                    TextButton(onClick = { actions.edit(transaction) }, enabled = isAccountActive) {
+                    TextButton(onClick = { actions.openDetails(transaction) }, enabled = isAccountActive) {
                         Text(
                             "${transaction.direction.name.lowercase().replaceFirstChar(
                                 Char::uppercase,
@@ -116,7 +117,6 @@ fun TransactionsScreen(
                                 .orEmpty() +
                             transaction.note?.let { " · $it" }.orEmpty(),
                     )
-                    TextButton(onClick = { actions.delete(transaction.id) }, enabled = isAccountActive) { Text("Delete") }
                 }
             }
             transfers.forEach { transfer ->

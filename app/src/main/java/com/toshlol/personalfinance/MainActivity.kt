@@ -175,7 +175,6 @@ class MainActivity : ComponentActivity() {
                                             amountChanged = transactionsViewModel::updateAmount,
                                             dateChanged = transactionsViewModel::updateDate,
                                             noteChanged = transactionsViewModel::updateNote,
-                                            directionChanged = transactionsViewModel::updateDirection,
                                             save = transactionsViewModel::save,
                                             categoryChanged = transactionsViewModel::updateCategory,
                                             tagToggled = transactionsViewModel::toggleTag,

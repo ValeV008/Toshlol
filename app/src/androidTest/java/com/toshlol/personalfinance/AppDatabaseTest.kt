@@ -439,6 +439,29 @@ class AppDatabaseTest {
         }
 
     @Test
+    fun rejectEditingTransactionDirectionAndPreserveOriginalSnapshot(): Unit =
+        runTest {
+            val database: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
+            try {
+                val account: Account = FinanceTestFixtures(database).createFirstAccount()
+                val repository: RoomTransactionRepository = RoomTransactionRepository(database, { "direction-fixed" }, { 300L })
+                val original: com.toshlol.personalfinance.data.FinanceTransaction =
+                    repository.save(TransactionDraft(null, account.id, 1250L, TransactionDirection.EXPENSE, 20600L, "Lunch")).single()
+                val error: Throwable? =
+                    runCatching {
+                        repository.save(
+                            TransactionDraft(original.id, account.id, 900L, TransactionDirection.INCOME, 20601L, "Changed"),
+                        )
+                    }.exceptionOrNull()
+                assertTrue(error is IllegalArgumentException)
+                assertTrue(error?.message.orEmpty().contains("direction cannot be changed"))
+                assertEquals(original, repository.loadTransactions().single())
+            } finally {
+                database.close()
+            }
+        }
+
+    @Test
     fun organizeCategoriesAndTagsWithoutDamagingHistoricalTransactions(): Unit =
         runTest {
             val database: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()

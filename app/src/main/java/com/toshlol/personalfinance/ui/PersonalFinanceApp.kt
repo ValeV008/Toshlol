@@ -185,6 +185,7 @@ fun PersonalFinanceApp(
     transactionsState: TransactionsUiState,
     actions: PersonalFinanceActions,
 ): Unit {
+    var selectedTransactionDetailsId: String? by rememberSaveable { mutableStateOf(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
     ModalNavigationDrawer(
@@ -259,6 +260,27 @@ fun PersonalFinanceApp(
                 BackupStatusNotice(actions.backupStatus)
                 androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
                     when {
+                        transactionsState.transactions.any { it.id == selectedTransactionDetailsId } -> {
+                            val transaction: FinanceTransaction =
+                                transactionsState.transactions.first {
+                                    it.id ==
+                                        selectedTransactionDetailsId
+                                }
+                            TransactionDetailsScreen(
+                                transaction = transaction,
+                                currency = uiState.currency,
+                                categories = transactionsState.categories,
+                                tags = transactionsState.tags,
+                                actions =
+                                    TransactionDetailsActions(
+                                        back = { selectedTransactionDetailsId = null },
+                                        edit = {
+                                            actions.transactions.edit(it)
+                                        },
+                                        delete = actions.transactions.delete,
+                                    ),
+                            )
+                        }
                         !uiState.isLoaded ->
                             ShowLoading(
                                 hasFailed = uiState.hasLoadFailed,
@@ -304,6 +326,7 @@ fun PersonalFinanceApp(
                                 TransactionsScreenActions(
                                     create = actions.transactions.create,
                                     edit = actions.transactions.edit,
+                                    openDetails = { selectedTransactionDetailsId = it.id },
                                     delete = actions.transactions.delete,
                                     monthChanged = actions.navigation.monthChanged,
                                     accountChanged = actions.navigation.accountChanged,
@@ -324,6 +347,7 @@ fun PersonalFinanceApp(
                                     actions.navigation.tagChanged,
                                     actions.transactions.create,
                                     actions.transactions.edit,
+                                    { selectedTransactionDetailsId = it.id },
                                     actions.transactions.delete,
                                     actions.transfers.edit,
                                     actions.transfers.form.delete,
@@ -343,6 +367,7 @@ fun PersonalFinanceApp(
                                     actions.navigation.tagChanged,
                                     actions.transactions.create,
                                     actions.transactions.edit,
+                                    { selectedTransactionDetailsId = it.id },
                                     actions.transactions.delete,
                                     actions.transfers.edit,
                                     actions.transfers.form.delete,
@@ -372,6 +397,7 @@ fun PersonalFinanceApp(
                                     OverviewScreenActions(
                                         create = actions.transactions.create,
                                         edit = actions.transactions.edit,
+                                        openDetails = { selectedTransactionDetailsId = it.id },
                                         delete = actions.transactions.delete,
                                         createTransfer = actions.transfers.create,
                                         editTransfer = actions.transfers.edit,
@@ -402,7 +428,6 @@ fun PersonalFinanceApp(
                                         amountChanged = actions.transactions.form.amountChanged,
                                         dateChanged = actions.transactions.form.dateChanged,
                                         noteChanged = actions.transactions.form.noteChanged,
-                                        directionChanged = actions.transactions.form.directionChanged,
                                         save = actions.transactions.form.save,
                                         categoryChanged = actions.transactions.form.categoryChanged,
                                         tagToggled = actions.transactions.form.tagToggled,

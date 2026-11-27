@@ -38,11 +38,13 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.text.AnnotatedString
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.CategoryDraft
@@ -184,8 +186,9 @@ class TransactionFlowTest {
     private fun verifyBottomActions(): Unit {
         listOf("Add expense", "Add income").forEach { action ->
             ui.clickText(action)
-            val direction: String = if (action == "Add expense") "EXPENSE" else "INCOME"
-            composeRule.onNodeWithTag("transaction-direction-$direction").assertIsSelected()
+            val direction: String = if (action == "Add expense") "Expense" else "Income"
+            composeRule.onNodeWithTag("transaction-direction-label").assert(hasText(direction))
+            composeRule.onAllNodesWithTag("transaction-direction-EXPENSE").assertCountEquals(0)
             ui.clickText("Cancel")
         }
         ui.clickText("Transfer money")
@@ -200,7 +203,7 @@ class TransactionFlowTest {
         assertOverviewSummaryValue("30.00")
         assertOverviewSummaryValue("10.00")
         assertOverviewSummaryValue("20.00")
-        ui.showText("Transfer · EUR 40.00")
+        ui.showText("Transfer \u00b7 EUR 40.00")
         assertOverviewSectionsAppearInReferenceOrder()
     }
 
@@ -279,8 +282,8 @@ class TransactionFlowTest {
     fun reviewEmptyAccountBeforeAndAfterArchiving(): Unit {
         navigateTo("Accounts")
         ui.showText("Add Account")
-        ui.showText("Type · Cash")
-        ui.showText("Balance · EUR 0.00")
+        ui.showText("Type \u00b7 Cash")
+        ui.showText("Balance \u00b7 EUR 0.00")
         ui.clickText("View Cash history")
         ui.showText("Cash history")
         ui.showText("No account activity yet")
@@ -322,8 +325,8 @@ class TransactionFlowTest {
             .performClick()
             .assertIsSelected()
         ui.clickText("Create Account")
-        ui.showText("Type · Credit card")
-        ui.showText("Balance · EUR -2.50")
+        ui.showText("Type \u00b7 Credit card")
+        ui.showText("Balance \u00b7 EUR -2.50")
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -333,8 +336,8 @@ class TransactionFlowTest {
         ui.enterText("Opening balance (EUR)", "-4.25")
         ui.enterText("Opening date (YYYY-MM-DD)", openingDate.toString())
         ui.clickText("Save changes")
-        ui.showText("Type · Credit card")
-        ui.showText("Balance · EUR -4.25")
+        ui.showText("Type \u00b7 Credit card")
+        ui.showText("Balance \u00b7 EUR -4.25")
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -349,8 +352,8 @@ class TransactionFlowTest {
             composeRule.onNodeWithTag("open-navigation-drawer").performClick()
             composeRule.onNodeWithTag("drawer-Accounts").performClick()
             ui.showText("Travel")
-            ui.showText("Type · Credit card")
-            ui.showText("Balance · EUR -4.25")
+            ui.showText("Type \u00b7 Credit card")
+            ui.showText("Balance \u00b7 EUR -4.25")
             ui.clickText("Edit Travel")
             ui.showText(openingDate.toString())
             ui.clickText("Back to Accounts")
@@ -385,8 +388,8 @@ class TransactionFlowTest {
         ui.showText("Balance  EUR 3.50")
         ui.showText("Archived")
         ui.showText("Read-only history")
-        ui.showText("Income · +EUR 2.50")
-        ui.showText("+EUR 1.00 · Transfer in")
+        ui.showText("Income \u00b7 +EUR 2.50")
+        ui.showText("+EUR 1.00 \u00b7 Transfer in")
         ui.showText("From Cash", substring = true)
         ui.clickText("Back")
     }
@@ -407,13 +410,13 @@ class TransactionFlowTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun verifyArchivedCounterpartTransferIsReadOnly(): Unit {
         ui.clickText("View Cash history")
-        val outgoingTransfer: String = "-EUR 1.00 · Transfer out"
+        val outgoingTransfer: String = "-EUR 1.00 \u00b7 Transfer out"
         composeRule.onNodeWithText(outgoingTransfer).assertHasNoClickAction()
         ui.clickText("Back")
     }
 
     private fun verifyActiveLedgerCannotEditArchivedCounterpartTransfer() {
-        val outgoingTransfer: String = "-EUR 1.00 · Transfer out"
+        val outgoingTransfer: String = "-EUR 1.00 \u00b7 Transfer out"
         navigateTo("Expenses")
         composeRule.waitUntil(15_000) {
             runCatching { !composeRule.onNodeWithText("Navigate").isDisplayed() }.getOrDefault(false)
@@ -451,8 +454,10 @@ class TransactionFlowTest {
         ui.clickText("Save")
         ui.selectOverviewAccount("Savings")
         ui.clickText("Expense \u00b7 EUR 8.25")
+        ui.clickText("Edit")
         ui.enterText("Note (optional)", "kept on Savings", "transaction-form")
         ui.clickText("Save")
+        composeRule.onNodeWithContentDescription("Back").performClick()
         ui.clickText("Add income")
         ui.showText("Selected account: Savings", "transaction-form")
         ui.enterText("Amount", "1.00", "transaction-form")
@@ -473,11 +478,17 @@ class TransactionFlowTest {
             .assertIsOn()
         ui.clickText("Save")
         ui.clickText("Expense \u00b7 EUR 8.25")
+        ui.clickText("Edit")
         composeRule.onNodeWithTag("transaction-amount").assert(hasText("EUR 8.25"))
-        composeRule.onNodeWithTag("transaction-direction-EXPENSE").assertIsSelected()
-        ui.showText(LocalDate.now().toString(), "transaction-form")
-        ui.showText("original note", "transaction-form")
-        ui.showText("Food", "transaction-form").assertIsSelected()
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
+        composeRule.onAllNodesWithTag("transaction-direction-INCOME").assertCountEquals(0)
+        composeRule
+            .onNodeWithTag("transaction-date")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString(LocalDate.now().toString())))
+        composeRule
+            .onNodeWithTag("transaction-note")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("original note")))
+        composeRule.onNode(hasText("Food") and hasAnyAncestor(hasTestTag("transaction-form"))).assertIsSelected()
         composeRule.onNodeWithTag("transaction-tag-${tagId("Lunch")}").assertIsOn()
         val context: Context = ApplicationProvider.getApplicationContext()
         val repository: com.toshlol.personalfinance.data.RoomTransactionRepository =
@@ -488,7 +499,7 @@ class TransactionFlowTest {
         ui.enterText("Amount", "9.00", "transaction-form")
         ui.clickText("Save")
         composeRule.activityRule.scenario.recreate()
-        ui.showText("Expense \u00b7 EUR 9.00")
+        composeRule.onNodeWithTag("transaction-detail-amount").assert(hasText("EUR 9.00"))
         val edited: com.toshlol.personalfinance.data.FinanceTransaction = runBlocking { repository.loadTransactions().single() }
         assertEquals(original.id, edited.id)
         assertEquals(original.createdAt, edited.createdAt)
@@ -510,7 +521,9 @@ class TransactionFlowTest {
                 accountsAfterAmountEdit.map { it.id }.toSet(),
             )
         assertEquals(900L, monthlyAfterAmountEdit.expenseMinor)
+        composeRule.onNodeWithContentDescription("Back").performClick()
         ui.clickText("Expense \u00b7 EUR 9.00")
+        ui.clickText("Edit")
         composeRule.onNodeWithTag("transaction-account-${accountId("Savings")}").performScrollTo().performClick()
         ui.clickText("Save")
         val moved: com.toshlol.personalfinance.data.FinanceTransaction = runBlocking { repository.loadTransactions().single() }
@@ -532,6 +545,7 @@ class TransactionFlowTest {
                 accounts.map { it.id }.toSet(),
             )
         assertEquals(900L, monthlyAfterAccountChange.expenseMinor)
+        composeRule.onNodeWithContentDescription("Back").performClick()
         ui.showOverview()
     }
 
@@ -605,7 +619,7 @@ class TransactionFlowTest {
         ui.clickText("Expense \u00b7 EUR 4.00")
         ui.clickText("Delete")
         ui.showText("Delete transaction?")
-        composeRule.onAllNodesWithText("Cancel").get(1).performClick()
+        composeRule.onNode(hasText("Cancel") and hasAnyAncestor(isDialog())).performClick()
         assertEquals(2, runBlocking { transactionRepository().loadTransactions().size })
         ui.clickText("Delete")
         ui.click(hasText("Delete") and hasAnyAncestor(isDialog()))
@@ -633,6 +647,115 @@ class TransactionFlowTest {
     }
 
     @Test
+    fun inspectDetailsThenEditWithFixedDirection() {
+        val repository: RoomTransactionRepository = transactionRepository()
+        ui.clickText("Add expense")
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
+        composeRule.onAllNodesWithTag("transaction-direction-INCOME").assertCountEquals(0)
+        ui.enterText("Amount", "4.25", "transaction-form")
+        ui.enterText("Note (optional)", "market lunch", "transaction-form")
+        ui.clickText("Food", "transaction-form")
+        composeRule.onNodeWithTag("transaction-tag-${tagId("Lunch")}").performScrollTo().performClick()
+        ui.clickText("Save")
+        ui.clickText("Expense \u00b7 EUR 4.25")
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        composeRule.onNodeWithTag("transaction-detail-amount").assert(hasText("EUR 4.25"))
+        ui.showText("Cash", "transaction-details")
+        ui.showText("Food", "transaction-details")
+        ui.showText("Lunch", "transaction-details")
+        ui.showText(LocalDate.now().toString(), "transaction-details")
+        ui.showText("market lunch", "transaction-details")
+        saveEvidenceScreenshot("ui-reference-refresh-03", "expense-details-normal.png")
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        navigateTo("Expenses")
+        showTransactionRow("-EUR 4.25")
+        composeRule.onNodeWithText("-EUR 4.25").performClick()
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        ui.showText("market lunch", "transaction-details")
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        navigateTo("Overview")
+        ui.clickText("Expense \u00b7 EUR 4.25")
+        val original: FinanceTransaction = runBlocking { repository.loadTransactions().single() }
+        composeRule.onNodeWithTag("transaction-details-edit").performClick()
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
+        composeRule.onAllNodesWithTag("transaction-direction-INCOME").assertCountEquals(0)
+        ui.enterText("Amount", "5.00", "transaction-form")
+        ui.enterText("Note (optional)", "revised lunch", "transaction-form")
+        ui.clickText("Save")
+        val edited: FinanceTransaction = runBlocking { repository.loadTransactions().single() }
+        assertEquals(original.id, edited.id)
+        assertEquals(original.accountId, edited.accountId)
+        assertEquals(TransactionDirection.EXPENSE, edited.direction)
+        assertEquals(500L, edited.amountMinor)
+        assertEquals("revised lunch", edited.note)
+        composeRule.onNodeWithTag("transaction-details-delete").performClick()
+        ui.showText("Delete transaction?")
+        composeRule.onNode(hasText("Cancel") and hasAnyAncestor(isDialog())).performClick()
+        assertEquals(edited, runBlocking { repository.loadTransactions().single() })
+        composeRule.onNodeWithTag("transaction-details-delete").performClick()
+        composeRule.onNode(hasText("Delete") and hasAnyAncestor(isDialog())).performClick()
+        assertTrue(runBlocking { repository.loadTransactions().isEmpty() })
+        ui.clickText("Add income")
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Income"))
+        composeRule.onAllNodesWithTag("transaction-direction-EXPENSE").assertCountEquals(0)
+        ui.enterText("Amount", "6.50", "transaction-form")
+        ui.clickText("Save")
+        navigateTo("Incomes")
+        showTransactionRow("+EUR 6.50")
+        composeRule.onNodeWithText("+EUR 6.50").performClick()
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        ui.showText("Income details")
+        ui.showText("Cash", "transaction-details")
+        saveEvidenceScreenshot("ui-reference-refresh-03", "income-details-normal.png")
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        navigateTo("Overview")
+        ui.clickText("Income \u00b7 EUR 6.50")
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        composeRule.onNodeWithTag("transaction-detail-amount").assert(hasText("EUR 6.50"))
+        ui.showText("Income details")
+        ui.showText("Cash", "transaction-details")
+        composeRule.onAllNodesWithTag("transaction-detail-Category").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("transaction-detail-Tags").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("transaction-detail-Note").assertCountEquals(0)
+    }
+
+    @Test
+    fun transactionDetailsRemainReadableAtLargeFontScale() {
+        val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val originalFontScale: String =
+            device
+                .executeShellCommand("settings get system font_scale")
+                .trim()
+                .toFloatOrNull()
+                ?.toString() ?: "1.0"
+        try {
+            device.executeShellCommand("settings put system font_scale 1.3")
+            composeRule.activityRule.scenario.recreate()
+            composeRule.activityRule.scenario.onActivity { activity -> assertTrue(activity.resources.configuration.fontScale >= 1.2f) }
+            ui.showOverview()
+            ui.clickText("Add expense")
+            ui.enterText("Amount", "10.00", "transaction-form")
+            ui.enterText("Note (optional)", "Large font expense", "transaction-form")
+            ui.clickText("Save")
+            ui.clickText("Expense \u00b7 EUR 10.00")
+            composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+            ui.showText("Large font expense", "transaction-details")
+            saveEvidenceScreenshot("ui-reference-refresh-03", "expense-details-large.png")
+            composeRule.onNodeWithContentDescription("Back").performClick()
+            ui.clickText("Add income")
+            ui.enterText("Amount", "12.00", "transaction-form")
+            ui.clickText("Save")
+            ui.clickText("Income \u00b7 EUR 12.00")
+            composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+            composeRule.onNodeWithTag("transaction-detail-Account").assert(hasText("Cash"))
+            saveEvidenceScreenshot("ui-reference-refresh-03", "income-details-large.png")
+        } finally {
+            device.executeShellCommand("settings put system font_scale $originalFontScale")
+            composeRule.activityRule.scenario.recreate()
+        }
+    }
+
+    @Test
     fun requiresAnActiveAccountBeforeSavingTransaction() {
         ui.clickText("Add expense")
         ui.enterText("Amount", "2.00", "transaction-form")
@@ -650,7 +773,8 @@ class TransactionFlowTest {
     @Test
     fun transactionEntryRemainsUsableAtLargeFontScale() {
         ui.clickText("Add income")
-        composeRule.onNodeWithTag("transaction-direction-INCOME").assertIsSelected()
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Income"))
+        composeRule.onAllNodesWithTag("transaction-direction-INCOME").assertCountEquals(0)
         composeRule.onNodeWithTag("transaction-account-${accountId("Cash")}").assertIsDisplayed()
         ui.showText("Amount", "transaction-form")
         ui.showText("Date (YYYY-MM-DD)", "transaction-form")
@@ -671,13 +795,13 @@ class TransactionFlowTest {
         ui.enterText("New account name", "Savings", "category-tag-list")
         ui.enterText("New account opening balance", "3.00", "category-tag-list")
         ui.clickText("Create account", "category-tag-list")
-        ui.showText("Savings · Bank · EUR 3.00", "category-tag-list")
+        ui.showText("Savings \u00b7 Bank \u00b7 EUR 3.00", "category-tag-list")
         ui.click(hasText("Edit Cash", substring = true), "category-tag-list")
         ui.click(hasText("Edit Savings", substring = true), "category-tag-list")
         ui.enterText("Account opening balance", "5.00", "category-tag-list")
         ui.enterText("Account opening date (YYYY-MM-DD)", "2026-01-01", "category-tag-list")
         ui.clickText("Save account details", "category-tag-list")
-        ui.showText("Savings · Bank · EUR 5.00", "category-tag-list")
+        ui.showText("Savings \u00b7 Bank \u00b7 EUR 5.00", "category-tag-list")
         ui.click(hasText("Edit Cash", substring = true), "category-tag-list")
         ui.enterText("Account opening date (YYYY-MM-DD)", LocalDate.now().toString(), "category-tag-list")
         ui.clickText("Save account details", "category-tag-list")
@@ -731,7 +855,7 @@ class TransactionFlowTest {
         ui.showText("Choose two different Accounts.", "transfer-form")
         composeRule.onNodeWithTag("transfer-destination-${accountId("Savings")}").performScrollTo().performClick()
         ui.clickText("Save")
-        ui.showText("Transfer · EUR 10.00")
+        ui.showText("Transfer \u00b7 EUR 10.00")
         showOverviewAccount("Cash", "-10.00")
         showOverviewAccount("Savings", "15.00")
         ui.showOverview()
@@ -746,12 +870,12 @@ class TransactionFlowTest {
         closeClassificationManagement()
         showOverviewAccount("Cash", "-10.00").performClick()
         ui.showText("Cash history")
-        ui.showText("-EUR 10.00 · Transfer out")
+        ui.showText("-EUR 10.00 \u00b7 Transfer out")
         ui.showText("To Reserve", substring = true)
         ui.clickText("Back")
         showOverviewAccount("Reserve", "15.00").performClick()
         ui.showText("Reserve history")
-        ui.showText("+EUR 10.00 · Transfer in")
+        ui.showText("+EUR 10.00 \u00b7 Transfer in")
         ui.showText("From Cash", substring = true)
         ui.clickText("Back")
         navigateTo("Income")
@@ -868,6 +992,7 @@ class TransactionFlowTest {
         ui.showText("12.50")
         ui.showText("Net")
         ui.showText("-12.50")
+        ui.clickText("Expense \u00b7 EUR 12.50")
         ui.clickText("Delete")
         ui.showText("Delete transaction?")
         ui.click(hasText("Delete") and hasAnyAncestor(isDialog()))
@@ -904,7 +1029,7 @@ class TransactionFlowTest {
         accountNameField.performTextReplacement("Wallet")
         accountNameField.assert(hasText("Wallet"))
         ui.clickText("Save account details", "category-tag-list")
-        ui.showText("Wallet · Cash · EUR -8.25", "category-tag-list", substring = true)
+        ui.showText("Wallet \u00b7 Cash \u00b7 EUR -8.25", "category-tag-list", substring = true)
         closeClassificationManagement()
         showOverviewAccount("Wallet", "-8.25")
     }
@@ -1134,12 +1259,23 @@ class TransactionFlowTest {
         openOrganizerFromCurrentArea()
         ui.showText("Food \u00b7 expense", "category-tag-list")
         editCategory(fixture.category.id)
+        ui.showText("Edit Category", "category-tag-list")
         ui.enterText("Category name", "Groceries", "category-tag-list")
-        ui.clickText("Save category", "category-tag-list")
+        composeRule
+            .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("category-editor")))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Groceries")))
+        ui.clickText("Save category", "category-editor")
         ui.showText("Groceries \u00b7 expense", "category-tag-list")
         ui.showText("Lunch", "category-tag-list")
         editTag(fixture.tag.id)
+        ui.showText("Edit Tag", "category-tag-list")
+        composeRule
+            .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("tag-editor")))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Lunch")))
         ui.enterText("Tag name", "Dinner", "category-tag-list")
+        composeRule
+            .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("tag-editor")))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Dinner")))
         ui.clickText("Save tag", "category-tag-list")
         ui.show(
             hasText("Dinner") and hasAnyAncestor(hasTestTag("tag-row-${fixture.tag.id}")),
@@ -1199,6 +1335,7 @@ class TransactionFlowTest {
         navigateTo("Expenses")
         ui.showText(fixture.monthLabel)
         ui.clickText("-EUR 12.50")
+        ui.clickText("Edit")
         composeRule
             .onNodeWithTag("transaction-tag-${fixture.tag.id}")
             .performScrollTo()
@@ -1210,6 +1347,7 @@ class TransactionFlowTest {
             .assertIsOff()
             .assertIsNotEnabled()
         ui.clickText("Cancel")
+        composeRule.onNodeWithContentDescription("Back").performClick()
     }
 
     private fun assertArchivedJourneyReferences(fixture: ClassificationJourneyFixture): Unit {
@@ -1305,18 +1443,16 @@ class TransactionFlowTest {
         composeRule.onNodeWithTag("transaction-tag-${tagId("Reimbursable")}").assertIsOn()
         ui.clickText("Save")
         ui.clickText("Expense \u00b7 EUR 8.25")
-        composeRule.onNodeWithTag("transaction-direction-INCOME").performClick()
-        ui.showText("Uncategorized", "transaction-form").assertIsSelected()
-        ui.showText("Salary", "transaction-form")
-        composeRule.onNodeWithTag("transaction-tag-${tagId("Lunch")}").assertIsNotEnabled()
-        ui.showText("Reimbursable", "transaction-form").assertIsOn()
-        ui.clickText("Salary", "transaction-form")
-        ui.clickText("Save")
-        ui.showText("Income \u00b7 EUR 8.25")
-        ui.showText("Salary", substring = true)
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        composeRule.onNodeWithTag("transaction-details-edit").performClick()
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
+        composeRule.onAllNodesWithTag("transaction-direction-INCOME").assertCountEquals(0)
+        ui.clickText("Cancel")
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        composeRule.onNodeWithTag("transaction-detail-amount").assert(hasText("EUR 8.25"))
         ui.showText("Reimbursable", substring = true)
-        composeRule.onNodeWithText("Food", substring = true).assertDoesNotExist()
-        composeRule.onNodeWithText("Lunch", substring = true).assertDoesNotExist()
+        ui.showText("Food", substring = true)
+        ui.showText("Lunch", substring = true)
     }
 
     @Test
@@ -1346,6 +1482,7 @@ class TransactionFlowTest {
         navigateTo("Budgets")
         ui.enterText("Budget name", "Household")
         ui.enterText("Monthly limit (EUR)", "20.00")
+        ui.dismissKeyboard()
         composeRule.onNodeWithTag("budget-account-${accountId("Cash")}").performScrollTo().performClick()
         composeRule.onNodeWithTag("budget-account-${accountId("Cash")}").assertIsSelected()
         selectBudgetCategoryAndTag()
@@ -1423,9 +1560,11 @@ class TransactionFlowTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun verifyBudgetCanBecomeOverBudget(): Unit {
         ui.selectOverviewAccount("Cash")
-        ui.clickText("Expense · EUR 12.50")
+        ui.clickText("Expense \u00b7 EUR 12.50")
+        ui.clickText("Edit")
         ui.enterText("Amount", "25.00", "transaction-form")
         ui.clickText("Save")
+        composeRule.onNodeWithContentDescription("Back").performClick()
         ui.showText("Remaining  EUR -5.00")
         ui.showText("Over budget")
         navigateTo("Budgets")
@@ -1574,7 +1713,7 @@ class TransactionFlowTest {
         listOf("Budgets", "Settings").forEach { area ->
             navigateTo(area)
             ui.clickText("Add transaction")
-            composeRule.onNodeWithTag("transaction-direction-EXPENSE").assertIsSelected()
+            composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
             ui.clickText("Cancel")
         }
         ui.clickText("Manage categories and tags")
@@ -1587,8 +1726,9 @@ class TransactionFlowTest {
         navigateTo(area)
         listOf("Add expense", "Add income").forEach { action ->
             ui.clickText(action)
-            val direction: String = if (action == "Add expense") "EXPENSE" else "INCOME"
-            composeRule.onNodeWithTag("transaction-direction-$direction").assertIsSelected()
+            val direction: String = if (action == "Add expense") "Expense" else "Income"
+            composeRule.onNodeWithTag("transaction-direction-label").assert(hasText(direction))
+            composeRule.onAllNodesWithTag("transaction-direction-EXPENSE").assertCountEquals(0)
             ui.clickText("Cancel")
         }
         ui.clickText("Transfer money")
@@ -1629,7 +1769,7 @@ class TransactionFlowTest {
             when (area) {
                 "Expenses" -> "Add expense"
                 "Income", "Incomes" -> "Add income"
-                "Accounts" -> "Balance · EUR 0.00"
+                "Accounts" -> "Balance \u00b7 EUR 0.00"
                 "Budgets" -> "Monthly expense limits"
                 else -> "Currency: EUR"
             }
@@ -1986,7 +2126,10 @@ class TransactionFlowTest {
                 }
                 return
             }
-            if (description.methodName == "editTransactionKeepsIdentityAndRecalculatesBothAccountBalances") {
+            if (
+                description.methodName == "editTransactionKeepsIdentityAndRecalculatesBothAccountBalances" ||
+                description.methodName == "inspectDetailsThenEditWithFixedDirection"
+            ) {
                 val context: Context = ApplicationProvider.getApplicationContext()
                 runBlocking {
                     val fixtures: FinanceTestFixtures = FinanceTestFixtures(AppDatabase.getInstance(context))

@@ -59,7 +59,6 @@ data class TransactionFormActions(
     val amountChanged: (String) -> Unit,
     val dateChanged: (String) -> Unit,
     val noteChanged: (String) -> Unit,
-    val directionChanged: (TransactionDirection) -> Unit,
     val save: () -> Unit,
     val categoryChanged: (String?) -> Unit,
     val tagToggled: (String) -> Unit,
@@ -136,31 +135,12 @@ private fun TransactionEntryDialog(
                     ) {
                         Text(if (state.editingId == null) "New transaction" else "Edit transaction", color = Color.White)
                     }
-                    Row(Modifier.fillMaxWidth()) {
-                        TransactionDirection.entries.forEach { direction ->
-                            TextButton(
-                                onClick = { actions.directionChanged(direction) },
-                                Modifier
-                                    .weight(1f)
-                                    .semantics {
-                                        role = Role.RadioButton
-                                        selected = state.direction == direction
-                                    }.testTag("transaction-direction-${direction.name}"),
-                            ) {
-                                Text(
-                                    direction.name.lowercase().replaceFirstChar(Char::uppercase),
-                                    color =
-                                        if (state.direction ==
-                                            direction
-                                        ) {
-                                            Color(0xFFFFD23F)
-                                        } else {
-                                            Color.White
-                                        },
-                                )
-                            }
-                        }
-                    }
+                    Text(
+                        if (state.direction == TransactionDirection.EXPENSE) "Expense" else "Income",
+                        Modifier.fillMaxWidth().testTag("transaction-direction-label"),
+                        color = Color.White,
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Text("Account", color = Color.White, style = MaterialTheme.typography.titleSmall)
                     Text(
                         "Selected account: ${state.accounts
@@ -193,9 +173,13 @@ private fun TransactionEntryDialog(
                         fontSize = 40.sp,
                         fontWeight = FontWeight.Bold,
                     )
-                    OutlinedTextField(state.note, actions.noteChanged, label = {
-                        Text("Note (optional)")
-                    }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(
+                        state.note,
+                        actions.noteChanged,
+                        label = { Text("Note (optional)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("transaction-note"),
+                    )
                     TransactionDateField(state.date, actions.dateChanged)
                     Text("Category (optional)", color = Color.White, style = MaterialTheme.typography.titleSmall)
                     CategoryChoice("Uncategorized", state.categoryId == null) { actions.categoryChanged(null) }
@@ -351,7 +335,7 @@ fun TransactionDateField(
         onValueChange = onValueChange,
         label = { Text("Date (YYYY-MM-DD)") },
         singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("transaction-date"),
         colors =
             OutlinedTextFieldDefaults.colors(
                 focusedTextColor = Color.White,

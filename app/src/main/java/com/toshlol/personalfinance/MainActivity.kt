@@ -172,6 +172,11 @@ class MainActivity : ComponentActivity() {
                                     form =
                                         TransactionFormActions(
                                             close = transactionsViewModel::closeForm,
+                                            discard = transactionsViewModel::discardForm,
+                                            cancelDiscard = transactionsViewModel::cancelDiscardForm,
+                                            openPicker = transactionsViewModel::openTransactionPicker,
+                                            closePicker = transactionsViewModel::closeTransactionPicker,
+                                            closeNote = transactionsViewModel::closeNoteEditor,
                                             amountChanged = transactionsViewModel::updateAmount,
                                             dateChanged = transactionsViewModel::updateDate,
                                             noteChanged = transactionsViewModel::updateNote,

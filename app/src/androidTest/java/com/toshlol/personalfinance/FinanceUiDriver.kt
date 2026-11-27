@@ -5,6 +5,7 @@ import android.view.inputmethod.InputMethodManager
 import android.view.inspector.WindowInspector
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
@@ -19,14 +20,22 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import java.time.LocalDate
+import java.time.chrono.IsoChronology
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatterBuilder
+import java.time.format.FormatStyle
+import java.util.Locale
 
 /** Waits for observable UI state, including controls created by lazy containers. */
 class FinanceUiDriver(
@@ -59,7 +68,34 @@ class FinanceUiDriver(
     fun clickText(
         text: String,
         containerTag: String? = null,
-    ): Unit = click(hasText(text), containerTag)
+    ) {
+        val transactionFormVisible: Boolean = rule.onAllNodesWithTag("transaction-form").fetchSemanticsNodes().isNotEmpty()
+        if (transactionFormVisible && containerTag == "transaction-form" && text !in setOf("Category", "Tags", "Account", "Date")) {
+            clickText("Category", containerTag)
+            val categoryOption: Boolean =
+                rule
+                    .onAllNodes(hasText(text) and hasAnyAncestor(hasTestTag("transaction-category-picker")))
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            if (categoryOption) {
+                clickText(text, "transaction-category-picker")
+            } else {
+                clickText("Tags", containerTag)
+                clickText(text, "transaction-tags-picker")
+                clickText("Done", "transaction-tags-picker")
+            }
+            return
+        }
+        if (transactionFormVisible && containerTag == null && text == "Save") {
+            rule.onNodeWithTag("transaction-save").performClick()
+            return
+        }
+        if (transactionFormVisible && containerTag == null && text == "Cancel") {
+            rule.onNodeWithTag("transaction-cancel").performClick()
+            return
+        }
+        click(hasText(text), containerTag)
+    }
 
     fun click(
         matcher: SemanticsMatcher,
@@ -83,7 +119,51 @@ class FinanceUiDriver(
             }
             return
         }
-        showText(label, containerTag).performTextReplacement(value)
+        if (label == "Note (optional)" && containerTag == "transaction-form") {
+            rule.onNodeWithTag("transaction-open-note").performScrollTo().performClick()
+            showText(label).performTextReplacement(value)
+            dismissKeyboard()
+            clickText("Done")
+            return
+        }
+        if (label == "Date (YYYY-MM-DD)" && containerTag == "transaction-form") {
+            rule.onNode(hasText("Date") and hasAnyAncestor(hasTestTag("transaction-form"))).performScrollTo().performClick()
+            val targetDate: LocalDate = LocalDate.parse(value)
+            rule.onNodeWithContentDescription("Switch to text input mode").performClick()
+            val locale: Locale = Locale.getDefault()
+            val localizedDatePattern: String =
+                DateTimeFormatterBuilder
+                    .getLocalizedDateTimePattern(FormatStyle.SHORT, null, IsoChronology.INSTANCE, locale)
+                    .replace(Regex("y+"), "yyyy")
+            val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern(localizedDatePattern, locale)
+            val formattedDate: String = targetDate.format(formatter)
+            val inputDate: String = formattedDate.filter(Char::isDigit)
+            val dateInput: SemanticsNodeInteraction =
+                rule.onNode(hasText("Date") and hasAnyAncestor(hasTestTag("transaction-calendar")))
+            rule.waitUntil(TIMEOUT_MILLIS) { dateInput.isDisplayed() }
+            dateInput.performTextReplacement("")
+            dateInput.performTextInput(inputDate)
+            dateInput.performImeAction()
+            rule.waitUntil(TIMEOUT_MILLIS) {
+                rule.onAllNodes(hasText(formattedDate)).fetchSemanticsNodes().isNotEmpty()
+            }
+            dateInput.assert(hasText(formattedDate))
+            clickText("Done")
+            return
+        }
+        val editorTag: String? =
+            when (label) {
+                "Category name" -> "category-editor"
+                "Tag name" -> "tag-editor"
+                else -> null
+            }
+        val field: SemanticsNodeInteraction =
+            if (editorTag != null && rule.onAllNodesWithTag(editorTag).fetchSemanticsNodes().isNotEmpty()) {
+                showText(label, editorTag)
+            } else {
+                showText(label, containerTag)
+            }
+        field.performClick().performTextReplacement(value)
         dismissKeyboard()
     }
 
@@ -119,6 +199,8 @@ class FinanceUiDriver(
     ) {
         rule.waitUntil(TIMEOUT_MILLIS) {
             try {
+                val scopedMatcher: SemanticsMatcher = scopeToContainer(matcher, containerTag)
+                if (rule.onAllNodes(scopedMatcher).fetchSemanticsNodes().size == 1) return@waitUntil true
                 rule.onNodeWithTag(containerTag).performScrollToNode(matcher)
                 true
             } catch (notYetPresent: AssertionError) {

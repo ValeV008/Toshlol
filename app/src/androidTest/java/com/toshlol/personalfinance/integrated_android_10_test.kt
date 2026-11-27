@@ -2,25 +2,33 @@
 
 package com.toshlol.personalfinance
 
+import android.content.Context
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.test.core.app.ActivityScenario
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import com.toshlol.personalfinance.data.AppDatabase
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -96,7 +104,7 @@ class IntegratedAndroid10Test {
         composeRule.onNodeWithContentDescription("Back").performClick()
         navigateTo("Incomes")
         ui.showText("Wages edited", substring = true)
-        ui.showText("EUR 30.00")
+        ui.showText("EUR 30.00 this month")
     }
 
     private fun recordAndEditExpense(): Unit {
@@ -117,7 +125,7 @@ class IntegratedAndroid10Test {
         composeRule.onNodeWithContentDescription("Back").performClick()
         navigateTo("Expenses")
         ui.showText("Market edited", substring = true)
-        ui.showText("EUR 12.00")
+        ui.showText("EUR 12.00 this month")
         capture("expenses-integrated.png")
     }
 
@@ -139,11 +147,11 @@ class IntegratedAndroid10Test {
     private fun reviewTransferListsAndHistories(): Unit {
         navigateTo("Expenses")
         ui.showText("-EUR 6.00 · Transfer out")
-        ui.showText("EUR 12.00")
+        ui.showText("EUR 12.00 this month")
         capture("transfer-expenses-paired.png")
         navigateTo("Incomes")
         ui.showText("+EUR 6.00 · Transfer in")
-        ui.showText("EUR 30.00")
+        ui.showText("EUR 30.00 this month")
         capture("transfer-income-paired.png")
         navigateTo("Accounts")
         ui.clickText("View Cash history")
@@ -175,7 +183,13 @@ class IntegratedAndroid10Test {
         navigateTo("Budgets")
         ui.enterText("Budget name", "Food limit")
         ui.enterText("Monthly limit (EUR)", "10.00")
-        ui.clickText("Cash", "budgets-screen")
+        composeRule
+            .onNodeWithTag("budget-account-${accountId("Cash")}")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsNotSelected()
+            .performClick()
+            .assertIsSelected()
         ui.clickText("Food", "budgets-screen")
         ui.clickText("Save Budget")
         ui.showText("Spent  EUR 12.00")
@@ -193,7 +207,7 @@ class IntegratedAndroid10Test {
         ui.clickText("Cash", "budgets-screen")
         ui.clickText("Weekend", "budgets-screen")
         ui.clickText("Save Budget")
-        ui.showText("Weekend spending")
+        composeRule.onNodeWithText("Weekend spending").performScrollTo().assertIsDisplayed()
         assertBothBudgetCardsShowSpending("12.00")
     }
 
@@ -208,7 +222,7 @@ class IntegratedAndroid10Test {
         composeRule.onNodeWithTag("next-month").performClick()
         assertBothBudgetCardsShowSpending("12.00")
         navigateTo("Expenses")
-        ui.clickText("Accounts (2 selected)")
+        composeRule.onNodeWithTag("open-account-drawer").assertIsDisplayed().performClick()
         composeRule.onNodeWithContentDescription("Cash Account selection").performClick().assertIsOff()
         composeRule.onNodeWithContentDescription("Reserve Account selection").performClick().assertIsOff()
         capture("drawer-empty-selection-integrated.png")
@@ -220,10 +234,10 @@ class IntegratedAndroid10Test {
         assertBothBudgetCardsShowSpending("12.00")
         capture("overview-empty-selection-with-budget.png")
         navigateTo("Expenses")
-        ui.showText("EUR 0.00")
+        ui.showText("EUR 0.00 this month")
         ui.showText("No Expenses activity for this month and Account selection.")
         navigateTo("Incomes")
-        ui.showText("EUR 0.00")
+        ui.showText("EUR 0.00 this month")
         ui.showText("No Income activity for this month and Account selection.")
         navigateTo("Overview")
     }
@@ -236,19 +250,17 @@ class IntegratedAndroid10Test {
                 .trim()
                 .toFloatOrNull()
                 ?.toString() ?: "1.0"
-        composeRule.activityRule.scenario.close()
         try {
             device.executeShellCommand("settings put system font_scale 1.3")
-            ActivityScenario.launch(MainActivity::class.java).use { scenario: ActivityScenario<MainActivity> ->
-                scenario.recreate()
-                scenario.onActivity { activity: MainActivity ->
-                    assertTrue("System larger-font setting did not apply", activity.resources.configuration.fontScale >= 1.2f)
-                }
-                assertRestartedLargeFontState()
-                completeAndCancelPickerFlows(device)
+            composeRule.activityRule.scenario.recreate()
+            composeRule.activityRule.scenario.onActivity { activity: MainActivity ->
+                assertTrue("System larger-font setting did not apply", activity.resources.configuration.fontScale >= 1.2f)
             }
+            assertRestartedLargeFontState()
+            completeAndCancelPickerFlows(device)
         } finally {
             device.executeShellCommand("settings put system font_scale $originalFontScale")
+            composeRule.activityRule.scenario.recreate()
         }
     }
 
@@ -310,8 +322,43 @@ class IntegratedAndroid10Test {
     }
 
     private fun navigateTo(destination: String): Unit {
-        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
-        composeRule.onNodeWithTag("drawer-$destination").performClick()
+        if (composeRule.onAllNodesWithTag("overview-root").fetchSemanticsNodes().isNotEmpty()) {
+            repeat(3) {
+                composeRule.onNodeWithTag("overview-root").performTouchInput {
+                    swipe(start = center.copy(y = center.y * 0.2f), end = center.copy(y = center.y * 0.85f), durationMillis = 450)
+                }
+            }
+        }
+        composeRule.onNodeWithTag("open-navigation-drawer").assertIsDisplayed().performClick()
+        val destinationNode = composeRule.onNodeWithTag("drawer-$destination")
+        val viewportWidth =
+            composeRule.activity.resources.displayMetrics.widthPixels
+                .toFloat()
+        composeRule.waitUntil(10_000L) {
+            val destinationBounds = destinationNode.fetchSemanticsNode().boundsInRoot
+            destinationBounds.left >= 0f && destinationBounds.right <= viewportWidth
+        }
+        destinationNode.assertIsDisplayed().performClick()
+        if (destination == "Overview") {
+            composeRule.onNodeWithTag("overview-root").assertIsDisplayed()
+        } else if (destination == "Categories & Tags") {
+            composeRule.onNodeWithTag("category-tag-list").assertIsDisplayed()
+        } else {
+            val expectedArea: String = if (destination == "Incomes") "Incomes" else destination
+            composeRule.onNodeWithTag("current-area").assertTextEquals(expectedArea)
+        }
+    }
+
+    private fun accountId(name: String): String {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        return runBlocking {
+            FinanceTestFixtures(AppDatabase.getInstance(context))
+                .accounts
+                .loadSetup()
+                .accounts
+                .single { it.name == name }
+                .id
+        }
     }
 
     private fun assertBothBudgetCardsShowSpending(amount: String): Unit {

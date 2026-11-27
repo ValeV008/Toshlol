@@ -1,6 +1,6 @@
 # 05: Reference By date Expense and Income lists
 
-Status: ready-for-agent
+Status: claimed
 
 Blocked by: 02, 03
 
@@ -31,6 +31,28 @@ Prerequisite tickets: [02: Active Account drawer and archived Account journeys](
 - [ ] Match the owning reference as closely as possible at normal font size, including layout, spacing, typography, colors, generic icons, amounts, and control placement, with only agreed adaptations. Retain the normal/large-font screenshots above; do not defer this slice's fidelity or behavior coverage to integration.
 - [ ] Pass the full repository [ticket completion checklist](../../../docs/research/ai-ui-testing.md#ticket-completion) against finished changes: all JVM and Python host-runner tests, Android lint/Kotlin formatting and required builds, both host-driven Android 10 Overview restart checks, and the full unfiltered Android 10 connected suite with no failures, errors, or skipped tests. Focused tests alone do not complete the ticket.
 - [ ] Record device/API, check results and test counts, screenshots, reports, failure evidence, and limitations in the ticket's Answer. Leave unresolved if a required check is unavailable or failing. Do not claim manual TalkBack/Switch Access testing that the user declined.
+
+## Answer
+
+Implemented the Expense and Income By date lists, including month/account summaries, date grouping and subtotals, filters, contextual empty states, transfer membership and navigation, transaction details, and the three labeled actions. Added accessible tags for month navigation, account scope, and transaction rows. Status remains `claimed` because the required unfiltered Android suite has not passed.
+
+Captured API 29 evidence in [evidence/05](evidence/05/): `expenses-normal.png`, `expenses-large-font.png`, `expenses-empty.png`, `expenses-filtered.png`, and matching Income screenshots. The prior host-driven Overview restart run passed both selected and empty scope scenarios on `emulator-5556`; evidence: `build/overview-persistence/20261127T111031638791Z/`. It was not rerun during the latest isolated triage because ticket 04 was using that emulator.
+
+Checks completed on API 29 emulator `emulator-5556` (`xperia_xz2_compact_2(AVD) - 10`) and locally:
+
+- `python -m unittest discover -s scripts -p 'test_*.py'`: 15/15 passed.
+- `:app:testDebugUnitTest :app:lintDebug :app:ktlintCheck :app:assembleDebug :app:assembleDebugAndroidTest`: passed after `:app:ktlintFormat`.
+- Focused instrumentation passed: `preserveSelectedMonthFinanceAndTransferRules`, `MonthlyLedgerTest.showDirectionTotalsAndPairedTransferInDayGroupedLedgers`, `OverviewAccountSelectionTest.shareMonthAndActiveAccountScopeAcrossDestinations`, `TransactionFlowTest.navigateFilterTransactionsAndQuickAddFromEveryMainArea`, `TransactionFlowTest.editTransactionKeepsIdentityAndRecalculatesBothAccountBalances`, `TransactionFlowTest.accountManagementWrapsArchiveActionAndKeepsArchivedHistoryReadOnly`, and `TransactionFlowTest.inspectDetailsThenEditWithFixedDirection` (1/1 each on their latest passing runs).
+- After the Ticket 04 merge and test-driver fixes, `IntegratedAndroid10Test.operateRedesignedAppOnAndroid10` passed on API 29 / Android 10 (`emulator-5556`, `xperia_xz2_compact_2(AVD) - 10`): 1/1, 0 failures, 0 skips, in 5m 4s. This includes the drawer navigation, large-font restart, and overlapping-Budget path; the scrolled `Weekend spending` title and both `Spent EUR 12.00` cards were asserted. Log: `build/ticket05-integrated-focused-5556-budget-scroll.log`.
+- `TransactionFlowTest.recordAndEditTransferThroughFullScreenEntry` has not completed successfully in isolation. Across three attempts, two failed at the existing Categories & Tags setup: `New account name` was found but not displayed while entering an account. The earlier attempt passed that setup and reached the second stale `>` month-arrow click; all four month changes in this journey are now migrated to semantic tags. The transfer journey did pass in the first unfiltered run.
+- `TransactionFlowTest.renameAndArchiveClassificationsWithoutChangingTransactions` failed before reaching the ledger while clicking the offscreen `Add category` control in Categories & Tags. This organizer screen is outside ticket 05.
+- The pre-ticket-04-merge serial unfiltered suite on `emulator-5556` completed 106/106 tests, 0 skipped, 3 failed. Full output: `build/ticket05-connected-full-final-20261127.log`. `createBudgetAndSeeExpenseProgressOnBudgetsAndOverview` and `refreshClassificationChoicesWithoutResettingMonth` both passed isolated reruns (1/1 each; logs: `build/ticket05-budget-overview-isolated-20261127.log` and `build/ticket05-refresh-isolated-20261127.log`). The latter failure dump displayed the expected `Household` EditableText value; its isolated run passed without a test change. The transfer journey passed in the unfiltered suite.
+- `editTransactionKeepsIdentityAndRecalculatesBothAccountBalances` failed before the Ticket 04 merge: its repository read returned 900 minor units, but the detail screen displayed `EUR 8.25` after Activity recreation. The isolated run reproduced this result (`build/ticket05-amount-reload-isolated-20261127.log`). I merged integration commit `f7d7191` (Ticket 04 production changes) and resolved test-driver overlaps by preserving Ticket 04's Note/Date editor flows and Ticket 05's category/tag editor scoping. The amount/reload test now passes 1/1 on the merged code (`build/ticket05-amount-after-ticket04-20261127.log`).
+- Remaining completion gates: rerun both host-driven Android 10 Overview restart checks against the current merged tree, then run the full unfiltered connected Android 10 suite serially on API 29 with no failures, errors, or skipped tests. The earlier host evidence predates the latest Ticket 04 merge and was not rerun during this triage. Preserve the resulting reports and update this Answer with exact counts. No failure is attributed to emulator overlap. Ticket 05 remains `claimed` and unresolved until these gates pass.
+
+The test expectation updates retain value and direction assertions while matching the new row hierarchy: monthly totals now assert the full `EUR … this month` label and day subtotals separately; fixed account/direction headers use their stable semantics; transaction rows use stable ID tags and unsigned amount labels; and the Income details journey selects an Income row while continuing to assert Income direction in details. The fixed account drawer opener is asserted visible and clicked directly.
+
+No manual TalkBack/Switch Access review is claimed. Ticket 05 remains unresolved until a serial unfiltered API 29 connected suite rerun against the current changes passes with no failures or skipped tests.
 
 ## Delivery boundaries
 

@@ -1,10 +1,10 @@
 # 07: Reference Budget cards and separate editing
 
-Status: ready-for-agent
+Status: claimed
 
 Blocked by: 02
 
-Approval: the user approved this breakdown and its blocking edges on 2026-11-23. Publication is documentation only; implementation has not started.
+Approval: the user approved this breakdown and its blocking edges on 2026-11-23. Implementation is in progress on the isolated Ticket 07 branch.
 
 **What to build:** Users review one reference-style card per monthly Budget and create/edit definitions on a separate screen while their existing saved scopes remain independent of main Account selection.
 
@@ -22,7 +22,7 @@ Prerequisite tickets: [02: Active Account drawer and archived Account journeys](
 - [ ] Plus opens separate creation; tapping a card opens editing. Remove the always-visible inline editor while preserving all existing fields, filters, nonempty explicit Account scope, positive amount validation, and stable saved identity.
 - [ ] Recurrence, no carryover, independent overlap, OR/AND restriction matching, all-month edits, and preserved archived scopes/history remain correct. Drawer Account changes do not alter the header, cards, or definitions.
 - [ ] Do not redo the already-settled legacy Budget conversion or add Budget deletion/stopping/archival. Existing Backups remain valid.
-- [ ] `preserveBudgetModelAndSeparateEditor` and `operateBudgetDrawerWithoutChangingBudgetScope` assert public progress and displayed values. Capture list, creation/editing, empty/over-budget, and large-font evidence. Verify part-aware spending when allocation support is present or lands later.
+- [ ] `preserveBudgetModelAndSeparateEditor` and `operateBudgetDrawerWithoutChangingBudgetScope` assert public progress and displayed values. Capture list, creation/editing, empty/over-budget, and large-font evidence. Verify part-aware spending when allocation support is present or lands later. Current captures: [budget list](../evidence/07/budget-list-normal.png), [creation](../evidence/07/budget-creation-normal.png), [editing](../evidence/07/budget-editing-normal.png), [Account drawer](../evidence/07/budget-account-drawer.png), [large-font combined restrictions](../evidence/07/large-font-combined.png), [over-budget](../evidence/07/large-font-over-budget.png), [category-only](../evidence/07/large-font-category-only.png), and [tag-only](../evidence/07/large-font-tag-only.png). Empty-state screenshot remains pending the combined full suite.
 
 ## Verification and completion
 
@@ -34,3 +34,14 @@ Prerequisite tickets: [02: Active Account drawer and archived Account journeys](
 ## Delivery boundaries
 
 Implement the approved slice end to end, preserving prerequisites and existing working finance behavior. Reuse existing public boundaries and do small necessary prefactoring before changing the live journey; avoid broad rewrites and screen-specific test interfaces. Later capabilities belong to their owning tickets, and incomplete controls must not be exposed. Publication is documentation only and does not authorize implementation, migrations, installation, or release. Keep the previously implemented effort and its evidence unchanged.
+
+## Answer
+
+Implementation and focused verification are in progress. The normal-font budget list image was refreshed after the 48dp month-control fix; it shows centered month navigation with both arrow controls visible. The linked screenshots are preserved under `issues/evidence/07/` and are separate from the earlier design effort.
+
+- Focused device: Android 10 / API 29 emulator `emulator-5554`.
+- `preserveBudgetModelAndSeparateEditor`: passed, 1 test, 0 failures. This run includes the 48dp next-month control width and screen-bound assertions.
+- Earlier focused budget drawer navigation: passed, 1 test, 0 failures. It verifies changing the drawer Account does not change the Budget scope.
+- Host checks already completed: Python runner 15/15 and both host-driven API 29 Overview process-restart checks passed.
+- Kotlin formatting, main and Android-test compilation, and debug APK/Android-test APK assembly passed after the latest UI change. The Android connected full suite remains pending until Ticket 05 passes its gate and this branch is updated to the new integration tip. Keep this ticket claimed until that combined suite and remaining completion checks pass.
+- The contextual empty-state image and final reports/counts will be added after the required full suite. No manual TalkBack/Switch Access test is claimed.

@@ -90,6 +90,7 @@ data class TransactionsUiState(
     val tagCategoryId: String? = null,
     val editingTagId: String? = null,
     val isBudgetsVisible: Boolean = false,
+    val isBudgetEditorVisible: Boolean = false,
     val budgets: List<CategoryBudget> = emptyList(),
     val recurringBudgets: List<RecurringBudgetProgress> = emptyList(),
     val budgetMonth: String =
@@ -769,6 +770,7 @@ class TransactionsViewModel(
                 mutableUiState.value =
                     uiState.value.copy(
                         isBudgetsVisible = true,
+                        isBudgetEditorVisible = false,
                         budgets = budgetRepository.load(),
                         recurringBudgets = recurringBudgetRepository.load(month),
                         budgetMonth = month.toString(),
@@ -786,6 +788,18 @@ class TransactionsViewModel(
 
     fun closeBudgets() {
         mutableUiState.value = uiState.value.copy(isBudgetsVisible = false, selectedArea = "Overview", error = null)
+    }
+
+    fun closeBudgetEditor() {
+        mutableUiState.value =
+            uiState.value.copy(
+                isBudgetEditorVisible = false,
+                editingBudgetId = null,
+                budgetName = "",
+                budgetAmount = "",
+                budgetScope = BudgetEditorScope(),
+                error = null,
+            )
     }
 
     fun updateBudgetMonth(value: String) {
@@ -859,6 +873,7 @@ class TransactionsViewModel(
         mutableUiState.value =
             uiState.value.copy(
                 editingBudgetId = null,
+                isBudgetEditorVisible = true,
                 budgetName = "",
                 budgetAmount = "",
                 budgetScope = BudgetEditorScope(),
@@ -871,6 +886,7 @@ class TransactionsViewModel(
         mutableUiState.value =
             uiState.value.copy(
                 editingBudgetId = budget.id,
+                isBudgetEditorVisible = true,
                 budgetName = budget.name,
                 budgetAmount = formatAmount(budget.totals.limitMinor, uiState.value.currency),
                 budgetScope = BudgetEditorScope(budget.accountIds, budget.restrictions),
@@ -910,6 +926,7 @@ class TransactionsViewModel(
                     uiState.value.copy(
                         recurringBudgets = recurringBudgets,
                         editingBudgetId = null,
+                        isBudgetEditorVisible = false,
                         budgetName = "",
                         budgetAmount = "",
                         budgetScope = BudgetEditorScope(),

@@ -173,6 +173,7 @@ class IntegratedAndroid10Test {
 
     private fun createFilteredBudget(): Unit {
         navigateTo("Budgets")
+        composeRule.onNodeWithTag("budget-add").performClick()
         ui.enterText("Budget name", "Food limit")
         ui.enterText("Monthly limit (EUR)", "10.00")
         ui.clickText("Cash", "budgets-screen")
@@ -184,10 +185,11 @@ class IntegratedAndroid10Test {
     }
 
     private fun editLimitAndCreateOverlappingBudget(): Unit {
-        ui.clickText("Edit Budget")
+        ui.clickText("Food limit")
         ui.enterText("Monthly limit (EUR)", "20.00")
         ui.clickText("Save changes")
         ui.showText("Remaining  EUR 8.00")
+        composeRule.onNodeWithTag("budget-add").performClick()
         ui.enterText("Budget name", "Weekend spending")
         ui.enterText("Monthly limit (EUR)", "15.00")
         ui.clickText("Cash", "budgets-screen")

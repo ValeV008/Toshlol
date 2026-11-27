@@ -7,11 +7,13 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertRangeInfoEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -42,6 +44,7 @@ import org.junit.runner.RunWith
 import java.io.File
 import java.io.OutputStream
 import java.time.YearMonth
+import java.time.format.DateTimeFormatter
 
 @RunWith(AndroidJUnit4::class)
 class BudgetAccessibilityTest {
@@ -54,10 +57,23 @@ class BudgetAccessibilityTest {
     @Suppress("ktlint:standard:no-unit-return")
     fun operateNamedBudgetEditorAtLargeFont(): Unit {
         composeRule.setContent { LargeFontBudgetEditor(createLargeFontBudgetState()) }
+        assertBudgetCardAtLargeFont()
+        saveScreenEvidence("budget-card-large-font.png")
+        composeRule.onNodeWithTag("budget-card-household").performClick()
         assertBudgetProgressAndEditorVisible()
         assertLargeFontFilterControls()
         captureCategoryAndTagRestrictionSummaries()
         verifyAccountSelectionValidation()
+    }
+
+    @Test
+    @Suppress("ktlint:standard:no-unit-return")
+    fun showsContextualEmptyBudgetState(): Unit {
+        composeRule.setContent {
+            LargeFontBudgetEditor(createLargeFontBudgetState().copy(recurringBudgets = emptyList(), isBudgetEditorVisible = false))
+        }
+        composeRule.onNodeWithText("No Budgets for this month.").assertIsDisplayed()
+        saveScreenEvidence("budget-empty-large-font.png")
     }
 
     @Test
@@ -76,6 +92,7 @@ class BudgetAccessibilityTest {
                         FinanceTag("weekend", "Occasion", null, null, true),
                         FinanceTag("holiday", "holiday", null, null, true),
                     ),
+                isBudgetEditorVisible = true,
             )
         composeRule.setContent { LargeFontBudgetEditor(renamedState) }
         composeRule.onNodeWithText("Categories: Pantry (Archived)").performScrollTo().assertIsDisplayed()
@@ -126,6 +143,7 @@ class BudgetAccessibilityTest {
             tags = createLargeFontTags(),
             recurringBudgets = listOf(budget),
             editingBudgetId = budget.id,
+            isBudgetEditorVisible = false,
             budgetName = budget.name,
             budgetAmount = "200.00",
             budgetScope =
@@ -190,7 +208,16 @@ class BudgetAccessibilityTest {
                     },
                 ),
             create = {},
-            edit = {},
+            edit = { budget: RecurringBudgetProgress ->
+                state.value =
+                    state.value.copy(
+                        editingBudgetId = budget.id,
+                        isBudgetEditorVisible = true,
+                        budgetName = budget.name,
+                        budgetAmount = "200.00",
+                        budgetScope = BudgetEditorScope(budget.accountIds, budget.restrictions),
+                    )
+            },
             save = {
                 state.value =
                     state.value.copy(
@@ -213,18 +240,31 @@ class BudgetAccessibilityTest {
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun assertBudgetProgressAndEditorVisible(): Unit {
-        composeRule.onNodeWithTag("budget-card-title-household").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Accounts: Cash").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Categories: Groceries").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Tags: holiday (Archived), weekend").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Spent  EUR 225.00").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Remaining  EUR -25.00").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Over budget").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("budget-editor").assertIsDisplayed()
         composeRule.onNodeWithText("Budget name").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Monthly limit (EUR)").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Expense Categories").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Dining \u00B7 Archived").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Salary").assertDoesNotExist()
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    private fun assertBudgetCardAtLargeFont(): Unit {
+        composeRule.onNodeWithTag("budget-card-title-household").performScrollTo().assertIsDisplayed()
+        composeRule
+            .onNodeWithText(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeRule.onNodeWithText("Accounts: Cash").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Categories: Groceries").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Tags: holiday (Archived), weekend").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Spent  EUR 225.00").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Limit  EUR 200.00").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Overspent  EUR 25.00").performScrollTo().assertIsDisplayed()
+        composeRule
+            .onNodeWithTag("budget-progress-household")
+            .performScrollTo()
+            .assertRangeInfoEquals(ProgressBarRangeInfo(1f, 0f..1f))
     }
 
     @Suppress("ktlint:standard:no-unit-return")

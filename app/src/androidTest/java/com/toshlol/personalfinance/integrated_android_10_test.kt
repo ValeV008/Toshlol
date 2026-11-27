@@ -96,7 +96,7 @@ class IntegratedAndroid10Test {
         composeRule.onNodeWithContentDescription("Back").performClick()
         navigateTo("Incomes")
         ui.showText("Wages edited", substring = true)
-        ui.showText("EUR 30.00")
+        ui.showText("EUR 30.00 this month")
     }
 
     private fun recordAndEditExpense(): Unit {
@@ -117,7 +117,7 @@ class IntegratedAndroid10Test {
         composeRule.onNodeWithContentDescription("Back").performClick()
         navigateTo("Expenses")
         ui.showText("Market edited", substring = true)
-        ui.showText("EUR 12.00")
+        ui.showText("EUR 12.00 this month")
         capture("expenses-integrated.png")
     }
 
@@ -139,11 +139,11 @@ class IntegratedAndroid10Test {
     private fun reviewTransferListsAndHistories(): Unit {
         navigateTo("Expenses")
         ui.showText("-EUR 6.00 · Transfer out")
-        ui.showText("EUR 12.00")
+        ui.showText("EUR 12.00 this month")
         capture("transfer-expenses-paired.png")
         navigateTo("Incomes")
         ui.showText("+EUR 6.00 · Transfer in")
-        ui.showText("EUR 30.00")
+        ui.showText("EUR 30.00 this month")
         capture("transfer-income-paired.png")
         navigateTo("Accounts")
         ui.clickText("View Cash history")
@@ -210,7 +210,7 @@ class IntegratedAndroid10Test {
         composeRule.onNodeWithTag("next-month").performClick()
         assertBothBudgetCardsShowSpending("12.00")
         navigateTo("Expenses")
-        ui.clickText("Accounts (2 selected)")
+        composeRule.onNodeWithTag("open-account-drawer").assertIsDisplayed().performClick()
         composeRule.onNodeWithContentDescription("Cash Account selection").performClick().assertIsOff()
         composeRule.onNodeWithContentDescription("Reserve Account selection").performClick().assertIsOff()
         capture("drawer-empty-selection-integrated.png")
@@ -222,10 +222,10 @@ class IntegratedAndroid10Test {
         assertBothBudgetCardsShowSpending("12.00")
         capture("overview-empty-selection-with-budget.png")
         navigateTo("Expenses")
-        ui.showText("EUR 0.00")
+        ui.showText("EUR 0.00 this month")
         ui.showText("No Expenses activity for this month and Account selection.")
         navigateTo("Incomes")
-        ui.showText("EUR 0.00")
+        ui.showText("EUR 0.00 this month")
         ui.showText("No Income activity for this month and Account selection.")
         navigateTo("Overview")
     }

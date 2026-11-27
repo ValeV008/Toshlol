@@ -165,6 +165,7 @@ class FinanceUiDriver(
             }
         field.performClick().performTextReplacement(value)
         dismissKeyboard()
+        dismissKeyboard()
     }
 
     fun show(

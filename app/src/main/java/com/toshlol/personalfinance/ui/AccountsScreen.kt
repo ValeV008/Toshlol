@@ -22,8 +22,13 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -37,9 +42,8 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val accountsPageGray: Color = Color(0xFFF1F2F4)
-private val accountsCharcoal: Color = Color(0xFF292B2F)
-private val accountsYellow: Color = Color(0xFFFFD23F)
+private val accountsPageGray: Color = Color(0xFFF7F6F2)
+private val accountsHeaderBlue: Color = Color(0xFF2878B8)
 private val accountsPageHorizontalPadding: Dp = 18.dp
 private val accountsPageVerticalPadding: Dp = 16.dp
 private val accountsListItemSpacing: Dp = 12.dp
@@ -75,6 +79,7 @@ fun AccountsScreen(
     actions: AccountsScreenActions,
 ): Unit {
     val selectedMonth: YearMonth = parseSelectedMonth(state.selectedMonth)
+    var selectedView: String by rememberSaveable { mutableStateOf("Active") }
     Column(Modifier.fillMaxSize().background(accountsPageGray)) {
         ShowAccountMonthHeader(
             title = if (state.isAccountEditorVisible) getAccountEditorTitle(state) else "Accounts",
@@ -95,16 +100,31 @@ fun AccountsScreen(
             if (state.isAccountEditorVisible) {
                 ShowAccountEditor(state, actions)
             } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("Active", "Archived").forEach { view: String ->
+                        TextButton(
+                            onClick = { selectedView = view },
+                            modifier =
+                                Modifier.testTag("accounts-view-$view").semantics {
+                                    stateDescription = if (selectedView == view) "Selected" else "Not selected"
+                                },
+                        ) { Text(view) }
+                    }
+                }
+                val visibleAccounts: List<Account> = state.accounts.filter { it.isArchived == (selectedView == "Archived") }
                 Text("Closing balances for ${formatMonthLabel(selectedMonth)}")
-                if (state.accounts.isEmpty()) {
+                if (visibleAccounts.isEmpty()) {
                     Card(
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         shape = RoundedCornerShape(accountCardCornerRadius),
                     ) {
-                        Text("No Accounts yet", Modifier.fillMaxWidth().padding(accountCardPadding))
+                        Text(
+                            if (selectedView == "Archived") "No archived Accounts" else "No active Accounts yet",
+                            Modifier.fillMaxWidth().padding(accountCardPadding),
+                        )
                     }
                 }
-                state.accounts.forEach { account: Account ->
+                visibleAccounts.forEach { account: Account ->
                     ShowAccountManagementCard(
                         account = account,
                         balanceMinor = state.monthlyOverview.closingBalancesMinor[account.id] ?: 0L,
@@ -112,7 +132,9 @@ fun AccountsScreen(
                         actions = actions,
                     )
                 }
-                Button(onClick = actions.addAccount, modifier = Modifier.fillMaxWidth()) { Text("Add Account") }
+                if (selectedView == "Active") {
+                    Button(onClick = actions.addAccount, modifier = Modifier.fillMaxWidth()) { Text("Add Account") }
+                }
             }
         }
     }
@@ -127,7 +149,11 @@ private fun ShowAccountManagementCard(
     currency: String,
     actions: AccountsScreenActions,
 ): Unit {
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(accountCardCornerRadius)) {
+    Card(
+        modifier = Modifier.testTag("account-card-${account.id}"),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        shape = RoundedCornerShape(accountCardCornerRadius),
+    ) {
         Column(
             Modifier.fillMaxWidth().padding(accountCardPadding),
             verticalArrangement = Arrangement.spacedBy(accountCardItemSpacing),
@@ -224,7 +250,7 @@ internal fun ShowAccountMonthHeader(
     monthChanged: (String) -> Unit,
 ) {
     Column(
-        Modifier.fillMaxWidth().background(accountsCharcoal).padding(
+        Modifier.fillMaxWidth().background(accountsHeaderBlue).padding(
             start = accountHeaderHorizontalPadding,
             end = accountHeaderHorizontalPadding,
             top = accountHeaderTopPadding,
@@ -236,7 +262,7 @@ internal fun ShowAccountMonthHeader(
             TextButton(
                 onClick = { monthChanged(month.minusMonths(1).toString()) },
                 modifier = Modifier.semantics { contentDescription = "Previous month" },
-            ) { Text("‹", color = accountsYellow, style = MaterialTheme.typography.headlineMedium) }
+            ) { Text("‹", color = Color.White, style = MaterialTheme.typography.headlineMedium) }
             Text(
                 formatMonthLabel(month),
                 color = Color.White,
@@ -246,7 +272,7 @@ internal fun ShowAccountMonthHeader(
             TextButton(
                 onClick = { monthChanged(month.plusMonths(1).toString()) },
                 modifier = Modifier.semantics { contentDescription = "Next month" },
-            ) { Text("›", color = accountsYellow, style = MaterialTheme.typography.headlineMedium) }
+            ) { Text("›", color = Color.White, style = MaterialTheme.typography.headlineMedium) }
         }
     }
 }

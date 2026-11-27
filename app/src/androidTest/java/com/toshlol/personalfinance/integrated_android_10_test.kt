@@ -271,7 +271,9 @@ class IntegratedAndroid10Test {
         ui.showText("Backup exported successfully.")
         capture("settings-export-completed.png")
         ui.clickText("Export Backup")
-        assertTrue(device.wait(Until.hasObject(By.pkg("com.android.documentsui")), 10_000L))
+        val canceledExportSaveButton: androidx.test.uiautomator.UiObject2? =
+            device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), 10_000L)
+        assertTrue("Android document picker did not show Save after export was canceled", canceledExportSaveButton != null)
         device.pressBack()
         ui.showText("Backup export canceled.")
         capture("settings-export-canceled.png")

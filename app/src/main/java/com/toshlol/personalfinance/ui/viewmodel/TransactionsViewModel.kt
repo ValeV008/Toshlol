@@ -143,7 +143,10 @@ class TransactionsViewModel(
                 val transfers: List<FinanceTransfer> = transferManagement.loadTransfers()
                 val selectedMonth: YearMonth = runCatching { YearMonth.parse(uiState.value.selectedMonth) }.getOrDefault(YearMonth.now())
                 val recurringBudgets: List<RecurringBudgetProgress> = recurringBudgetRepository.load(selectedMonth)
-                val selectedAccountIds: Set<String> = preferences.loadOverviewAccountIds()
+                val savedSelectedAccountIds: Set<String> = preferences.loadOverviewAccountIds()
+                val activeAccountIds: Set<String> = accounts.filterNot(Account::isArchived).map(Account::id).toSet()
+                val selectedAccountIds: Set<String> = savedSelectedAccountIds.intersect(activeAccountIds)
+                if (selectedAccountIds != savedSelectedAccountIds) preferences.saveOverviewAccountIds(selectedAccountIds)
                 val lastTransactionAccountId: String? = preferences.loadLastTransactionAccountId()
                 mutableUiState.value =
                     uiState.value.copy(
@@ -230,10 +233,29 @@ class TransactionsViewModel(
     }
 
     fun toggleOverviewAccount(id: String) {
-        val selectedAccountIds: Set<String> = uiState.value.selectedOverviewAccountIds
+        val state: TransactionsUiState = uiState.value
+        if (state.accounts.none { it.id == id && !it.isArchived }) return
+        val selectedAccountIds: Set<String> = state.selectedOverviewAccountIds
         val updatedAccountIds: Set<String> = if (id in selectedAccountIds) selectedAccountIds - id else selectedAccountIds + id
         mutableUiState.value = uiState.value.copy(selectedOverviewAccountIds = updatedAccountIds)
         viewModelScope.launch { preferences.saveOverviewAccountIds(updatedAccountIds) }
+    }
+
+    fun toggleAllOverviewAccounts() {
+        val state: TransactionsUiState = uiState.value
+        val activeAccountIds: Set<String> =
+            state.accounts
+                .filterNot(Account::isArchived)
+                .map(Account::id)
+                .toSet()
+        val selectedAccountIds: Set<String> =
+            if (activeAccountIds.isNotEmpty() && activeAccountIds.all { it in state.selectedOverviewAccountIds }) {
+                emptySet()
+            } else {
+                activeAccountIds
+            }
+        mutableUiState.value = state.copy(selectedOverviewAccountIds = selectedAccountIds)
+        viewModelScope.launch { preferences.saveOverviewAccountIds(selectedAccountIds) }
     }
 
     fun setAccountDrawerOpen(isOpen: Boolean) {
@@ -599,9 +621,12 @@ class TransactionsViewModel(
                 val accounts: List<Account> = accountManagement.loadAccounts()
                 val activeAccount: Account? = accounts.firstOrNull { !it.isArchived }
                 val currentState: TransactionsUiState = uiState.value
+                val selectedAccountIds: Set<String> = currentState.selectedOverviewAccountIds - id
+                preferences.saveOverviewAccountIds(selectedAccountIds)
                 mutableUiState.value =
                     currentState.copy(
                         accounts = accounts,
+                        selectedOverviewAccountIds = selectedAccountIds,
                         accountId = activeAccount?.id.orEmpty(),
                         accountName = activeAccount?.name.orEmpty(),
                         error = null,

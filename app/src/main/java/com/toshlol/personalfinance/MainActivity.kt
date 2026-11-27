@@ -260,6 +260,9 @@ class MainActivity : ComponentActivity() {
                                     create = transactionsViewModel::beginBudgetCreate,
                                     edit = transactionsViewModel::beginBudgetEdit,
                                     save = transactionsViewModel::saveBudget,
+                                    accountDrawerChanged = transactionsViewModel::setAccountDrawerOpen,
+                                    overviewAccountToggled = transactionsViewModel::toggleOverviewAccount,
+                                    overviewAllAccountsToggled = transactionsViewModel::toggleAllOverviewAccounts,
                                 ),
                             accountHistory =
                                 AccountHistoryActions(
@@ -282,6 +285,7 @@ class MainActivity : ComponentActivity() {
                                     tagChanged = transactionsViewModel::updateSelectedTag,
                                     overviewAccountToggled = transactionsViewModel::toggleOverviewAccount,
                                     accountDrawerChanged = transactionsViewModel::setAccountDrawerOpen,
+                                    overviewAllAccountsToggled = transactionsViewModel::toggleAllOverviewAccounts,
                                 ),
                             exportBackup = { exportBackup.launch("Toshlol-Backup.json") },
                             importBackup = importSelectedBackup,

@@ -1,6 +1,8 @@
 package com.toshlol.personalfinance.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,11 +19,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -48,37 +53,61 @@ fun BudgetsScreen(
 ): Unit {
     val selectedMonth: YearMonth? = runCatching { YearMonth.parse(state.budgetMonth) }.getOrNull()
     val legacyBudgets: List<CategoryBudget> = state.budgets.filter { it.month.toString() == state.budgetMonth }
-    Column(
-        Modifier
-            .fillMaxSize()
-            .testTag("budgets-screen")
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text("Budgets", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-        BudgetMonthNavigation(selectedMonth, actions.monthChanged)
-        Text("Monthly expense limits", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-        state.recurringBudgets.forEach { budget ->
-            BudgetProgressCard(
-                state = budget.toBudgetProgressCardState(state.categories, state.tags),
-                accounts = state.accounts,
-                currency = state.currency,
-                onEdit = { actions.edit(budget) },
+    Box(Modifier.fillMaxSize().referenceAccountDrawerGesture(state.isAccountDrawerOpen, actions.accountDrawerChanged)) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .testTag("budgets-screen")
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                Modifier.fillMaxWidth().background(Color(0xFF2878B8)).padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    "Budgets",
+                    color = Color.White,
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.semantics { heading() },
+                )
+                TextButton(
+                    onClick = { actions.accountDrawerChanged(true) },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Open account selection" },
+                ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+            }
+            BudgetMonthNavigation(selectedMonth, actions.monthChanged)
+            Text("Monthly expense limits", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            state.recurringBudgets.forEach { budget ->
+                BudgetProgressCard(
+                    state = budget.toBudgetProgressCardState(state.categories, state.tags),
+                    accounts = state.accounts,
+                    currency = state.currency,
+                    onEdit = { actions.edit(budget) },
+                )
+            }
+            legacyBudgets.forEach { budget ->
+                BudgetProgressCard(budget.toBudgetProgressCardState(), state.accounts, state.currency)
+            }
+            if (state.recurringBudgets.isEmpty() && legacyBudgets.isEmpty()) Text("No Budgets for this month.")
+            OutlinedButton(onClick = actions.close, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back to overview") }
+            OutlinedButton(onClick = onAddTransaction, modifier = Modifier.heightIn(min = 48.dp)) { Text("Add transaction") }
+            Button(onClick = actions.create, modifier = Modifier.heightIn(min = 48.dp).testTag("budget-create")) { Text("Create Budget") }
+            BudgetEditor(state, actions)
+        }
+        if (state.isAccountDrawerOpen) {
+            ReferenceAccountDrawer(
+                state,
+                ReferenceAccountDrawerActions(
+                    close = { actions.accountDrawerChanged(false) },
+                    monthChanged = actions.monthChanged,
+                    accountToggled = actions.overviewAccountToggled,
+                    allAccountsToggled = actions.overviewAllAccountsToggled,
+                ),
             )
         }
-        legacyBudgets.forEach { budget ->
-            BudgetProgressCard(
-                budget.toBudgetProgressCardState(),
-                state.accounts,
-                state.currency,
-            )
-        }
-        if (state.recurringBudgets.isEmpty() && legacyBudgets.isEmpty()) Text("No Budgets for this month.")
-        OutlinedButton(onClick = actions.close, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back to overview") }
-        OutlinedButton(onClick = onAddTransaction, modifier = Modifier.heightIn(min = 48.dp)) { Text("Add transaction") }
-        Button(onClick = actions.create, modifier = Modifier.heightIn(min = 48.dp).testTag("budget-create")) { Text("Create Budget") }
-        BudgetEditor(state, actions)
     }
 }
 

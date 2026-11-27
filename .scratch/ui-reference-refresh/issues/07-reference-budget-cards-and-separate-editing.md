@@ -41,6 +41,7 @@ Implementation and focused verification are in progress. The normal-font budget 
 
 - Focused device: Android 10 / API 29 emulator `emulator-5554`.
 - `preserveBudgetModelAndSeparateEditor`: passed, 1 test, 0 failures. This run includes the 48dp next-month control width and screen-bound assertions.
+- After the combined suite exposed merged-card semantics in the budget accessibility journeys, `BudgetAccessibilityTest.operateNamedBudgetEditorAtLargeFont` and `BudgetAccessibilityTest.showsRenamedCategoryAndTagNamesForSavedBudget` passed serially on Android 10 / API 29 `emulator-5554` (1/1 each, 0 failures). Card-child finders use the unmerged tree; the over-budget card assertion and screenshot are captured before navigating to the separate editor. The second journey retains its existing visible `Selected:` checks for renamed archived Categories and Tags.
 - Earlier focused budget drawer navigation: passed, 1 test, 0 failures. It verifies changing the drawer Account does not change the Budget scope.
 - Host checks already completed: Python runner 15/15 and both host-driven API 29 Overview process-restart checks passed.
 - Kotlin formatting, main and Android-test compilation, and debug APK/Android-test APK assembly passed after the latest UI change. The Android connected full suite remains pending until Ticket 05 passes its gate and this branch is updated to the new integration tip. Keep this ticket claimed until that combined suite and remaining completion checks pass.

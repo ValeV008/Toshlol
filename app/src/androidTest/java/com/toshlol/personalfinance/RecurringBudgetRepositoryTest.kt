@@ -37,6 +37,43 @@ class RecurringBudgetRepositoryTest {
     private var currentTime: Long = 500L
 
     @Test
+    fun archivingAccountKeepsExistingBudgetScopeAndSpending(): Unit =
+        runTest {
+            val database: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
+            try {
+                val fixtures: FinanceTestFixtures = FinanceTestFixtures(database)
+                val account: Account = fixtures.createFirstAccount("Cash")
+                val category: FinanceCategory = saveExpenseCategory(fixtures, "Groceries")
+                val month: YearMonth = YearMonth.of(2026, 10)
+                saveExpense(fixtures, BudgetTestExpense(account, 2_500L, LocalDate.of(2026, 10, 4), category.id))
+                val budgets: RoomRecurringBudgetRepository =
+                    RoomRecurringBudgetRepository(
+                        database,
+                        { "archived-account-budget" },
+                        { 500L },
+                    )
+                budgets.save(RecurringBudgetDraft(null, "Household", 10_000L, setOf(account.id)), month)
+
+                fixtures.accounts.archiveAccount(account.id)
+
+                val archivedAccount: Account =
+                    fixtures.accounts
+                        .loadSetup()
+                        .accounts
+                        .single()
+                val actualBudget: RecurringBudgetProgress =
+                    budgets
+                        .load(month)
+                        .single()
+                assertTrue(archivedAccount.isArchived)
+                assertEquals(setOf(account.id), actualBudget.accountIds)
+                assertEquals(2_500L, actualBudget.totals.spentMinor)
+            } finally {
+                database.close()
+            }
+        }
+
+    @Test
     fun preserveFiltersThroughRenamesAndArchives(): Unit =
         runTest {
             val database: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()

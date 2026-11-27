@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -18,13 +17,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -35,7 +32,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.CategoryBudget
@@ -58,8 +54,6 @@ private val ExpenseRed: Color = Color(0xFFBE3B3B)
 private val EDGE_GESTURE_WIDTH = 32.dp
 private val EDGE_GESTURE_DISTANCE = 48.dp
 private const val LARGE_FONT_SCALE: Float = 1.2f
-private const val DRAWER_WIDTH_FRACTION: Float = 0.86f
-private const val DRAWER_OVERLAY_ALPHA: Float = 0.35f
 
 data class OverviewScreenActions(
     val create: (TransactionDirection) -> Unit,
@@ -72,6 +66,7 @@ data class OverviewScreenActions(
     val overviewAccountToggled: (String) -> Unit,
     val accountDrawerChanged: (Boolean) -> Unit,
     val openNavigationDrawer: () -> Unit = {},
+    val overviewAllAccountsToggled: () -> Unit = {},
 )
 
 private data class OverviewScreenContentState(
@@ -157,7 +152,17 @@ private fun OverviewScreenScaffold(
         )
         if (!contentState.useStackedActions) ReferenceQuickActions(actions.create, actions.createTransfer, false)
     }
-    if (state.isAccountDrawerOpen) AccountSelectionDrawer(state, contentState.projection, actions)
+    if (state.isAccountDrawerOpen) {
+        ReferenceAccountDrawer(
+            state,
+            ReferenceAccountDrawerActions(
+                close = { actions.accountDrawerChanged(false) },
+                monthChanged = actions.monthChanged,
+                accountToggled = actions.overviewAccountToggled,
+                allAccountsToggled = actions.overviewAllAccountsToggled,
+            ),
+        )
+    }
 }
 
 @Composable
@@ -180,7 +185,13 @@ private fun OverviewScrollableContent(
                     )
             },
     ) {
-        OverviewMonthHeader(contentState.selectedMonth, actions.monthChanged, contentState.useStackedActions, actions.openNavigationDrawer)
+        OverviewMonthHeader(
+            contentState.selectedMonth,
+            actions.monthChanged,
+            contentState.useStackedActions,
+            actions.openNavigationDrawer,
+            { actions.accountDrawerChanged(true) },
+        )
         Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             OverviewSummaryCard(contentState.projection, state.currency, contentState.useStackedActions)
             if (contentState.useStackedActions) ReferenceQuickActions(actions.create, actions.createTransfer, true)
@@ -299,6 +310,7 @@ private fun OverviewMonthHeader(
     monthChanged: (String) -> Unit,
     useStackedActions: Boolean,
     openNavigationDrawer: () -> Unit,
+    openAccountDrawer: () -> Unit,
 ): Unit {
     Column(Modifier.fillMaxWidth().background(OverviewBlue).padding(start = 12.dp, end = 18.dp, top = 10.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -315,8 +327,15 @@ private fun OverviewMonthHeader(
                 "Overview",
                 color = Color.White,
                 style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.semantics { heading() },
+                modifier = Modifier.weight(1f).semantics { heading() },
             )
+            TextButton(
+                onClick = openAccountDrawer,
+                modifier =
+                    Modifier.heightIn(min = 48.dp).testTag("open-account-drawer").semantics {
+                        contentDescription = "Open account selection"
+                    },
+            ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
         }
         if (useStackedActions) {
             Text(
@@ -391,60 +410,6 @@ private fun AccountCard(
                 Text(account.type.label + if (account.isArchived) " · Archived" else "", style = MaterialTheme.typography.bodySmall)
             }
             Text("$currency ${formatMoney(balanceMinor, currency)}", style = MaterialTheme.typography.titleMedium)
-        }
-    }
-}
-
-@Composable
-private fun AccountSelectionDrawer(
-    state: TransactionsUiState,
-    projection: MonthlyOverview,
-    actions: OverviewScreenActions,
-) {
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = DRAWER_OVERLAY_ALPHA)), contentAlignment = Alignment.CenterEnd) {
-        Column(
-            Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(
-                    DRAWER_WIDTH_FRACTION,
-                ).shadow(12.dp)
-                .background(Color.White)
-                .verticalScroll(rememberScrollState())
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Accounts", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                TextButton(
-                    onClick = { actions.accountDrawerChanged(false) },
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("account-drawer-close"),
-                ) { Text("Close") }
-            }
-            Text(
-                projection.month.format(
-                    java.time.format.DateTimeFormatter
-                        .ofPattern("MMMM yyyy"),
-                ),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            state.accounts.forEach { account ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(account.name, style = MaterialTheme.typography.titleMedium)
-                        if (account.isArchived) Text("Archived", style = MaterialTheme.typography.bodySmall)
-                        Text("${state.currency} ${formatMoney(projection.closingBalancesMinor[account.id] ?: 0L, state.currency)}")
-                    }
-                    Switch(
-                        checked = account.id in state.selectedOverviewAccountIds,
-                        onCheckedChange = { actions.overviewAccountToggled(account.id) },
-                        modifier =
-                            Modifier.heightIn(min = 48.dp).semantics {
-                                contentDescription = "${account.name} Account selection"
-                                stateDescription = if (account.id in state.selectedOverviewAccountIds) "Selected" else "Not selected"
-                            },
-                    )
-                }
-            }
         }
     }
 }

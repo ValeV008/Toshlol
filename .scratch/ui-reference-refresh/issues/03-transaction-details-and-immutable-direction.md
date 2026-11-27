@@ -34,7 +34,7 @@ Prerequisite tickets: [01: Reference navigation shell and Overview](01-reference
 
 ## Answer
 
-Implemented and verified on branch `ui-reference-refresh-03`, synced with integration commit `577c80a` (ticket 02). Ticket 03 remains a separate branch for the integration owner to merge.
+Implemented and verified on branch `ui-reference-refresh-03`, synced with integration commit `577c80a` (ticket 02), then merged into `ui-reference-refresh` as commit `8627b86`.
 
 - Device: Android 10 / API 29 emulator `emulator-5556` (`xperia_xz2_compact_2(AVD) - 10`).
 - Critical journeys: the focused budget + classification regressions passed 2/2; `inspectDetailsThenEditWithFixedDirection` and the full connected suite passed. The suite covers details display, editing, fixed direction, delete confirmation/cancellation, persistence, account/identity, and Backup behavior via public application interfaces.

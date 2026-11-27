@@ -83,7 +83,20 @@ class FinanceUiDriver(
             }
             return
         }
-        showText(label, containerTag).performTextReplacement(value)
+        val editorTag: String? =
+            when (label) {
+                "Category name" -> "category-editor"
+                "Tag name" -> "tag-editor"
+                else -> null
+            }
+        val field: SemanticsNodeInteraction =
+            if (editorTag != null && rule.onAllNodesWithTag(editorTag).fetchSemanticsNodes().isNotEmpty()) {
+                showText(label, editorTag)
+            } else {
+                showText(label, containerTag)
+            }
+        field.performClick().performTextReplacement(value)
+        dismissKeyboard()
         dismissKeyboard()
     }
 

@@ -1,6 +1,6 @@
 # 05: Reference By date Expense and Income lists
 
-Status: ready-for-agent
+Status: claimed
 
 Blocked by: 02, 03
 
@@ -31,6 +31,30 @@ Prerequisite tickets: [02: Active Account drawer and archived Account journeys](
 - [ ] Match the owning reference as closely as possible at normal font size, including layout, spacing, typography, colors, generic icons, amounts, and control placement, with only agreed adaptations. Retain the normal/large-font screenshots above; do not defer this slice's fidelity or behavior coverage to integration.
 - [ ] Pass the full repository [ticket completion checklist](../../../docs/research/ai-ui-testing.md#ticket-completion) against finished changes: all JVM and Python host-runner tests, Android lint/Kotlin formatting and required builds, both host-driven Android 10 Overview restart checks, and the full unfiltered Android 10 connected suite with no failures, errors, or skipped tests. Focused tests alone do not complete the ticket.
 - [ ] Record device/API, check results and test counts, screenshots, reports, failure evidence, and limitations in the ticket's Answer. Leave unresolved if a required check is unavailable or failing. Do not claim manual TalkBack/Switch Access testing that the user declined.
+
+## Answer
+
+Implemented the Expense and Income By date lists, including month/account summaries, date grouping and subtotals, filters, contextual empty states, transfer membership and navigation, transaction details, and the three labeled actions. Added accessible tags for month navigation, account scope, and transaction rows. Status remains `claimed` because the required unfiltered Android suite has not passed.
+
+Captured API 29 evidence in [evidence/05](evidence/05/): `expenses-normal.png`, `expenses-large-font.png`, `expenses-empty.png`, `expenses-filtered.png`, and matching Income screenshots. The prior host-driven Overview restart run passed both selected and empty scope scenarios on `emulator-5556`; evidence: `build/overview-persistence/20261127T111031638791Z/`. It was not rerun during the latest isolated triage because ticket 04 was using that emulator.
+
+Checks completed on API 29 emulator `emulator-5556` (`xperia_xz2_compact_2(AVD) - 10`) and locally:
+
+- `python -m unittest discover -s scripts -p 'test_*.py'`: 15/15 passed.
+- `:app:testDebugUnitTest :app:lintDebug :app:ktlintCheck :app:assembleDebug :app:assembleDebugAndroidTest`: passed after `:app:ktlintFormat`.
+- Focused instrumentation passed: `preserveSelectedMonthFinanceAndTransferRules`, `MonthlyLedgerTest.showDirectionTotalsAndPairedTransferInDayGroupedLedgers`, `OverviewAccountSelectionTest.shareMonthAndActiveAccountScopeAcrossDestinations`, `TransactionFlowTest.navigateFilterTransactionsAndQuickAddFromEveryMainArea`, `TransactionFlowTest.editTransactionKeepsIdentityAndRecalculatesBothAccountBalances`, `TransactionFlowTest.accountManagementWrapsArchiveActionAndKeepsArchivedHistoryReadOnly`, and `TransactionFlowTest.inspectDetailsThenEditWithFixedDirection` (1/1 each on their latest passing runs).
+- `TransactionFlowTest.recordAndEditTransferThroughFullScreenEntry` has not completed successfully in isolation. Across three attempts, two failed at the existing Categories & Tags setup: `New account name` was found but not displayed while entering an account. The earlier attempt passed that setup and reached the second stale `>` month-arrow click; all four month changes in this journey are now migrated to semantic tags. The setup failure precedes the ticket's ledger journey.
+- `TransactionFlowTest.renameAndArchiveClassificationsWithoutChangingTransactions` failed before reaching the ledger while clicking the offscreen `Add category` control in Categories & Tags. This organizer screen is outside ticket 05.
+- The latest serial unfiltered connected suite on `emulator-5556` completed 106/106 tests with 0 skipped and 3 failures. Full output: `build/ticket05-connected-full-20261127.log`; copied reports and failure artifacts: `build/ticket05-connected-full-20261127-artifacts/`. The transfer journey passed in this run. Offline review of the failure semantics identified these causes and pending changes:
+  - `IntegratedAndroid10Test.operateRedesignedAppOnAndroid10` failed at the exact `EUR 30.00` query on the Incomes list. The failure semantics show both the month summary (`EUR 30.00 this month`) and row amount (`EUR 30.00`), so the exact query is ambiguous for the helper's single-match requirement. Update the assertion to use the unique month-summary label and keep the note/row label assertion separate.
+  - `TransactionFlowTest.renameAndArchiveClassificationsWithoutChangingTransactions` shows the old `Groceries` and `Dinner` labels still in the list after the rename step. Ticket 04's test-driver fix scopes `Category name` and `Tag name` input to their editor tags; the current ticket 05 driver still uses the scrolling category/tag list as the text-field scope. Port that editor-scoped input handling, then verify the updated values before save. No production regression is established by the captured semantics.
+  - `TransactionFlowTest.refreshClassificationChoicesWithoutResettingMonth` failed after the category rename. Its semantics show the category editor still open with a blank `Category name` field and the existing `Food` row. Port ticket 04's editor-scoped text entry, assert `Household` in `category-editor`, and scope `Save category` to `category-editor`.
+
+These artifact-backed causes are independent of the earlier nine-failure run; no failure is attributed to emulator overlap. Focused reruns and a clean unfiltered suite after the pending test-driver/assertion fixes remain outstanding. Ticket 05 remains claimed and unresolved.
+
+The test expectation updates retain value and direction assertions while matching the new row hierarchy: monthly totals now assert the full `EUR … this month` label and day subtotals separately; fixed account/direction headers use their stable semantics; transaction rows use stable ID tags and unsigned amount labels; and the Income details journey selects an Income row while continuing to assert Income direction in details. The fixed account drawer opener is asserted visible and clicked directly.
+
+No manual TalkBack/Switch Access review is claimed. Ticket 05 remains unresolved until a serial unfiltered API 29 connected suite rerun against the current changes passes with no failures or skipped tests.
 
 ## Delivery boundaries
 

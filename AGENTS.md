@@ -1,5 +1,7 @@
 ## Agent skills
 
+- For implementation work in this repository, use the repo-local [`implement` skill](.agents/skills/implement/SKILL.md) instead of any user-level or plugin version. It adds this repository's required-check failure handling to the implementation workflow.
+
 ### Coding guidelines
 
 Use guidelines for android development found in `AI-CODING-RULES.md`.

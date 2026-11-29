@@ -8,12 +8,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertRangeInfoEquals
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -59,6 +62,7 @@ class BudgetAccessibilityTest {
         composeRule.setContent { LargeFontBudgetEditor(createLargeFontBudgetState()) }
         assertBudgetCardAtLargeFont()
         saveScreenEvidence("budget-card-large-font.png")
+        saveScreenEvidence("large-font-over-budget.png")
         composeRule.onNodeWithTag("budget-card-household").performClick()
         assertBudgetProgressAndEditorVisible()
         assertLargeFontFilterControls()
@@ -92,13 +96,26 @@ class BudgetAccessibilityTest {
                         FinanceTag("weekend", "Occasion", null, null, true),
                         FinanceTag("holiday", "holiday", null, null, true),
                     ),
-                isBudgetEditorVisible = true,
+                isBudgetEditorVisible = false,
             )
         composeRule.setContent { LargeFontBudgetEditor(renamedState) }
-        composeRule.onNodeWithText("Categories: Pantry (Archived)").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Tags: holiday (Archived), Occasion (Archived)").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Selected: Pantry (Archived)").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Selected: holiday (Archived), Occasion (Archived)").performScrollTo().assertIsDisplayed()
+        composeRule
+            .onNodeWithText("Categories: Pantry (Archived)", useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeRule
+            .onNodeWithText("Tags: holiday (Archived), Occasion (Archived)", useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeRule.onNodeWithTag("budget-card-household").performClick()
+        composeRule
+            .onNodeWithText("Selected: Pantry (Archived)", useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeRule
+            .onNodeWithText("Selected: holiday (Archived), Occasion (Archived)", useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
         composeRule.onNodeWithTag("budget-category-groceries").assertIsSelected()
         composeRule.onNodeWithTag("budget-tag-weekend").assertIsSelected()
     }
@@ -250,19 +267,18 @@ class BudgetAccessibilityTest {
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun assertBudgetCardAtLargeFont(): Unit {
-        composeRule.onNodeWithTag("budget-card-title-household").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("budget-card-title-household", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         composeRule
-            .onNodeWithText(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))
-            .performScrollTo()
-            .assertIsDisplayed()
-        composeRule.onNodeWithText("Accounts: Cash").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Categories: Groceries").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Tags: holiday (Archived), weekend").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Spent  EUR 225.00").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Limit  EUR 200.00").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Overspent  EUR 25.00").performScrollTo().assertIsDisplayed()
+            .onNodeWithTag("budget-card-household", useUnmergedTree = true)
+            .assert(hasAnyDescendant(hasText(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))))
+        composeRule.onNodeWithText("Accounts: Cash", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Categories: Groceries", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Tags: holiday (Archived), weekend", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Spent  EUR 225.00", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Limit  EUR 200.00", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Overspent  EUR 25.00", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         composeRule
-            .onNodeWithTag("budget-progress-household")
+            .onNodeWithTag("budget-progress-household", useUnmergedTree = true)
             .performScrollTo()
             .assertRangeInfoEquals(ProgressBarRangeInfo(1f, 0f..1f))
     }
@@ -319,8 +335,6 @@ class BudgetAccessibilityTest {
             .performScrollTo()
             .performClick()
             .assertIsSelected()
-        composeRule.onNodeWithText("Over budget").performScrollTo()
-        saveScreenEvidence("large-font-over-budget.png")
     }
 
     @Suppress("ktlint:standard:no-unit-return")

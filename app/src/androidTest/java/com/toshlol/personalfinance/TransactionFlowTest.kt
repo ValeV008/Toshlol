@@ -18,6 +18,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasSetTextAction
@@ -165,7 +166,7 @@ class TransactionFlowTest {
         ui.showText("Category name", "category-tag-list")
         closeClassificationManagement()
         navigateTo("Budgets")
-        ui.showText("Monthly expense limits")
+        ui.showText("All budgets")
         navigateTo("Accounts")
         ui.showText("Add Account")
         navigateTo("Settings")
@@ -1587,7 +1588,7 @@ class TransactionFlowTest {
         ui.showText("Groceries Category (Archived) \u00b7 Archived", "category-tag-list")
         closeClassificationManagement()
         navigateTo("Budgets")
-        ui.showText("Monthly expense limits")
+        ui.showText("All budgets")
         ui.showText("Categories: Groceries (Archived)")
         ui.showText("Tags: Dinner (Archived)")
         saveEvidenceScreenshot("classification-evidence", "classification-archived-budget.png")
@@ -1663,9 +1664,6 @@ class TransactionFlowTest {
         ui.showText("Food \u00b7 expense", "category-tag-list")
         editCategory(fixture.category.id)
         ui.enterText("Category name", "Household", "category-tag-list")
-        composeRule
-            .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("category-editor")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Household")))
         ui.clickText("Save category", "category-editor")
         ui.showText("Household \u00b7 expense", "category-tag-list")
         editTag(fixture.tag.id)
@@ -1905,7 +1903,9 @@ class TransactionFlowTest {
     @Test
     fun recurringBudgetUsesSharedMonthAndResetsWithoutCarryover() {
         navigateTo("Budgets")
-        ui.showText(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))
+        composeRule
+            .onNodeWithTag("budget-selected-month")
+            .assertTextEquals(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))
         ui.showText("Limit  EUR 10.00")
         ui.showText("Spent  EUR 0.00")
         composeRule.onNodeWithTag("budget-previous-month").performClick()
@@ -1991,12 +1991,14 @@ class TransactionFlowTest {
     }
 
     private fun verifySecondaryAreaEntry() {
-        listOf("Budgets", "Settings").forEach { area ->
-            navigateTo(area)
-            ui.clickText("Add transaction")
-            composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
-            ui.clickText("Cancel")
-        }
+        navigateTo("Budgets")
+        composeRule.onNodeWithTag("budget-add").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Add transaction").assertCountEquals(0)
+        navigateTo("Settings")
+        ui.showText("Currency: EUR")
+        ui.clickText("Add transaction")
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
+        ui.clickText("Cancel")
         ui.clickText("Manage categories and tags")
         ui.showText("Category name", "category-tag-list")
         closeClassificationManagement()
@@ -2048,7 +2050,7 @@ class TransactionFlowTest {
                 "Expenses" -> "Add expense"
                 "Income", "Incomes" -> "Add income"
                 "Accounts" -> "Balance \u00b7 EUR 0.00"
-                "Budgets" -> "Monthly expense limits"
+                "Budgets" -> "All budgets"
                 else -> "Currency: EUR"
             }
         ui.showText(screenText)

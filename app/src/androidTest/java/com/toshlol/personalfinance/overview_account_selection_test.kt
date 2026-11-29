@@ -105,7 +105,7 @@ class OverviewAccountSelectionTest {
         ui.showText("No activity for this month and Account selection.")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").performClick()
-        ui.showText("Monthly expense limits")
+        ui.showText("All budgets")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Overview").performClick()
         ui.showText(

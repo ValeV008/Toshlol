@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.CategoryBudget
@@ -346,6 +347,7 @@ private fun OverviewMonthHeader(
                 ),
                 color = Color.White,
                 style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.testTag("overview-selected-month").semantics { stateDescription = "Selected month" },
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(
@@ -371,6 +373,7 @@ private fun OverviewMonthHeader(
                     ),
                     color = Color.White,
                     style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.testTag("overview-selected-month").semantics { stateDescription = "Selected month" },
                 )
                 TextButton(
                     onClick = { monthChanged(month.plusMonths(1).toString()) },

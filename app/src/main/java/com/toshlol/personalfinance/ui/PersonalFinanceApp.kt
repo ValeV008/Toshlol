@@ -188,6 +188,8 @@ fun PersonalFinanceApp(
     actions: PersonalFinanceActions,
 ): Unit {
     var selectedTransactionDetailsId: String? by rememberSaveable { mutableStateOf(null) }
+    var isLedgerCategoryView: Boolean by rememberSaveable(transactionsState.selectedArea) { mutableStateOf(false) }
+    var selectedLedgerCategoryKey: String? by rememberSaveable(transactionsState.selectedArea) { mutableStateOf(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
     ModalNavigationDrawer(
@@ -362,6 +364,14 @@ fun PersonalFinanceApp(
                                     actions.navigation.accountDrawerChanged,
                                     actions.navigation.overviewAllAccountsToggled,
                                 ),
+                                isLedgerCategoryView,
+                                selectedLedgerCategoryKey,
+                                onViewChanged = { isCategoryView ->
+                                    isLedgerCategoryView = isCategoryView
+                                    selectedLedgerCategoryKey = null
+                                },
+                                onCategorySelected = { categoryKey -> selectedLedgerCategoryKey = categoryKey },
+                                onCategoryBack = { selectedLedgerCategoryKey = null },
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Income" ->
                             MonthlyLedgerScreen(
@@ -382,6 +392,14 @@ fun PersonalFinanceApp(
                                     actions.navigation.accountDrawerChanged,
                                     actions.navigation.overviewAllAccountsToggled,
                                 ),
+                                isLedgerCategoryView,
+                                selectedLedgerCategoryKey,
+                                onViewChanged = { isCategoryView ->
+                                    isLedgerCategoryView = isCategoryView
+                                    selectedLedgerCategoryKey = null
+                                },
+                                onCategorySelected = { categoryKey -> selectedLedgerCategoryKey = categoryKey },
+                                onCategoryBack = { selectedLedgerCategoryKey = null },
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Settings" ->
                             SettingsScreen(

@@ -8,6 +8,10 @@ Approval: the user approved this breakdown and its blocking edges on 2026-11-23.
 
 **What to build:** First-run setup and Settings follow the new style, with currency/first Account choices and complete supported Export/Import/reset flows accessible from the new navigation.
 
+## Parked worktree changes
+
+Before implementation, inspect the local Git stash entry labeled `parked Ticket 13 worktree before single-checkout workflow` (`git stash list --format='%gd %gs'`, then `git stash show -p <ref>`). It contains uncommitted work from the removed Ticket 13 worktree; review it before deciding what to restore.
+
 ## Parent-spec requirements
 
 [User stories](../spec.md#user-stories) 8, 48, 90-91, 95-98; [Implementation Decisions](../spec.md#implementation-decisions) for neutral setup/Settings, existing currency policy, offline operation, supported Backups, and confirmations.

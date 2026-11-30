@@ -42,6 +42,7 @@ import java.util.regex.Pattern
 class IntegratedAndroid10Test {
     private companion object {
         const val DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS: Long = 30_000L
+        const val FONT_SCALE_CONFIGURATION_TIMEOUT_MILLIS: Long = 15_000L
     }
 
     private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity> = createAndroidComposeRule()
@@ -250,14 +251,16 @@ class IntegratedAndroid10Test {
 
     private fun verifyRestartAndLargeFont(): Unit {
         val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-        val originalFontScale: String =
+        val originalFontScale: Float =
             device
                 .executeShellCommand("settings get system font_scale")
                 .trim()
                 .toFloatOrNull()
-                ?.toString() ?: "1.0"
+                ?: 1.0f
         try {
             device.executeShellCommand("settings put system font_scale 1.3")
+            waitForFontScale(1.3f)
+            composeRule.waitForIdle()
             composeRule.activityRule.scenario.recreate()
             composeRule.activityRule.scenario.onActivity { activity: MainActivity ->
                 assertTrue("System larger-font setting did not apply", activity.resources.configuration.fontScale >= 1.2f)
@@ -266,7 +269,15 @@ class IntegratedAndroid10Test {
             completeAndCancelPickerFlows(device)
         } finally {
             device.executeShellCommand("settings put system font_scale $originalFontScale")
-            composeRule.activityRule.scenario.recreate()
+            waitForFontScale(originalFontScale)
+            composeRule.waitForIdle()
+        }
+    }
+
+    private fun waitForFontScale(expectedFontScale: Float): Unit {
+        composeRule.waitUntil(FONT_SCALE_CONFIGURATION_TIMEOUT_MILLIS) {
+            val actualFontScale: Float = composeRule.activity.resources.configuration.fontScale
+            actualFontScale >= expectedFontScale - 0.01f && actualFontScale <= expectedFontScale + 0.01f
         }
     }
 
@@ -296,14 +307,24 @@ class IntegratedAndroid10Test {
         val canceledExportSaveButton: androidx.test.uiautomator.UiObject2? =
             device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Android document picker did not show Save after export was canceled", canceledExportSaveButton != null)
-        device.pressBack()
+        cancelDocumentPicker(device)
         ui.showText("Backup export canceled.")
         capture("settings-export-canceled.png")
         ui.clickText("Import Backup (Merge)")
         assertTrue(device.wait(Until.hasObject(By.pkg("com.android.documentsui")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS))
-        device.pressBack()
+        cancelDocumentPicker(device)
         ui.showText("Backup import canceled.")
         verifyResetConfirmation()
+    }
+
+    private fun cancelDocumentPicker(device: UiDevice): Unit {
+        device.pressBack()
+        assertTrue(
+            "Android document picker did not close after cancellation",
+            device.wait(Until.gone(By.pkg("com.android.documentsui")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS),
+        )
+        composeRule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+        composeRule.waitForIdle()
     }
 
     private fun saveExportInDownloads(device: UiDevice): Unit {
@@ -319,6 +340,10 @@ class IntegratedAndroid10Test {
         val saveButton: androidx.test.uiautomator.UiObject2? =
             device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Android document picker did not show Save", saveButton != null)
+        val backupNameField: androidx.test.uiautomator.UiObject2? =
+            device.wait(Until.findObject(By.clazz("android.widget.EditText")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
+        assertTrue("Android document picker did not show a backup filename field", backupNameField != null)
+        backupNameField!!.setText("Ticket07-export-${System.currentTimeMillis()}.json")
         saveButton!!.click()
     }
 

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="167.094" timestamp="2026-11-30T14:08:35" hostname="localhost">
+  <testsuite name="com.toshlol.personalfinance.IntegratedAndroid10Test" tests="1" failures="1" errors="0" skipped="0" time="158.825" timestamp="2026-11-30T14:08:35" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="operateRedesignedAppOnAndroid10" classname="com.toshlol.personalfinance.IntegratedAndroid10Test" time="158.825">
+      <failure>java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+at com.toshlol.personalfinance.FinanceUiDriver.show$lambda$7(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:424)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:66)
+at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:62)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.completeAndCancelPickerFlows(integrated_android_10_test.kt:302)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.verifyRestartAndLargeFont(integrated_android_10_test.kt:269)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.operateRedesignedAppOnAndroid10(integrated_android_10_test.kt:65)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

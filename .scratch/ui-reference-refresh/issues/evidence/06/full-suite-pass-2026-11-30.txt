@@ -1,0 +1,5 @@
+﻿Command: .\gradlew.bat :app:connectedDebugAndroidTest --console=plain
+Device: xperia_xz2_compact(AVD) - 10 (Android 10/API 29)
+Result: BUILD SUCCESSFUL; 111 tests, 0 failures, 0 errors, 0 skipped
+Duration: 23m 40s
+Focused regression: BackupImportUiTest.settingsLaunchesDocumentPickerForMergeAndCancellationReturnsToSettings — OK (1 test)

@@ -5,19 +5,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.FinanceTransfer
 import com.toshlol.personalfinance.data.TransactionDirection
@@ -42,6 +41,13 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+
+private val LedgerExpenseRed: Color = Color(0xFFC9515D)
+private val LedgerExpenseAmount: Color = Color(0xFFAA405E)
+private val LedgerIncomeGreen: Color = Color(0xFF4D956E)
+private val LedgerPage: Color = Color(0xFFF7F7F3)
+private val LedgerBand: Color = Color(0xFFF2F2ED)
+private val LedgerSecondary: Color = Color(0xFF85878A)
 
 data class MonthlyLedgerActions(
     val monthChanged: (String) -> Unit,
@@ -62,6 +68,7 @@ data class MonthlyLedgerActions(
 private data class LedgerDayActivity(
     val date: LocalDate,
     val activities: List<LedgerActivity>,
+    val transactionSubtotalMinor: Long,
 )
 
 private data class LedgerActivity(
@@ -72,16 +79,31 @@ private data class LedgerActivity(
     val transfer: FinanceTransfer? = null,
 )
 
+private data class LedgerCategorySummary(
+    val id: String?,
+    val name: String,
+    val amountMinor: Long,
+    val transactions: List<FinanceTransaction>,
+)
+
+private fun getCategorySummaryKey(summary: LedgerCategorySummary): String = summary.id ?: "uncategorized"
+
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
 fun MonthlyLedgerScreen(
     state: TransactionsUiState,
     direction: TransactionDirection,
     actions: MonthlyLedgerActions,
+    isCategoryView: Boolean,
+    selectedCategoryKey: String?,
+    onViewChanged: (Boolean) -> Unit,
+    onCategorySelected: (String) -> Unit,
+    onCategoryBack: () -> Unit,
 ): Unit {
     val month: YearMonth = runCatching { YearMonth.parse(state.selectedMonth) }.getOrDefault(YearMonth.now())
     val isExpense: Boolean = direction == TransactionDirection.EXPENSE
     val heading: String = if (isExpense) "Expenses" else "Income"
+    val accent: Color = if (isExpense) LedgerExpenseRed else LedgerIncomeGreen
     val selectedTransactions: List<FinanceTransaction> =
         state.monthlyOverview.transactions
             .filter { it.direction == direction }
@@ -95,79 +117,55 @@ fun MonthlyLedgerScreen(
                 relevantAccountId in state.selectedOverviewAccountIds && state.selectedCategoryId == null && state.selectedTagId == null
             }.sortedWith(compareByDescending<FinanceTransfer> { it.date }.thenByDescending { it.createdAt }.thenByDescending { it.id })
     val totalMinor: Long = selectedTransactions.sumOf { it.amountMinor }
+    val categorySummaries: List<LedgerCategorySummary> =
+        selectedTransactions
+            .groupBy(FinanceTransaction::categoryId)
+            .map { (categoryId, categoryTransactions) ->
+                LedgerCategorySummary(
+                    categoryId,
+                    categoryId?.let { id -> state.categories.firstOrNull { it.id == id }?.name } ?: "Uncategorized",
+                    categoryTransactions.sumOf(FinanceTransaction::amountMinor),
+                    categoryTransactions,
+                )
+            }.sortedWith(compareByDescending<LedgerCategorySummary> { it.amountMinor }.thenBy { it.name.lowercase() })
     val days: List<LedgerDayActivity> = buildLedgerDays(selectedTransactions, selectedTransfers)
+    val selectedAccountNames: String =
+        state.accounts
+            .filter { it.id in state.selectedOverviewAccountIds }
+            .joinToString { it.name }
+            .ifEmpty { "No Accounts selected" }
     Box(
         Modifier
             .fillMaxSize()
-            .background(
-                Color(0xFFF1F2F4),
-            ).referenceAccountDrawerGesture(state.isAccountDrawerOpen, actions.accountDrawerChanged),
+            .background(LedgerPage)
+            .referenceAccountDrawerGesture(state.isAccountDrawerOpen, actions.accountDrawerChanged),
     ) {
         Column(Modifier.fillMaxSize()) {
+            LedgerHeader(heading, month, accent, selectedAccountNames, totalMinor, state, actions)
             Column(
-                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(0.dp),
             ) {
-                Column(Modifier.fillMaxWidth().background(Color(0xFF292B2F), RoundedCornerShape(18.dp)).padding(14.dp)) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            heading,
-                            color = Color.White,
-                            style = MaterialTheme.typography.headlineMedium,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                        TextButton(
-                            onClick = { actions.accountDrawerChanged(true) },
-                            modifier =
-                                Modifier.heightIn(min = 48.dp).testTag("open-account-drawer").semantics {
-                                    contentDescription =
-                                        "Open account selection"
-                                },
-                        ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
-                    }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        TextButton(
-                            onClick = { actions.monthChanged(month.minusMonths(1).toString()) },
-                        ) {
-                            Text("<", color = Color(0xFFFFD23F))
-                        }
-                        Text(
-                            month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault())),
-                            color = Color.White,
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                        TextButton(
-                            onClick = { actions.monthChanged(month.plusMonths(1).toString()) },
-                        ) {
-                            Text(">", color = Color(0xFFFFD23F))
-                        }
-                    }
-                }
-                OutlinedButton(onClick = { actions.accountDrawerChanged(true) }) {
-                    Text("Accounts (${state.selectedOverviewAccountIds.size} selected)")
-                }
-                Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(20.dp)) {
-                    Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                        Text("MONTHLY $heading".uppercase(), color = Color(0xFF686B70), style = MaterialTheme.typography.labelLarge)
-                        Text(
-                            "${state.currency} ${formatMoney(totalMinor, state.currency)}",
-                            color = if (isExpense) Color(0xFFBE3B3B) else Color(0xFF24834A),
-                            style = MaterialTheme.typography.headlineLarge,
-                        )
-                        Text("${state.selectedOverviewAccountIds.size} selected Accounts", style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
+                LedgerViewTabs(isCategoryView, accent, { onViewChanged(false) }, { onViewChanged(true) })
                 LedgerFilters(state, actions)
-                if (days.isEmpty()) {
-                    Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
-                        Text("No $heading activity for this month and Account selection.", Modifier.fillMaxWidth().padding(18.dp))
+                val selectedCategorySummary: LedgerCategorySummary? =
+                    categorySummaries.firstOrNull { getCategorySummaryKey(it) == selectedCategoryKey }
+                if (isCategoryView && selectedCategoryKey == null) {
+                    if (categorySummaries.isEmpty()) {
+                        LedgerEmptyState(isExpense)
+                    } else {
+                        categorySummaries.forEach { summary ->
+                            LedgerCategoryRow(summary, state, accent) { onCategorySelected(getCategorySummaryKey(summary)) }
+                        }
                     }
+                } else if (isCategoryView) {
+                    selectedCategorySummary?.let { summary ->
+                        LedgerCategoryDrillDown(summary, isExpense, state, actions, onCategoryBack)
+                    } ?: LedgerEmptyState(isExpense)
+                } else if (days.isEmpty()) {
+                    LedgerEmptyState(isExpense)
                 } else {
-                    days.forEach { day -> LedgerDayCard(day, direction, state, actions) }
+                    days.forEach { day -> LedgerDayRows(day, isExpense, state, actions) }
                 }
             }
             ReferenceQuickActions(actions.create, actions.createTransfer, LocalDensity.current.fontScale >= 1.2f)
@@ -188,59 +186,243 @@ fun MonthlyLedgerScreen(
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
-private fun LedgerFilters(
-    state: TransactionsUiState,
-    actions: MonthlyLedgerActions,
+private fun LedgerViewTabs(
+    isCategoryView: Boolean,
+    accent: Color,
+    showDateView: () -> Unit,
+    showCategoryView: () -> Unit,
 ): Unit {
-    val isLargeFont: Boolean = LocalDensity.current.fontScale >= 1.2f
-
-    @Composable
-    fun Filters(): Unit {
-        val filterModifier: Modifier = if (isLargeFont) Modifier.fillMaxWidth() else Modifier
-        LedgerFilter(
-            "Category",
-            state.categories.map { it.id to (it.name + if (it.archived) " (Archived)" else "") },
-            state.selectedCategoryId,
-            actions.categoryChanged,
-            filterModifier,
-        )
-        LedgerFilter(
-            "Tag",
-            state.tags.map { it.id to (it.name + if (it.archived) " (Archived)" else "") },
-            state.selectedTagId,
-            actions.tagChanged,
-            filterModifier,
-        )
-    }
-    if (isLargeFont) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { Filters() }
-    } else {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Filters() }
+    Row(Modifier.fillMaxWidth().background(accent), horizontalArrangement = Arrangement.SpaceEvenly) {
+        TextButton(
+            onClick = showDateView,
+            modifier =
+                Modifier.weight(1f).testTag("ledger-tab-by-date").semantics {
+                    contentDescription = if (isCategoryView) "By date" else "By date, selected"
+                },
+        ) {
+            Text("By date", color = Color.White, style = MaterialTheme.typography.titleMedium)
+        }
+        TextButton(
+            onClick = showCategoryView,
+            modifier =
+                Modifier.weight(1f).testTag("ledger-tab-by-category").semantics {
+                    contentDescription = if (isCategoryView) "By category, selected" else "By category"
+                },
+        ) {
+            Text("By category", color = Color.White, style = MaterialTheme.typography.titleMedium)
+        }
     }
 }
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
-private fun LedgerDayCard(
-    day: LedgerDayActivity,
-    direction: TransactionDirection,
+private fun LedgerEmptyState(isExpense: Boolean): Unit {
+    val emptyMessage: String =
+        if (isExpense) {
+            "No Expenses activity for this month and Account selection."
+        } else {
+            "No Income activity for this month and Account selection."
+        }
+    Text(
+        emptyMessage,
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp).testTag("ledger-empty-state"),
+        color = LedgerSecondary,
+        style = MaterialTheme.typography.bodyLarge,
+    )
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun LedgerCategoryRow(
+    summary: LedgerCategorySummary,
+    state: TransactionsUiState,
+    accent: Color,
+    onClick: () -> Unit,
+): Unit {
+    TextButton(
+        onClick = onClick,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(Color.White)
+                .heightIn(min = 72.dp)
+                .padding(horizontal = 18.dp, vertical = 5.dp)
+                .testTag("ledger-category-${summary.name.lowercase().replace(' ', '-')}"),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(summary.name, Modifier.weight(1f), color = Color(0xFF292B2F), style = MaterialTheme.typography.titleMedium)
+            Text(
+                "${state.currency} ${formatMoney(summary.amountMinor, state.currency)}",
+                color = accent,
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun LedgerCategoryDrillDown(
+    summary: LedgerCategorySummary,
+    isExpense: Boolean,
+    state: TransactionsUiState,
+    actions: MonthlyLedgerActions,
+    onBack: () -> Unit,
+): Unit {
+    Row(Modifier.fillMaxWidth().background(LedgerBand).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = onBack, modifier = Modifier.testTag("ledger-category-back")) { Text("Categories") }
+        Text(summary.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        Text(
+            "${state.currency} ${formatMoney(summary.amountMinor, state.currency)}",
+            Modifier.testTag("ledger-category-total"),
+            color = if (isExpense) LedgerExpenseAmount else LedgerIncomeGreen,
+        )
+    }
+    buildLedgerDays(summary.transactions, emptyList()).forEach { day -> LedgerDayRows(day, isExpense, state, actions) }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun LedgerHeader(
+    heading: String,
+    month: YearMonth,
+    accent: Color,
+    selectedAccountNames: String,
+    totalMinor: Long,
     state: TransactionsUiState,
     actions: MonthlyLedgerActions,
 ): Unit {
-    val isExpense: Boolean = direction == TransactionDirection.EXPENSE
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(20.dp)) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().background(accent).padding(horizontal = 18.dp, vertical = 8.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                day.date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault())),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
+                heading,
+                Modifier.weight(1f).testTag("ledger-heading-$heading").semantics { heading() },
+                color = Color.White,
+                style = MaterialTheme.typography.headlineMedium,
             )
-            day.activities.forEach { activity ->
-                val transaction: FinanceTransaction? = activity.transaction
-                val transfer: FinanceTransfer? = activity.transfer
-                if (transaction != null) LedgerTransactionRow(transaction, isExpense, state, actions)
-                if (transfer != null) LedgerTransferRow(transfer, isExpense, state, actions)
-            }
+            TextButton(
+                onClick = { actions.accountDrawerChanged(true) },
+                modifier =
+                    Modifier.heightIn(min = 48.dp).testTag("open-account-drawer").semantics {
+                        contentDescription = "Open account selection"
+                    },
+            ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(
+                onClick = { actions.monthChanged(month.minusMonths(1).toString()) },
+                modifier = Modifier.testTag("ledger-previous-month"),
+            ) { Text("‹", color = Color.White, fontSize = 28.sp) }
+            Text(
+                month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault())),
+                Modifier.weight(1f),
+                color = Color.White,
+                style = MaterialTheme.typography.titleLarge,
+            )
+            TextButton(
+                onClick = { actions.monthChanged(month.plusMonths(1).toString()) },
+                modifier = Modifier.testTag("ledger-next-month"),
+            ) { Text("›", color = Color.White, fontSize = 28.sp) }
+        }
+        Text(
+            selectedAccountNames,
+            Modifier.testTag("ledger-account-summary"),
+            color = Color.White,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            "${state.currency} ${formatMoney(totalMinor, state.currency)} this month",
+            color = Color.White,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+        )
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun LedgerFilters(
+    state: TransactionsUiState,
+    actions: MonthlyLedgerActions,
+): Unit {
+    val isLargeFont: Boolean = LocalDensity.current.fontScale >= 1.2f
+    val filterModifier: Modifier = if (isLargeFont) Modifier.fillMaxWidth() else Modifier
+    val rowModifier: Modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)
+    if (isLargeFont) {
+        Column(rowModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LedgerFilter(
+                "Category",
+                state.categories.map {
+                    it.id to (it.name + if (it.archived) " (Archived)" else "")
+                },
+                state.selectedCategoryId,
+                actions.categoryChanged,
+                filterModifier,
+            )
+            LedgerFilter(
+                "Tag",
+                state.tags.map {
+                    it.id to (it.name + if (it.archived) " (Archived)" else "")
+                },
+                state.selectedTagId,
+                actions.tagChanged,
+                filterModifier,
+            )
+        }
+    } else {
+        Row(rowModifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            LedgerFilter(
+                "Category",
+                state.categories.map {
+                    it.id to (it.name + if (it.archived) " (Archived)" else "")
+                },
+                state.selectedCategoryId,
+                actions.categoryChanged,
+            )
+            LedgerFilter(
+                "Tag",
+                state.tags.map { it.id to (it.name + if (it.archived) " (Archived)" else "") },
+                state.selectedTagId,
+                actions.tagChanged,
+            )
+        }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun LedgerDayRows(
+    day: LedgerDayActivity,
+    isExpense: Boolean,
+    state: TransactionsUiState,
+    actions: MonthlyLedgerActions,
+): Unit {
+    val dayTag: String = "ledger-day-${day.date.toEpochDay()}"
+    Column(Modifier.fillMaxWidth().testTag(dayTag)) {
+        Row(
+            Modifier.fillMaxWidth().background(LedgerBand).padding(horizontal = 18.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                day.date.format(DateTimeFormatter.ofPattern("EEE, MMMM d, yyyy", Locale.getDefault())),
+                Modifier.weight(1f),
+                color = LedgerSecondary,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                "${state.currency} ${formatMoney(day.transactionSubtotalMinor, state.currency)}",
+                Modifier.testTag("ledger-day-subtotal-${day.date.toEpochDay()}"),
+                color = LedgerSecondary,
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+        day.activities.forEach { activity ->
+            val transaction: FinanceTransaction? = activity.transaction
+            val transfer: FinanceTransfer? = activity.transfer
+            if (transaction != null) LedgerTransactionRow(transaction, isExpense, state, actions)
+            if (transfer != null) LedgerTransferRow(transfer, isExpense, state, actions)
         }
     }
 }
@@ -254,24 +436,41 @@ private fun LedgerTransactionRow(
     actions: MonthlyLedgerActions,
 ): Unit {
     val canEdit: Boolean = state.accounts.firstOrNull { it.id == transaction.accountId }?.isArchived == false
-    Column {
-        TextButton(onClick = { actions.openDetails(transaction) }, enabled = canEdit, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth()) {
-                val sign: String = if (isExpense) "-" else "+"
-                Text(
-                    "$sign${state.currency} ${formatMoney(transaction.amountMinor, state.currency)}",
-                    color = if (isExpense) Color(0xFFBE3B3B) else Color(0xFF24834A),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    listOfNotNull(
-                        transaction.accountName,
-                        formatTransactionCategory(transaction, state.categories),
-                        formatTransactionTags(transaction, state.tags).takeIf { it.isNotEmpty() }?.joinToString(),
-                        transaction.note,
-                    ).joinToString(" · "),
-                )
+    val categoryName: String = formatTransactionCategory(transaction, state.categories) ?: "Uncategorized"
+    val tagNames: List<String> = formatTransactionTags(transaction, state.tags)
+    val amountColor: Color = if (isExpense) LedgerExpenseAmount else LedgerIncomeGreen
+    TextButton(
+        onClick = { actions.openDetails(transaction) },
+        enabled = canEdit,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(Color.White)
+                .heightIn(min = 72.dp)
+                .padding(horizontal = 18.dp, vertical = 5.dp)
+                .testTag("ledger-transaction-${transaction.id}"),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(categoryName, color = Color(0xFF292B2F), style = MaterialTheme.typography.titleMedium)
+                if (tagNames.isNotEmpty()) {
+                    Text(
+                        tagNames.joinToString(),
+                        color = LedgerSecondary,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                transaction.note?.takeIf(String::isNotBlank)?.let { note: String ->
+                    Text(note, color = LedgerSecondary, style = MaterialTheme.typography.bodyMedium)
+                }
+                Text(transaction.accountName, color = LedgerSecondary, style = MaterialTheme.typography.bodySmall)
             }
+            Spacer(Modifier.width(12.dp))
+            Text(
+                "${state.currency} ${formatMoney(transaction.amountMinor, state.currency)}",
+                color = amountColor,
+                style = MaterialTheme.typography.titleMedium,
+            )
         }
     }
 }
@@ -285,22 +484,33 @@ private fun LedgerTransferRow(
     actions: MonthlyLedgerActions,
 ): Unit {
     val canEdit: Boolean =
-        state.accounts
-            .filter { it.id == transfer.sourceAccountId || it.id == transfer.destinationAccountId }
-            .all { !it.isArchived }
-    Column {
-        TextButton(onClick = { actions.editTransfer(transfer) }, enabled = canEdit, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth()) {
-                val label: String = if (isExpense) "Transfer out" else "Transfer in"
-                val sign: String = if (isExpense) "-" else "+"
+        state.accounts.filter { it.id == transfer.sourceAccountId || it.id == transfer.destinationAccountId }.all { !it.isArchived }
+    val label: String = if (isExpense) "Transfer out" else "Transfer in"
+    val sign: String = if (isExpense) "-" else "+"
+    TextButton(
+        onClick = { actions.editTransfer(transfer) },
+        enabled = canEdit,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(Color.White)
+                .heightIn(min = 72.dp)
+                .padding(horizontal = 18.dp, vertical = 5.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    "$sign${state.currency} ${formatMoney(transfer.amountMinor, state.currency)} · $label",
+                    "$sign${state.currency} ${formatMoney(transfer.amountMinor, state.currency)} \u00B7 $label",
+                    color = Color(0xFF34363A),
                     style = MaterialTheme.typography.titleMedium,
                 )
-                Text("${transfer.sourceAccountName} to ${transfer.destinationAccountName}")
+                Text(
+                    "${transfer.sourceAccountName} to ${transfer.destinationAccountName}",
+                    color = LedgerSecondary,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
-        TextButton(onClick = { actions.deleteTransfer(transfer.id) }, enabled = canEdit) { Text("Delete Transfer") }
     }
 }
 
@@ -316,18 +526,26 @@ private fun LedgerFilter(
     var isExpanded: Boolean by remember { mutableStateOf(false) }
     val selectedName: String = options.firstOrNull { it.first == selectedId }?.second ?: "All $label"
     Column(modifier) {
-        OutlinedButton(onClick = { isExpanded = true }, modifier = modifier) { Text("$label: $selectedName") }
+        TextButton(onClick = {
+            isExpanded = true
+        }, modifier = modifier.heightIn(min = 48.dp).testTag("ledger-filter-$label")) { Text("$label: $selectedName") }
         DropdownMenu(expanded = isExpanded, onDismissRequest = { isExpanded = false }) {
-            DropdownMenuItem(text = { Text("All $label") }, onClick = {
+            DropdownMenuItem(modifier = Modifier.testTag("ledger-filter-option-$label-all"), text = { Text("All $label") }, onClick = {
                 onSelected(null)
                 isExpanded = false
             })
             options.forEach { option ->
-                DropdownMenuItem(text = { Text(option.second) }, onClick = {
-                    onSelected(option.first)
-                    isExpanded =
-                        false
-                })
+                DropdownMenuItem(
+                    modifier =
+                        Modifier.testTag(
+                            "ledger-filter-option-$label-${option.second}",
+                        ),
+                    text = { Text(option.second) },
+                    onClick = {
+                        onSelected(option.first)
+                        isExpanded = false
+                    },
+                )
             }
         }
     }
@@ -345,6 +563,11 @@ private fun buildLedgerDays(
         .map { (date, dayActivities) ->
             val orderedActivities: List<LedgerActivity> =
                 dayActivities.sortedWith(compareByDescending<LedgerActivity> { it.createdAt }.thenByDescending { it.id })
-            LedgerDayActivity(date, orderedActivities)
+            val dailyTransactionTotal: Long =
+                orderedActivities
+                    .mapNotNull(
+                        LedgerActivity::transaction,
+                    ).sumOf(FinanceTransaction::amountMinor)
+            LedgerDayActivity(date, orderedActivities, dailyTransactionTotal)
         }.sortedByDescending(LedgerDayActivity::date)
 }

@@ -12,9 +12,9 @@ Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 tick
 | [02: Active Account drawer and archived Account journeys](issues/02-active-account-drawer-and-archived-account-journeys.md) | 01 | resolved |
 | [03: Transaction details and immutable direction](issues/03-transaction-details-and-immutable-direction.md) | 01 | resolved |
 | [04: Reference Transaction editors and picker flows](issues/04-reference-transaction-editors-and-picker-flows.md) | 03 | resolved |
-| [05: Reference By date Expense and Income lists](issues/05-reference-by-date-expense-and-income-lists.md) | 02, 03 | ready-for-agent |
-| [06: By category summaries and activity drill-down](issues/06-by-category-summaries-and-activity-drill-down.md) | 05 | ready-for-agent |
-| [07: Reference Budget cards and separate editing](issues/07-reference-budget-cards-and-separate-editing.md) | 02 | ready-for-agent |
+| [05: Reference By date Expense and Income lists](issues/05-reference-by-date-expense-and-income-lists.md) | 02, 03 | resolved |
+| [06: By category summaries and activity drill-down](issues/06-by-category-summaries-and-activity-drill-down.md) | 05 | resolved |
+| [07: Reference Budget cards and separate editing](issues/07-reference-budget-cards-and-separate-editing.md) | 02 | claimed |
 | [08: Create, view, and back up Transaction splits](issues/08-create-view-and-back-up-transaction-splits.md) | 04, 05 | ready-for-agent |
 | [09: Edit and delete Transaction split parts safely](issues/09-edit-and-delete-transaction-split-parts-safely.md) | 08 | ready-for-agent |
 | [10: Unsplit with a cancellable recombination draft](issues/10-unsplit-with-a-cancellable-recombination-draft.md) | 08 | ready-for-agent |
@@ -25,9 +25,9 @@ Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 tick
 
 ## Work frontier
 
-- Tickets 01, 02, 03, and 04 are resolved after their acceptance criteria and completion checklists passed.
-- Dependency-eligible: [05: Reference By date Expense and Income lists](issues/05-reference-by-date-expense-and-income-lists.md), [07: Reference Budget cards and separate editing](issues/07-reference-budget-cards-and-separate-editing.md), [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md), [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md), and [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
-- Tickets 05-10 and 14 remain blocked until every listed prerequisite is resolved. A ready-for-agent triage label does not bypass blocking edges.
+- Tickets 01, 02, 03, 04, 05, and 06 are resolved after their acceptance criteria and completion checklists passed.
+- Dependency-eligible: [07: Reference Budget cards and separate editing](issues/07-reference-budget-cards-and-separate-editing.md), [08: Create, view, and back up Transaction splits](issues/08-create-view-and-back-up-transaction-splits.md), [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md), [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md), and [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
+- Tickets 09 and 10 remain blocked by 08; ticket 14 remains blocked until every listed prerequisite is resolved. A ready-for-agent triage label does not bypass blocking edges.
 
 ## Dependency graph
 

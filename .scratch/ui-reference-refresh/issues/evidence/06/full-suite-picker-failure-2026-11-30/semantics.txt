@@ -1,0 +1,211 @@
+Root 0
+Printing with useUnmergedTree = 'true'
+Node #349 at (l=0.0, t=0.0, r=1080.0, b=2160.0)px
+ |-Node #352 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ | IsTraversalGroup = 'true'
+ |  |-Node #522 at (l=36.0, t=90.0, r=210.0, b=234.0)px, Tag: 'open-navigation-drawer'
+ |  | Focused = 'false'
+ |  | Role = 'Button'
+ |  | ContentDescription = '[Open navigation drawer]'
+ |  | Actions = [OnClick, RequestFocus]
+ |  | MergeDescendants = 'true'
+ |  |  |-Node #524 at (l=96.0, t=117.0, r=151.0, b=207.0)px
+ |  |    Text = '[☰]'
+ |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |  |-Node #525 at (l=246.0, t=120.0, r=487.0, b=204.0)px, Tag: 'current-area'
+ |  | Text = '[Settings]'
+ |  | StateDescription = 'Current section'
+ |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |  |-Node #577 at (l=48.0, t=276.0, r=1032.0, b=504.0)px, Tag: 'backup-status'
+ |  | IsTraversalGroup = 'true'
+ |  | LiveRegion = 'Polite'
+ |  | StateDescription = 'Latest data management result'
+ |  |  |-Node #580 at (l=96.0, t=324.0, r=562.0, b=384.0)px
+ |  |  | Text = '[Data management result]'
+ |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |  |  |-Node #581 at (l=96.0, t=396.0, r=582.0, b=456.0)px
+ |  |    Text = '[Backup import canceled.]'
+ |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |  |-Node #526 at (l=0.0, t=528.0, r=1080.0, b=2016.0)px
+ |    IsTraversalGroup = 'true'
+ |    VerticalScrollAxisRange = 'ScrollAxisRange(value=2016.0, maxValue=2328.0, reverseScrolling=false)'
+ |    Actions = [ScrollBy]
+ |     |-Node #527 at (l=60.0, t=-1428.0, r=365.0, b=-1320.0)px, Tag: 'settings-title'
+ |     | Text = '[Settings]'
+ |     | [Heading]
+ |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #528 at (l=60.0, t=-1272.0, r=1020.0, b=-648.0)px
+ |     | IsTraversalGroup = 'true'
+ |     |  |-Node #531 at (l=120.0, t=-1212.0, r=550.0, b=-1128.0)px
+ |     |  | Text = '[Finance profile]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #532 at (l=120.0, t=-1092.0, r=618.0, b=-1032.0)px
+ |     |  | Text = '[Your local ledger context.]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #533 at (l=120.0, t=-996.0, r=448.0, b=-924.0)px
+ |     |  | Text = '[Currency: EUR]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #534 at (l=120.0, t=-888.0, r=456.0, b=-816.0)px
+ |     |  | Text = '[Account: Cash]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #535 at (l=120.0, t=-780.0, r=684.0, b=-708.0)px
+ |     |    Text = '[Viewing month: 2026-11]'
+ |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #536 at (l=60.0, t=-600.0, r=1020.0, b=84.0)px
+ |     | IsTraversalGroup = 'true'
+ |     |  |-Node #539 at (l=120.0, t=-540.0, r=518.0, b=-456.0)px
+ |     |  | Text = '[Quick actions]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #540 at (l=120.0, t=-420.0, r=796.0, b=-360.0)px
+ |     |  | Text = '[Record a movement in your ledger.]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #541 at (l=120.0, t=-324.0, r=960.0, b=-168.0)px
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #543 at (l=390.0, t=-276.0, r=690.0, b=-216.0)px
+ |     |  |    Text = '[Add transaction]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #544 at (l=120.0, t=-132.0, r=960.0, b=24.0)px
+ |     |    Focused = 'false'
+ |     |    Role = 'Button'
+ |     |    Actions = [OnClick, RequestFocus]
+ |     |    MergeDescendants = 'true'
+ |     |     |-Node #546 at (l=460.0, t=-84.0, r=621.0, b=-24.0)px
+ |     |       Text = '[Transfer]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #547 at (l=60.0, t=132.0, r=1020.0, b=684.0)px
+ |     | IsTraversalGroup = 'true'
+ |     |  |-Node #550 at (l=120.0, t=192.0, r=708.0, b=276.0)px
+ |     |  | Text = '[Categories and tags]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #551 at (l=120.0, t=312.0, r=960.0, b=432.0)px
+ |     |  | Text = '[Organize the labels used by your transactions.]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #552 at (l=120.0, t=468.0, r=960.0, b=624.0)px
+ |     |    Focused = 'false'
+ |     |    Role = 'Button'
+ |     |    Actions = [OnClick, RequestFocus]
+ |     |    MergeDescendants = 'true'
+ |     |     |-Node #554 at (l=271.0, t=516.0, r=809.0, b=576.0)px
+ |     |       Text = '[Manage categories and tags]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #555 at (l=60.0, t=732.0, r=1020.0, b=1476.0)px
+ |     | IsTraversalGroup = 'true'
+ |     |  |-Node #558 at (l=120.0, t=792.0, r=700.0, b=876.0)px
+ |     |  | Text = '[Back up and restore]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #559 at (l=120.0, t=912.0, r=960.0, b=1032.0)px
+ |     |  | Text = '[Backups include your Accounts, activity, Budgets, classifications, and currency.]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #560 at (l=120.0, t=1068.0, r=960.0, b=1224.0)px
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #562 at (l=403.0, t=1116.0, r=678.0, b=1176.0)px
+ |     |  |    Text = '[Export Backup]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #563 at (l=120.0, t=1260.0, r=960.0, b=1416.0)px
+ |     |    Focused = 'false'
+ |     |    Role = 'Button'
+ |     |    Actions = [OnClick, RequestFocus]
+ |     |    MergeDescendants = 'true'
+ |     |     |-Node #565 at (l=320.0, t=1308.0, r=761.0, b=1368.0)px
+ |     |       Text = '[Import Backup (Merge)]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #566 at (l=60.0, t=1524.0, r=1020.0, b=2268.0)px
+ |       IsTraversalGroup = 'true'
+ |        |-Node #569 at (l=120.0, t=1584.0, r=738.0, b=1668.0)px
+ |        | Text = '[Replace or clear data]'
+ |        | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #570 at (l=120.0, t=1704.0, r=960.0, b=1824.0)px
+ |        | Text = '[These actions require confirmation before they change your ledger.]'
+ |        | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #571 at (l=120.0, t=1860.0, r=960.0, b=2016.0)px
+ |        | Focused = 'false'
+ |        | Role = 'Button'
+ |        | Actions = [OnClick, RequestFocus]
+ |        | MergeDescendants = 'true'
+ |        |  |-Node #573 at (l=290.0, t=1908.0, r=791.0, b=1968.0)px
+ |        |    Text = '[Import Backup (Overwrite)]'
+ |        |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #574 at (l=120.0, t=2052.0, r=960.0, b=2208.0)px
+ |          Focused = 'false'
+ |          Role = 'Button'
+ |          Actions = [OnClick, RequestFocus]
+ |          MergeDescendants = 'true'
+ |           |-Node #576 at (l=354.0, t=2100.0, r=726.0, b=2160.0)px
+ |             Text = '[Delete all local data]'
+ |             Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |-Node #362 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+   PaneTitle = 'Navigation menu'
+    |-Node #363 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+      IsTraversalGroup = 'true'
+       |-Node #448 at (l=-1020.0, t=132.0, r=-759.0, b=216.0)px
+       | Text = '[Navigate]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #449 at (l=-1080.0, t=288.0, r=0.0, b=408.0)px, Tag: 'drawer-Overview'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #451 at (l=-1008.0, t=318.0, r=-72.0, b=378.0)px
+       |    Text = '[Overview]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #452 at (l=-1080.0, t=432.0, r=0.0, b=552.0)px, Tag: 'drawer-Expenses'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #454 at (l=-1008.0, t=462.0, r=-72.0, b=522.0)px
+       |    Text = '[Expenses]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #455 at (l=-1080.0, t=576.0, r=0.0, b=696.0)px, Tag: 'drawer-Incomes'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #457 at (l=-1008.0, t=606.0, r=-72.0, b=666.0)px
+       |    Text = '[Incomes]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #458 at (l=-1080.0, t=720.0, r=0.0, b=840.0)px, Tag: 'drawer-Budgets'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #460 at (l=-1008.0, t=750.0, r=-72.0, b=810.0)px
+       |    Text = '[Budgets]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #461 at (l=-1080.0, t=864.0, r=0.0, b=984.0)px, Tag: 'drawer-Categories & Tags'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #463 at (l=-1008.0, t=894.0, r=-72.0, b=954.0)px
+       |    Text = '[Categories & Tags]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #464 at (l=-1080.0, t=1008.0, r=0.0, b=1128.0)px, Tag: 'drawer-Accounts'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #466 at (l=-1008.0, t=1038.0, r=-72.0, b=1098.0)px
+       |    Text = '[Accounts]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #468 at (l=-1080.0, t=1884.0, r=0.0, b=2004.0)px, Tag: 'drawer-Settings'
+         Focused = 'false'
+         Role = 'Button'
+         StateDescription = 'Current section'
+         Actions = [OnClick, RequestFocus]
+         MergeDescendants = 'true'
+          |-Node #470 at (l=-1008.0, t=1914.0, r=-72.0, b=1974.0)px
+            Text = '[Settings]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

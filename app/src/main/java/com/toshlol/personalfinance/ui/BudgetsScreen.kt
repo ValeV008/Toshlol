@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.toshlol.personalfinance.data.CategoryBudget
@@ -202,7 +203,13 @@ private fun BudgetHeader(
                 "Budgets",
                 color = Color.White,
                 style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.semantics { heading() },
+                modifier =
+                    Modifier
+                        .testTag("current-area")
+                        .semantics {
+                            heading()
+                            stateDescription = "Current section"
+                        },
             )
             Spacer(Modifier.weight(1f))
             TextButton(

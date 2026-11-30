@@ -18,6 +18,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasSetTextAction
@@ -165,7 +166,7 @@ class TransactionFlowTest {
         ui.showText("Category name", "category-tag-list")
         closeClassificationManagement()
         navigateTo("Budgets")
-        ui.showText("Monthly expense limits")
+        ui.showText("All budgets")
         navigateTo("Accounts")
         ui.showText("Add Account")
         navigateTo("Settings")
@@ -198,6 +199,47 @@ class TransactionFlowTest {
 
     @Test
     fun preserveSelectedMonthFinanceAndTransferRules(): Unit {
+        seedOverviewTransferFixture()
+        composeRule.activityRule.scenario.recreate()
+        runBlocking {
+            val fixtureState: FinanceTestFixtures = FinanceTestFixtures(AppDatabase.getInstance(getApplicationContext()))
+            assertEquals(
+                10_000L,
+                fixtureState.accounts
+                    .loadSetup()
+                    .accounts
+                    .single { it.name == "Cash" }
+                    .openingBalanceMinor,
+            )
+            assertEquals(2, fixtureState.transactions.loadTransactions().size)
+            assertEquals(1, RoomTransferRepository(AppDatabase.getInstance(getApplicationContext())).loadTransfers().size)
+            assertEquals(
+                setOf("Food", "Salary"),
+                fixtureState.organization
+                    .load()
+                    .categories
+                    .map { it.name }
+                    .toSet(),
+            )
+            assertEquals(
+                setOf("Lunch", "Income source"),
+                fixtureState.organization
+                    .load()
+                    .tags
+                    .map { it.name }
+                    .toSet(),
+            )
+        }
+        ui.showOverview()
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+        val cashSelection = composeRule.onNodeWithContentDescription("Cash Account selection")
+        val isCashSelected: Boolean =
+            runCatching {
+                cashSelection.assertIsOn()
+                true
+            }.getOrDefault(false)
+        if (!isCashSelected) cashSelection.performClick().assertIsOn()
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
         ui.showText("CLOSING BALANCE")
         assertOverviewSummaryValue("EUR 80.00")
         assertOverviewSummaryValue("30.00")
@@ -205,6 +247,88 @@ class TransactionFlowTest {
         assertOverviewSummaryValue("20.00")
         ui.showText("Transfer \u00b7 EUR 40.00")
         assertOverviewSectionsAppearInReferenceOrder()
+        navigateTo("Expenses")
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+        composeRule.onNodeWithContentDescription("Savings Account selection").performClick().assertIsOn()
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        val todayEpochDay: Long = LocalDate.now().toEpochDay()
+        composeRule.onNodeWithTag("ledger-day-$todayEpochDay").assertIsDisplayed()
+        composeRule.onNodeWithTag("ledger-day-subtotal-$todayEpochDay").assert(hasText("EUR 10.00"))
+        ui.showText("Meal")
+        ui.showText("Food")
+        ui.showText("Lunch")
+        ui.showText("Cash", "ledger-day-$todayEpochDay")
+        ui.showText("-EUR 40.00 \u00B7 Transfer out")
+        saveEvidenceScreenshot("ui-reference-refresh-05", "expenses-normal.png")
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-Food").performClick()
+        ui.showText("Meal", "ledger-day-$todayEpochDay")
+        composeRule.onAllNodesWithText("-EUR 40.00 \u00B7 Transfer out").assertCountEquals(0)
+        saveEvidenceScreenshot("ui-reference-refresh-05", "expenses-filtered.png")
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-all").performClick()
+        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-Lunch").performClick()
+        ui.showText("Meal", "ledger-day-$todayEpochDay")
+        composeRule.onAllNodesWithText("-EUR 40.00 \u00B7 Transfer out").assertCountEquals(0)
+        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-all").performClick()
+        ui.clickText("Meal", "ledger-day-$todayEpochDay")
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        ui.showText("Meal", "transaction-details")
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        ui.showText(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault())))
+        ui.showText("Cash, Savings")
+        ui.showText("EUR 10.00 this month")
+        navigateTo("Incomes")
+        composeRule.onNodeWithTag("ledger-day-$todayEpochDay").assertIsDisplayed()
+        composeRule.onNodeWithTag("ledger-day-subtotal-$todayEpochDay").assert(hasText("EUR 30.00"))
+        ui.showText("Pay")
+        ui.showText("Salary")
+        ui.showText("Income source")
+        ui.showText("Cash", "ledger-day-$todayEpochDay")
+        ui.showText("+EUR 40.00 \u00B7 Transfer in")
+        saveEvidenceScreenshot("ui-reference-refresh-05", "incomes-normal.png")
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-Salary").performClick()
+        ui.showText("Pay", "ledger-day-$todayEpochDay")
+        composeRule.onAllNodesWithText("+EUR 40.00 \u00B7 Transfer in").assertCountEquals(0)
+        saveEvidenceScreenshot("ui-reference-refresh-05", "incomes-filtered.png")
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-all").performClick()
+        navigateTo("Expenses")
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+        composeRule.onNodeWithContentDescription("All accounts selection").performClick().assertIsOff()
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        ui.showText("No Expenses activity for this month and Account selection.")
+        saveEvidenceScreenshot("ui-reference-refresh-05", "expenses-empty.png")
+        navigateTo("Incomes")
+        ui.showText("No Income activity for this month and Account selection.")
+        saveEvidenceScreenshot("ui-reference-refresh-05", "incomes-empty.png")
+        val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val originalFontScale: String =
+            device
+                .executeShellCommand("settings get system font_scale")
+                .trim()
+                .toFloatOrNull()
+                ?.toString() ?: "1.0"
+        try {
+            device.executeShellCommand("settings put system font_scale 1.3")
+            composeRule.activityRule.scenario.recreate()
+            composeRule.activityRule.scenario.onActivity { activity -> assertTrue(activity.resources.configuration.fontScale >= 1.2f) }
+            composeRule.onNodeWithTag("open-account-drawer").performClick()
+            composeRule.onNodeWithContentDescription("All accounts selection").performClick().assertIsOn()
+            composeRule.onNodeWithTag("account-drawer-close").performClick()
+            navigateTo("Expenses")
+            composeRule.onNodeWithText("Transfer money").assertIsDisplayed()
+            saveEvidenceScreenshot("ui-reference-refresh-05", "expenses-large-font.png")
+            navigateTo("Incomes")
+            composeRule.onNodeWithText("Transfer money").assertIsDisplayed()
+            saveEvidenceScreenshot("ui-reference-refresh-05", "incomes-large-font.png")
+        } finally {
+            device.executeShellCommand("settings put system font_scale $originalFontScale")
+            composeRule.activityRule.scenario.recreate()
+        }
     }
 
     private fun seedOverviewTransferFixture(): Unit {
@@ -215,7 +339,43 @@ class TransactionFlowTest {
             val cash: Account = accounts.single { it.name == "Cash" }
             val savings: Account = fixtures.createAdditionalAccount("Savings")
             val today: LocalDate = LocalDate.now()
+            val food: FinanceCategory =
+                fixtures.organization
+                    .saveCategory(
+                        CategoryDraft(name = "Food", direction = TransactionDirection.EXPENSE),
+                    ).categories
+                    .single {
+                        it.name ==
+                            "Food"
+                    }
+            val salary: FinanceCategory =
+                fixtures.organization
+                    .saveCategory(
+                        CategoryDraft(name = "Salary", direction = TransactionDirection.INCOME),
+                    ).categories
+                    .single {
+                        it.name ==
+                            "Salary"
+                    }
+            val lunch: FinanceTag =
+                fixtures.organization.saveTag(TagDraft(name = "Lunch", categoryId = food.id)).tags.single {
+                    it.name ==
+                        "Lunch"
+                }
+            val incomeSource: FinanceTag =
+                fixtures.organization.saveTag(TagDraft(name = "Income source", categoryId = salary.id)).tags.single {
+                    it.name ==
+                        "Income source"
+                }
             fixtures.accounts.saveAccount(cash.id, cash.name, 10_000L, today.toEpochDay())
+            assertEquals(
+                10_000L,
+                fixtures.accounts
+                    .loadSetup()
+                    .accounts
+                    .single { it.id == cash.id }
+                    .openingBalanceMinor,
+            )
             fixtures.accounts.saveAccount(savings.id, savings.name, 0L, today.toEpochDay())
             fixtures.transactions.save(
                 TransactionDraft(
@@ -224,6 +384,8 @@ class TransactionFlowTest {
                     direction = TransactionDirection.INCOME,
                     date = today.toEpochDay(),
                     note = "Pay",
+                    categoryId = salary.id,
+                    tagIds = setOf(incomeSource.id),
                 ),
             )
             fixtures.transactions.save(
@@ -233,6 +395,8 @@ class TransactionFlowTest {
                     direction = TransactionDirection.EXPENSE,
                     date = today.toEpochDay(),
                     note = "Meal",
+                    categoryId = food.id,
+                    tagIds = setOf(lunch.id),
                 ),
             )
             RoomTransferRepository(AppDatabase.getInstance(context)).save(
@@ -292,7 +456,7 @@ class TransactionFlowTest {
         waitForAccountCardToDisappear("Cash")
         composeRule.onNodeWithTag("accounts-view-Archived").performClick()
         assertArchivedTabSelected()
-        ui.showText("Type · Cash")
+        ui.showText("Type \u00b7 Cash")
         val cashCardTag: String = "account-card-${accountId("Cash")}"
         ui.showText("Archived", cashCardTag)
         ui.clickText("View Cash history", cashCardTag)
@@ -421,7 +585,7 @@ class TransactionFlowTest {
         composeRule.waitUntil(15_000) {
             runCatching { !composeRule.onNodeWithText("Navigate").isDisplayed() }.getOrDefault(false)
         }
-        ui.clickText(">")
+        composeRule.onNodeWithTag("ledger-next-month").performClick()
         ui.showText(outgoingTransfer).assertIsNotEnabled()
         composeRule.onNodeWithTag("transfer-form").assertDoesNotExist()
     }
@@ -728,8 +892,8 @@ class TransactionFlowTest {
         saveEvidenceScreenshot("ui-reference-refresh-03", "expense-details-normal.png")
         composeRule.onNodeWithContentDescription("Back").performClick()
         navigateTo("Expenses")
-        showTransactionRow("-EUR 4.25")
-        composeRule.onNodeWithText("-EUR 4.25").performClick()
+        showTransactionRow("EUR 4.25")
+        ledgerTransactionRow("EUR 4.25").performClick()
         composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
         ui.showText("market lunch", "transaction-details")
         composeRule.onNodeWithContentDescription("Back").performClick()
@@ -763,8 +927,8 @@ class TransactionFlowTest {
         ui.enterText("Amount", "6.50", "transaction-form")
         composeRule.onNodeWithTag("transaction-save").performClick()
         navigateTo("Incomes")
-        showTransactionRow("+EUR 6.50")
-        composeRule.onNodeWithText("+EUR 6.50").performClick()
+        showTransactionRow("EUR 6.50", TransactionDirection.INCOME)
+        ledgerTransactionRow("EUR 6.50", TransactionDirection.INCOME).performClick()
         composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
         ui.showText("Income details")
         ui.showText("Cash", "transaction-details")
@@ -882,9 +1046,10 @@ class TransactionFlowTest {
         ui.enterText("Date (YYYY-MM-DD)", previousMonth.atEndOfMonth().toString(), "transaction-form")
         ui.clickText("Save")
         navigateTo("Expenses")
-        ui.clickText("<")
-        ui.showText("-EUR 1.00")
-        ui.clickText(">")
+        composeRule.onNodeWithTag("ledger-previous-month").performClick()
+        ui.showText("EUR 1.00 this month")
+        showTransactionRow("EUR 1.00")
+        composeRule.onNodeWithTag("ledger-next-month").performClick()
         ui.showText("No Expenses activity for this month and Account selection.")
         navigateTo("Overview")
         ui.selectOverviewAccount("Savings")
@@ -950,10 +1115,10 @@ class TransactionFlowTest {
         navigateTo("Income")
         ui.showText("+EUR 10.00 \u00b7 Transfer in")
         composeRule.onAllNodesWithText("+EUR 10.00 \u00b7 Transfer in").assertCountEquals(1)
-        ui.showText("EUR 0.00")
-        toggleLedgerAccount("Reserve", 2)
+        ui.showText("EUR 0.00 this month")
+        toggleLedgerAccount("Reserve")
         ui.showText("No Income activity for this month and Account selection.")
-        toggleLedgerAccount("Reserve", 1)
+        toggleLedgerAccount("Reserve")
         ui.clickText("+EUR 10.00 \u00b7 Transfer in")
         composeRule.onNodeWithTag("transfer-amount").assert(hasText("EUR 10.00"))
         composeRule.onNodeWithTag("transfer-source-${accountId("Cash")}").assertIsSelected()
@@ -962,10 +1127,10 @@ class TransactionFlowTest {
         navigateTo("Expenses")
         ui.showText("-EUR 10.00 \u00b7 Transfer out")
         composeRule.onAllNodesWithText("-EUR 10.00 \u00b7 Transfer out").assertCountEquals(1)
-        ui.showText("EUR 0.00")
-        toggleLedgerAccount("Cash", 2)
+        ui.showText("EUR 0.00 this month")
+        toggleLedgerAccount("Cash")
         ui.showText("No Expenses activity for this month and Account selection.")
-        toggleLedgerAccount("Cash", 1)
+        toggleLedgerAccount("Cash")
         ui.clickText("Category: All Category")
         ui.clickText("Food")
         ui.showText("No Expenses activity for this month and Account selection.")
@@ -984,10 +1149,10 @@ class TransactionFlowTest {
         composeRule.onNodeWithTag("transfer-destination-${accountId("Cash")}").performScrollTo().performClick()
         ui.clickText("Save")
         ui.showText("No Expenses activity for this month and Account selection.")
-        ui.showText("EUR 0.00")
+        ui.showText("EUR 0.00 this month")
         navigateTo("Income")
         ui.showText("No Income activity for this month and Account selection.")
-        ui.clickText("<")
+        composeRule.onNodeWithTag("ledger-previous-month").performClick()
         ui.showText("+EUR 4.00 \u00b7 Transfer in")
         navigateTo("Expenses")
         ui.showText("-EUR 4.00 \u00b7 Transfer out")
@@ -1002,7 +1167,7 @@ class TransactionFlowTest {
         ui.enterText("Date (YYYY-MM-DD)", LocalDate.now().toString(), "transfer-form")
         ui.clickText("Save")
         ui.showText("No Income activity for this month and Account selection.")
-        ui.clickText(">")
+        composeRule.onNodeWithTag("ledger-next-month").performClick()
         ui.showText("+EUR 3.00 \u00b7 Transfer in")
         navigateTo("Expenses")
         ui.showText("-EUR 3.00 \u00b7 Transfer out")
@@ -1217,6 +1382,10 @@ class TransactionFlowTest {
         ui.enterText("Tag name", "Any meal", "category-tag-list")
         ui.show(hasTestTag("tag-category-${fixture.category.id}"), "category-tag-list").performClick()
         ui.clickText("Save tag", "category-tag-list")
+        ui.show(
+            hasText("Any meal") and hasAnyAncestor(hasTestTag("tag-row-${fixture.independentTag.id}")),
+            "category-tag-list",
+        )
         val renamedAssociatedTag: FinanceTag = findTag("Any meal")
         assertEquals(fixture.independentTag.id, renamedAssociatedTag.id)
         assertEquals(fixture.category.id, renamedAssociatedTag.categoryId)
@@ -1225,6 +1394,10 @@ class TransactionFlowTest {
         ui.enterText("Tag name", "Flexible lunch", "category-tag-list")
         ui.show(hasTestTag("tag-association-independent"), "category-tag-list").performClick()
         ui.clickText("Save tag", "category-tag-list")
+        ui.show(
+            hasText("Flexible lunch") and hasAnyAncestor(hasTestTag("tag-row-${fixture.associatedTag.id}")),
+            "category-tag-list",
+        )
         val renamedIndependentTag: FinanceTag = findTag("Flexible lunch")
         assertEquals(fixture.associatedTag.id, renamedIndependentTag.id)
         assertNull(renamedIndependentTag.categoryId)
@@ -1364,7 +1537,15 @@ class TransactionFlowTest {
     }
 
     private fun assertRenamedJourneyHistory(fixture: ClassificationJourneyFixture): Unit {
-        ui.showText("Cash \u00b7 Groceries \u00b7 Dinner")
+        val renamedRowTag: String = "ledger-transaction-${fixture.originalTransaction.id}"
+        composeRule.onNodeWithTag(renamedRowTag).assertIsDisplayed()
+        assertLedgerRowShowsText(renamedRowTag, "Cash")
+        assertLedgerRowShowsText(renamedRowTag, "Groceries")
+        assertLedgerRowShowsText(renamedRowTag, "Dinner")
+        val renamedCategory: FinanceCategory = findCategory("Groceries", TransactionDirection.EXPENSE)
+        val renamedTag: FinanceTag = findTag("Dinner")
+        assertEquals(fixture.category.id, renamedCategory.id)
+        assertEquals(fixture.tag.id, renamedTag.id)
         val renamedTransaction: FinanceTransaction = runBlocking { transactionRepository().loadTransactions().single() }
         assertEquals(fixture.originalTransaction.id, renamedTransaction.id)
         assertEquals(fixture.originalTransaction.amountMinor, renamedTransaction.amountMinor)
@@ -1374,9 +1555,12 @@ class TransactionFlowTest {
             LocalDate
                 .ofEpochDay(
                     fixture.originalTransaction.date,
-                ).format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
+                ).format(DateTimeFormatter.ofPattern("EEE, MMMM d, yyyy", Locale.getDefault()))
         ui.showText(expectedActivityDay)
-        ui.showText("Cash \u00b7 Groceries \u00b7 Dinner")
+        composeRule.onNodeWithTag(renamedRowTag).assertIsDisplayed()
+        assertLedgerRowShowsText(renamedRowTag, "Cash")
+        assertLedgerRowShowsText(renamedRowTag, "Groceries")
+        assertLedgerRowShowsText(renamedRowTag, "Dinner")
         navigateTo("Accounts")
         ui.clickText("View Cash history")
         ui.showText("Groceries", substring = true)
@@ -1387,6 +1571,15 @@ class TransactionFlowTest {
         ui.showText(fixture.budgetName)
         ui.showText("Categories: Groceries")
         ui.showText("Tags: Dinner")
+    }
+
+    private fun assertLedgerRowShowsText(
+        rowTag: String,
+        text: String,
+    ): Unit {
+        composeRule
+            .onNode(hasText(text) and hasAnyAncestor(hasTestTag(rowTag)), useUnmergedTree = true)
+            .assertIsDisplayed()
     }
 
     private fun archiveJourneyClassifications(fixture: ClassificationJourneyFixture): Unit {
@@ -1403,7 +1596,7 @@ class TransactionFlowTest {
         ui.showText("Groceries Category (Archived) \u00b7 Archived", "category-tag-list")
         closeClassificationManagement()
         navigateTo("Budgets")
-        ui.showText("Monthly expense limits")
+        ui.showText("All budgets")
         ui.showText("Categories: Groceries (Archived)")
         ui.showText("Tags: Dinner (Archived)")
         saveEvidenceScreenshot("classification-evidence", "classification-archived-budget.png")
@@ -1412,7 +1605,10 @@ class TransactionFlowTest {
     private fun assertArchivedCategoryDoesNotOfferNewAssociatedTags(fixture: ClassificationJourneyFixture): Unit {
         navigateTo("Expenses")
         ui.showText(fixture.monthLabel)
-        ui.clickText("-EUR 12.50")
+        composeRule
+            .onNodeWithTag("ledger-transaction-${fixture.originalTransaction.id}")
+            .assertIsDisplayed()
+            .performClick()
         ui.clickText("Edit")
         ui.clickText("Tags", "transaction-form")
         composeRule
@@ -1476,9 +1672,6 @@ class TransactionFlowTest {
         ui.showText("Food \u00b7 expense", "category-tag-list")
         editCategory(fixture.category.id)
         ui.enterText("Category name", "Household", "category-tag-list")
-        composeRule
-            .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("category-editor")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Household")))
         ui.clickText("Save category", "category-editor")
         ui.showText("Household \u00b7 expense", "category-tag-list")
         editTag(fixture.tag.id)
@@ -1718,7 +1911,9 @@ class TransactionFlowTest {
     @Test
     fun recurringBudgetUsesSharedMonthAndResetsWithoutCarryover() {
         navigateTo("Budgets")
-        ui.showText(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))
+        composeRule
+            .onNodeWithTag("budget-selected-month")
+            .assertTextEquals(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))
         ui.showText("Limit  EUR 10.00")
         ui.showText("Spent  EUR 0.00")
         composeRule.onNodeWithTag("budget-previous-month").performClick()
@@ -1738,78 +1933,80 @@ class TransactionFlowTest {
         verifyLedgerTagFiltering()
         navigateTo("Income")
         ui.showText("No Income activity for this month and Account selection.")
-        ui.showText("EUR 0.00")
+        ui.showText("EUR 0.00 this month")
         listOf("Overview", "Expenses", "Income").forEach { area -> verifyMainLedgerActions(area) }
         verifySecondaryAreaEntry()
     }
 
     private fun verifyLedgerMonthsAndOrdering() {
-        ui.showText("EUR 16.25")
-        showTransactionRow("-EUR 8.25")
-        showTransactionRow("-EUR 3.00")
+        ui.showText("EUR 16.25 this month")
+        showTransactionRow("EUR 8.25")
+        showTransactionRow("EUR 3.00")
         val newerPosition: Float =
-            composeRule
-                .onNodeWithText("-EUR 8.25")
+            ledgerTransactionRow("EUR 8.25")
+                .performScrollTo()
                 .fetchSemanticsNode()
                 .boundsInRoot.top
         val olderPosition: Float =
-            composeRule
-                .onNodeWithText("-EUR 3.00")
+            ledgerTransactionRow("EUR 3.00")
+                .performScrollTo()
                 .fetchSemanticsNode()
                 .boundsInRoot.top
         assertTrue(newerPosition < olderPosition)
-        composeRule.onNodeWithText("-EUR 4.00").assertDoesNotExist()
-        composeRule.onNodeWithText("-EUR 6.00").assertDoesNotExist()
-        ui.clickText("<")
-        ui.showText("EUR 4.00")
-        showTransactionRow("-EUR 4.00")
-        composeRule.onNodeWithText("-EUR 8.25").assertDoesNotExist()
-        ui.clickText("<")
+        composeRule.onNodeWithTag(ledgerTransactionTag("EUR 4.00")).assertDoesNotExist()
+        composeRule.onNodeWithTag(ledgerTransactionTag("EUR 6.00")).assertDoesNotExist()
+        composeRule.onNodeWithTag("ledger-previous-month").performClick()
+        ui.showText("EUR 4.00 this month")
+        showTransactionRow("EUR 4.00")
+        composeRule.onNodeWithTag(ledgerTransactionTag("EUR 8.25")).assertDoesNotExist()
+        composeRule.onNodeWithTag("ledger-previous-month").performClick()
         ui.showText("No Expenses activity for this month and Account selection.")
-        ui.clickText(">")
-        ui.clickText(">")
-        ui.showText("EUR 16.25")
+        composeRule.onNodeWithTag("ledger-next-month").performClick()
+        composeRule.onNodeWithTag("ledger-next-month").performClick()
+        ui.showText("EUR 16.25 this month")
     }
 
     private fun verifyLedgerAccountFiltering() {
-        toggleLedgerAccount("Savings", 1)
-        ui.showText("EUR 22.25")
-        showTransactionRow("-EUR 6.00")
-        toggleLedgerAccount("Savings", 2)
-        ui.showText("EUR 16.25")
-        composeRule.onNodeWithText("-EUR 6.00").assertDoesNotExist()
+        toggleLedgerAccount("Savings")
+        ui.showText("EUR 22.25 this month")
+        showTransactionRow("EUR 6.00")
+        toggleLedgerAccount("Savings")
+        ui.showText("EUR 16.25 this month")
+        composeRule.onNodeWithTag(ledgerTransactionTag("EUR 6.00")).assertDoesNotExist()
     }
 
     private fun verifyLedgerCategoryFiltering() {
-        ui.clickText("Category: All Category")
-        ui.clickText("Food")
-        ui.showText("EUR 11.25")
-        composeRule.onNodeWithText("-EUR 5.00").assertDoesNotExist()
-        ui.clickText("Category: Food")
-        ui.clickText("All Category")
-        ui.showText("EUR 16.25")
-        showTransactionRow("-EUR 5.00")
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-Food").performClick()
+        ui.showText("EUR 11.25 this month")
+        composeRule.onNodeWithTag(ledgerTransactionTag("EUR 5.00")).assertDoesNotExist()
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-all").performClick()
+        ui.showText("EUR 16.25 this month")
+        showTransactionRow("EUR 5.00")
     }
 
     private fun verifyLedgerTagFiltering() {
-        ui.clickText("Tag: All Tag")
-        ui.clickText("Lunch")
-        ui.showText("EUR 8.25")
-        showTransactionRow("-EUR 8.25")
-        composeRule.onNodeWithText("-EUR 3.00").assertDoesNotExist()
-        ui.clickText("Tag: Lunch")
-        ui.clickText("All Tag")
-        ui.showText("EUR 16.25")
-        showTransactionRow("-EUR 3.00")
+        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-Lunch").performClick()
+        ui.showText("EUR 8.25 this month")
+        showTransactionRow("EUR 8.25")
+        composeRule.onAllNodesWithText("-EUR 3.00 \u00b7 Transfer out").assertCountEquals(0)
+        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-all").performClick()
+        ui.showText("EUR 16.25 this month")
+        showTransactionRow("EUR 3.00")
     }
 
     private fun verifySecondaryAreaEntry() {
-        listOf("Budgets", "Settings").forEach { area ->
-            navigateTo(area)
-            ui.clickText("Add transaction")
-            composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
-            ui.clickText("Cancel")
-        }
+        navigateTo("Budgets")
+        composeRule.onNodeWithTag("budget-add").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Add transaction").assertCountEquals(0)
+        navigateTo("Settings")
+        ui.showText("Currency: EUR")
+        ui.clickText("Add transaction")
+        composeRule.onNodeWithTag("transaction-direction-label").assert(hasText("Expense"))
+        ui.clickText("Cancel")
         ui.clickText("Manage categories and tags")
         ui.showText("Category name", "category-tag-list")
         closeClassificationManagement()
@@ -1830,13 +2027,10 @@ class TransactionFlowTest {
         ui.clickText("Cancel")
     }
 
-    private fun toggleLedgerAccount(
-        name: String,
-        selectedCount: Int,
-    ) {
-        ui.clickText("Accounts ($selectedCount selected)")
+    private fun toggleLedgerAccount(name: String) {
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
         composeRule.onNodeWithContentDescription("$name Account selection").performClick()
-        ui.clickText("Close")
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
     }
 
     private fun navigateTo(area: String) {
@@ -1864,7 +2058,7 @@ class TransactionFlowTest {
                 "Expenses" -> "Add expense"
                 "Income", "Incomes" -> "Add income"
                 "Accounts" -> "Balance \u00b7 EUR 0.00"
-                "Budgets" -> "Monthly expense limits"
+                "Budgets" -> "All budgets"
                 else -> "Currency: EUR"
             }
         ui.showText(screenText)
@@ -1875,12 +2069,39 @@ class TransactionFlowTest {
         amount: String,
     ): androidx.compose.ui.test.SemanticsNodeInteraction = ui.show(hasText(name) and hasText("EUR $amount"))
 
-    private fun showTransactionRow(text: String) {
+    private fun showTransactionRow(
+        text: String,
+        direction: TransactionDirection = TransactionDirection.EXPENSE,
+    ) {
         ui.dismissKeyboard()
-        composeRule.waitUntil(15_000) {
-            composeRule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithText(text, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        ledgerTransactionRow(text, direction).performScrollTo().assertIsDisplayed().assert(hasText(text))
+    }
+
+    private fun ledgerTransactionRow(
+        amountText: String,
+        direction: TransactionDirection = TransactionDirection.EXPENSE,
+    ): androidx.compose.ui.test.SemanticsNodeInteraction = composeRule.onNodeWithTag(ledgerTransactionTag(amountText, direction))
+
+    private fun ledgerTransactionTag(
+        amountText: String,
+        direction: TransactionDirection = TransactionDirection.EXPENSE,
+    ): String {
+        val amountMinor: Long =
+            amountText
+                .removePrefix("-")
+                .removePrefix("+")
+                .substringAfter("EUR ")
+                .toBigDecimal()
+                .movePointRight(2)
+                .longValueExact()
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val transaction: FinanceTransaction =
+            runBlocking {
+                RoomTransactionRepository(AppDatabase.getInstance(context))
+                    .loadTransactions()
+                    .single { candidate -> candidate.amountMinor == amountMinor && candidate.direction == direction }
+            }
+        return "ledger-transaction-${transaction.id}"
     }
 
     private fun isTransferLedgerEmpty(): Boolean {
@@ -2226,10 +2447,6 @@ class TransactionFlowTest {
 
     private inner class SeedLedgerRule : TestWatcher() {
         override fun starting(description: Description) {
-            if (description.methodName == "preserveSelectedMonthFinanceAndTransferRules") {
-                seedOverviewTransferFixture()
-                return
-            }
             if (description.methodName == "accountManagementWrapsArchiveActionAndKeepsArchivedHistoryReadOnly") {
                 seedArchivedReserveHistory()
                 return

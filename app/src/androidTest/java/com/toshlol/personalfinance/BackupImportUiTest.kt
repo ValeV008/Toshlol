@@ -44,7 +44,8 @@ class BackupImportUiTest {
     private companion object {
         const val BACKUP_DOCUMENT_NAME_TIMESTAMP_MODULUS: Long = 100_000L
         const val DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS: Long = 10_000L
-        const val DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS: Long = 2_000L
+        const val DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS: Long = 30_000L
+        const val ROOTS_DRAWER_CLOSE_SWIPE_STEPS: Int = 20
     }
 
     private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity> = createAndroidComposeRule()
@@ -134,18 +135,27 @@ class BackupImportUiTest {
         val rootsButton: UiObject2? = device.wait(Until.findObject(By.desc("Show roots")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Android document picker did not show storage locations", rootsButton != null)
         rootsButton!!.click()
-        val downloadsLocation: UiObject2? = device.wait(Until.findObject(By.text("Downloads")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
+        val downloadsLocation: UiObject2? =
+            device.wait(
+                Until.findObject(By.res("android:id/title").text("Downloads")),
+                DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS,
+            )
         assertTrue("Downloads was not available in Android Documents", downloadsLocation != null)
         downloadsLocation!!.click()
-        val rootsDrawerClosed: Boolean =
-            device.wait(
-                Until.gone(By.text("Open from")),
-                DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS,
+        val rootsDrawerHeader: UiObject2? = device.findObject(By.text("Open from"))
+        if (rootsDrawerHeader != null) {
+            val rootsDrawerBounds: android.graphics.Rect = rootsDrawerHeader.visibleBounds
+            device.swipe(
+                rootsDrawerBounds.right,
+                rootsDrawerBounds.centerY(),
+                rootsDrawerBounds.left,
+                rootsDrawerBounds.centerY(),
+                ROOTS_DRAWER_CLOSE_SWIPE_STEPS,
             )
-        if (!rootsDrawerClosed) device.pressBack()
+        }
         assertTrue(
             "Android document picker navigation drawer did not close",
-            device.wait(Until.gone(By.text("Open from")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS),
+            device.wait(Until.gone(By.text("Open from")), DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS),
         )
         assertTrue(
             "Android document picker closed while selecting Downloads",

@@ -6,6 +6,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -18,16 +20,19 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.AppPreferences
 import com.toshlol.personalfinance.data.CategoryDraft
 import com.toshlol.personalfinance.data.FinanceCategory
 import com.toshlol.personalfinance.data.RoomTransferRepository
+import com.toshlol.personalfinance.data.TagDraft
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import com.toshlol.personalfinance.data.TransferDraft
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExternalResource
@@ -51,6 +56,175 @@ class MonthlyLedgerTest {
             .around(UiFailureArtifactsRule(composeRule))
 
     @Test
+    fun switchCategorySummaryAndDrillDown(): Unit {
+        seedCategorySummaryFixture()
+        ui.showOverview()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Expenses").performClick()
+        composeRule.onNodeWithTag("ledger-tab-by-date").assertIsDisplayed()
+        composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
+        val foodRow = composeRule.onNodeWithTag("ledger-category-food")
+        val homeRow = composeRule.onNodeWithTag("ledger-category-home")
+        val uncategorizedRow = composeRule.onNodeWithTag("ledger-category-uncategorized")
+        foodRow.assertTextContains("EUR 7.00")
+        homeRow.assertTextContains("EUR 9.00")
+        uncategorizedRow.assertTextContains("EUR 5.00")
+        composeRule.onAllNodesWithText("Transfer out").assertCountEquals(0)
+        assert(homeRow.fetchSemanticsNode().boundsInRoot.top < foodRow.fetchSemanticsNode().boundsInRoot.top)
+        assert(foodRow.fetchSemanticsNode().boundsInRoot.top < uncategorizedRow.fetchSemanticsNode().boundsInRoot.top)
+        saveEvidenceScreenshot("category-summary-normal")
+        foodRow.performClick()
+        composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
+        composeRule.onNodeWithTag("ledger-category-total").assertTextEquals("EUR 7.00")
+        ui.showText("Tagged lunch")
+        saveEvidenceScreenshot("category-drill-down-normal")
+        composeRule.onNodeWithText("Tagged lunch").performClick()
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        ui.showText("Tagged lunch", "transaction-details")
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
+        ui.showText("Tagged lunch")
+        composeRule.onNodeWithTag("ledger-category-back").performClick()
+        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-Lunch").performClick()
+        composeRule.onNodeWithTag("ledger-category-food").assertTextContains("EUR 4.00")
+        composeRule.onAllNodesWithTag("ledger-category-home").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("ledger-category-uncategorized").assertCountEquals(0)
+        composeRule.onNodeWithTag("ledger-tab-by-date").performClick()
+        composeRule.onAllNodesWithText("Transfer out").assertCountEquals(0)
+        composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
+        composeRule.onNodeWithTag("ledger-category-food").assertTextContains("EUR 4.00")
+        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-all").performClick()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Incomes").performClick()
+        composeRule.onNodeWithTag("ledger-tab-by-date").assertIsDisplayed()
+        composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
+        composeRule.onNodeWithTag("ledger-category-salary").assertTextContains("EUR 6.50")
+        composeRule.onAllNodesWithText("Transfer in").assertCountEquals(0)
+        composeRule.onNodeWithTag("ledger-category-salary").performClick()
+        ui.showText("Salary source")
+        composeRule.onNodeWithText("Salary source").performClick()
+        composeRule.onNodeWithTag("transaction-details").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
+        ui.showText("Salary source")
+        val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val originalFontScale: String = device.executeShellCommand("settings get system font_scale").trim().ifEmpty { "1.0" }
+        try {
+            device.executeShellCommand("settings put system font_scale 1.3")
+            composeRule.activityRule.scenario.recreate()
+            composeRule.activityRule.scenario.onActivity { activity ->
+                assertTrue(activity.resources.configuration.fontScale >= 1.2f)
+            }
+            composeRule.waitUntil(15_000L) {
+                composeRule.onAllNodesWithTag("ledger-heading-Income").fetchSemanticsNodes().size == 1
+            }
+            composeRule.onNodeWithTag("ledger-tab-by-date").performClick()
+            composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
+            composeRule.onNodeWithTag("ledger-category-salary").assertTextContains("EUR 6.50")
+            saveEvidenceScreenshot("category-summary-large-font")
+            composeRule.onNodeWithTag("ledger-category-salary").performClick()
+            composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
+            saveEvidenceScreenshot("category-drill-down-large-font")
+        } finally {
+            device.executeShellCommand("settings put system font_scale $originalFontScale")
+            composeRule.activityRule.scenario.recreate()
+        }
+    }
+
+    private fun seedCategorySummaryFixture(): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        runBlocking {
+            val database: AppDatabase = AppDatabase.getInstance(context)
+            val fixtures: FinanceTestFixtures = FinanceTestFixtures(database)
+            val accounts: List<Account> = fixtures.accounts.loadSetup().accounts
+            val cash: Account = accounts.single { it.name == "Cash" }
+            val savings: Account = accounts.single { it.name == "Savings" }
+            val food: FinanceCategory =
+                fixtures.organization
+                    .load()
+                    .categories
+                    .single { it.name == "Food" }
+            val home: FinanceCategory =
+                fixtures.organization
+                    .saveCategory(CategoryDraft(null, "Home", TransactionDirection.EXPENSE))
+                    .categories
+                    .single { it.name == "Home" }
+            val salary: FinanceCategory =
+                fixtures.organization
+                    .saveCategory(CategoryDraft(null, "Salary", TransactionDirection.INCOME))
+                    .categories
+                    .single { it.name == "Salary" }
+            val lunch =
+                fixtures.organization
+                    .saveTag(TagDraft(null, "Lunch", food.id))
+                    .tags
+                    .single()
+            val today: Long = LocalDate.now().toEpochDay()
+            fixtures.transactions.save(
+                TransactionDraft(
+                    accountId = cash.id,
+                    amountMinor = 400L,
+                    direction = TransactionDirection.EXPENSE,
+                    date = today,
+                    note = "Tagged lunch",
+                    categoryId = food.id,
+                    tagIds = setOf(lunch.id),
+                ),
+            )
+            fixtures.transactions.save(
+                TransactionDraft(
+                    accountId = cash.id,
+                    amountMinor = 300L,
+                    direction = TransactionDirection.EXPENSE,
+                    date = today,
+                    note = "Other food",
+                    categoryId = food.id,
+                ),
+            )
+            fixtures.transactions.save(
+                TransactionDraft(
+                    accountId = cash.id,
+                    amountMinor = 900L,
+                    direction = TransactionDirection.EXPENSE,
+                    date = today,
+                    note = "Home supplies",
+                    categoryId = home.id,
+                ),
+            )
+            fixtures.transactions.save(
+                TransactionDraft(
+                    accountId = cash.id,
+                    amountMinor = 650L,
+                    direction = TransactionDirection.INCOME,
+                    date = today,
+                    note = "Salary source",
+                    categoryId = salary.id,
+                ),
+            )
+            fixtures.transactions.save(
+                TransactionDraft(
+                    accountId = cash.id,
+                    amountMinor = 500L,
+                    direction = TransactionDirection.EXPENSE,
+                    date = today,
+                    note = "No category",
+                ),
+            )
+            RoomTransferRepository(database, { "category-summary-transfer" }, { 1L }).save(
+                TransferDraft(
+                    sourceAccountId = cash.id,
+                    destinationAccountId = savings.id,
+                    amountMinor = 600L,
+                    date = today,
+                ),
+            )
+            AppPreferences(context).saveOverviewAccountIds(setOf(cash.id, savings.id))
+        }
+    }
+
+    @Test
     fun showDirectionTotalsAndPairedTransferInDayGroupedLedgers(): Unit {
         ui.showOverview()
         saveEvidenceScreenshot("overview-bottom-actions")
@@ -63,28 +237,33 @@ class MonthlyLedgerTest {
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Expenses").performClick()
         composeRule.waitUntil(15_000L) {
-            composeRule.onAllNodesWithText("EUR 5.00").fetchSemanticsNodes().size == 1
+            composeRule.onAllNodesWithText("EUR 5.00 this month").fetchSemanticsNodes().size == 1
         }
         saveEvidenceScreenshot("expenses")
-        ui.showText("EUR 5.00")
+        ui.showText("EUR 5.00 this month")
+        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("EUR 5.00")
         ui.showText("-EUR 3.00 · Transfer out")
-        ui.showText("Cash · Food · Lunch")
-        composeRule.onNodeWithText("Category: All Category").performClick()
-        composeRule.onNodeWithText("Food").performClick()
+        ui.showText("Food")
+        ui.showText("Lunch")
+        ui.showText("Cash", "ledger-day-${LocalDate.now().toEpochDay()}")
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-Food").performClick()
         composeRule.onAllNodesWithText("-EUR 3.00 · Transfer out").assertCountEquals(0)
-        composeRule.onNodeWithText("Category: Food").performClick()
-        composeRule.onNodeWithText("All Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Category-all").performClick()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Incomes").performClick()
         composeRule.waitUntil(15_000L) {
-            composeRule.onAllNodesWithText("EUR 7.00").fetchSemanticsNodes().size == 1
+            composeRule.onAllNodesWithText("EUR 7.00 this month").fetchSemanticsNodes().size == 1
         }
         saveEvidenceScreenshot("income")
-        ui.showText("EUR 7.00")
+        ui.showText("EUR 7.00 this month")
+        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("EUR 7.00")
         ui.showText("+EUR 3.00 · Transfer in")
-        ui.showText("Savings · Salary")
-        ui.showText("Accounts (2 selected)")
-        composeRule.onNodeWithText("Accounts (2 selected)").performClick()
+        ui.showText("Salary")
+        ui.showText("Savings", "ledger-day-${LocalDate.now().toEpochDay()}")
+        ui.showText("Cash, Savings")
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
         composeRule.waitUntil(15_000L) {
             composeRule.onAllNodesWithText("Close").fetchSemanticsNodes().size == 1
         }
@@ -95,18 +274,26 @@ class MonthlyLedgerTest {
         saveEvidenceScreenshot("empty-income")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Expenses").performClick()
-        ui.showText("EUR 5.00")
+        ui.showText("EUR 5.00 this month")
         ui.showText("-EUR 3.00 · Transfer out")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").assertIsDisplayed()
         composeRule.onNodeWithTag("drawer-Expenses").performClick()
-        ui.showText("EUR 5.00")
+        ui.showText("EUR 5.00 this month")
         composeRule.onAllNodesWithText("-EUR 3.00 · Transfer out").assertCountEquals(1)
     }
 
     private fun saveEvidenceScreenshot(name: String): Unit {
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         val context: Context = ApplicationProvider.getApplicationContext()
-        val outputDirectory: File = File(context.getExternalFilesDir(null), "monthly-ledger-evidence")
+        val outputRoot: File =
+            InstrumentationRegistry
+                .getArguments()
+                .getString("additionalTestOutputDir")
+                ?.takeIf(String::isNotBlank)
+                ?.let(::File)
+                ?: context.cacheDir
+        val outputDirectory: File = File(outputRoot, "ui-reference-refresh-06")
         check(outputDirectory.mkdirs() || outputDirectory.isDirectory)
         val screenshot: Bitmap = checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
         try {

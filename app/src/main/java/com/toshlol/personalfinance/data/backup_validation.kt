@@ -15,7 +15,7 @@ internal object BackupValidator {
     fun validate(backup: FinanceBackup): Unit {
         val recordCount: Int =
             backup.accounts.size + backup.categories.size + backup.tags.size + backup.transactions.size +
-                backup.transfers.size + backup.budgets.size + backup.recurringBudgets.size
+                backup.transfers.size + backup.budgets.size + backup.recurringBudgets.size + backup.transactionSplits.size
         require(recordCount <= MAX_BACKUP_RECORDS) { "Backup contains too many records." }
         require(backup.settings.currency.matches(Regex("[A-Z]{3}"))) { "Backup currency is invalid." }
         val identifiers: List<String> = collectIdentifiers(backup)
@@ -35,6 +35,7 @@ internal object BackupValidator {
         validateCategories(backup.categories)
         validateTags(backup.tags, references.categories)
         validateTransactions(backup.transactions, references)
+        validateTransactionSplits(backup)
         validateTransfers(backup.transfers, references.accounts)
         validateBudgets(backup.budgets, references.categories, references.accounts)
         validateRecurringBudgets(backup.recurringBudgets, references)
@@ -44,7 +45,7 @@ internal object BackupValidator {
         backup.accounts.map(BackupAccount::id) + backup.categories.map(BackupCategory::id) +
             backup.tags.map(BackupTag::id) + backup.transactions.map(BackupTransaction::id) +
             backup.transfers.map(BackupTransfer::id) + backup.budgets.map(BackupBudget::id) +
-            backup.recurringBudgets.map(BackupRecurringBudget::id)
+            backup.recurringBudgets.map(BackupRecurringBudget::id) + backup.transactionSplits.map(BackupTransactionSplit::id)
 
     private fun validateAccounts(accounts: List<BackupAccount>): Unit {
         accounts.forEach { account ->
@@ -105,6 +106,48 @@ internal object BackupValidator {
                             (references.tags[tagId]?.categoryId == null || references.tags[tagId]?.categoryId == transaction.categoryId)
                     },
             ) { "Backup Transaction has missing or incompatible Tags." }
+        }
+    }
+
+    private fun validateTransactionSplits(backup: FinanceBackup): Unit {
+        val transactions: Map<String, BackupTransaction> = backup.transactions.associateBy(BackupTransaction::id)
+        val groups: Map<String, BackupTransactionSplit> = backup.transactionSplits.associateBy(BackupTransactionSplit::id)
+        backup.transactions.forEach { transaction ->
+            require(transaction.splitGroupId == null || transaction.id in groups[transaction.splitGroupId]?.memberIds.orEmpty()) {
+                "Transaction split membership is missing or inconsistent."
+            }
+        }
+        backup.transactionSplits.forEach { group ->
+            require(group.originalTransactionId.isNotBlank() && group.updatedAt >= group.createdAt) { "Invalid Transaction split lineage." }
+            require(group.direction in TransactionDirection.entries.map(TransactionDirection::name)) { "Invalid split direction." }
+            require(group.memberIds.distinct().size == group.memberIds.size) { "Duplicate Transaction split members." }
+            val members: List<BackupTransaction> =
+                group.memberIds.map {
+                    requireNotNull(
+                        transactions[it],
+                    ) { "Missing Transaction split part." }
+                }
+            require(
+                members.all { it.splitGroupId == group.id && it.direction == group.direction },
+            ) { "Invalid Transaction split references." }
+            require(members.map { it.accountId to it.date }.distinct().size <= 1) { "Transaction split context must be shared." }
+            members.fold(0L) { total, member -> Math.addExact(total, member.amountMinor) }
+            val original: BackupTransaction? = transactions[group.originalTransactionId]
+            require(original == null || original.direction == group.direction) { "A Transaction's direction cannot be changed." }
+            require(
+                original == null || if (group.memberIds.isEmpty()) original.splitGroupId != null else original.splitGroupId == group.id,
+            ) {
+                "An original movement cannot coexist with its Transaction split."
+            }
+        }
+        require(
+            backup.transactionSplits
+                .filter { it.memberIds.isNotEmpty() }
+                .map { it.originalTransactionId }
+                .distinct()
+                .size == backup.transactionSplits.count { it.memberIds.isNotEmpty() },
+        ) {
+            "Competing Transaction split allocations."
         }
     }
 

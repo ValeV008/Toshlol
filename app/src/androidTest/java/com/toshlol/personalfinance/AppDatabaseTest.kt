@@ -428,7 +428,7 @@ class AppDatabaseTest {
                 assertEquals(1, edited.size)
                 assertEquals("transaction-id", edited.single().id)
                 assertEquals(200L, edited.single().createdAt)
-                assertEquals(200L, edited.single().updatedAt)
+                assertEquals(201L, edited.single().updatedAt)
                 assertEquals(1500L, edited.single().amountMinor)
                 assertEquals(TransactionDirection.EXPENSE, edited.single().direction)
                 assertEquals(20601L, edited.single().date)
@@ -863,5 +863,6 @@ class AppDatabaseTest {
             .addMigrations(AppDatabase.MIGRATION_6_7)
             .addMigrations(AppDatabase.MIGRATION_7_8)
             .addMigrations(AppDatabase.MIGRATION_8_9)
+            .addMigrations(AppDatabase.MIGRATION_9_10)
             .build()
 }

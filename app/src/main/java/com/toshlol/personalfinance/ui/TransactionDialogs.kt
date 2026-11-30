@@ -294,7 +294,7 @@ private fun TransactionFieldRow(
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
 @OptIn(ExperimentalMaterial3Api::class)
-private fun TransactionPickerSheet(
+internal fun TransactionPickerSheet(
     state: TransactionsUiState,
     picker: String,
     actions: TransactionFormActions,
@@ -444,7 +444,7 @@ private fun TransactionCalendarDialog(
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-private fun TransactionNoteSheet(
+internal fun TransactionNoteSheet(
     state: TransactionsUiState,
     actions: TransactionFormActions,
 ) {

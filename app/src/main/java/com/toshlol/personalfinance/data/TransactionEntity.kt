@@ -33,6 +33,7 @@ data class TransactionEntity(
     val note: String?,
     val createdAt: Long,
     val updatedAt: Long,
+    val splitGroupId: String? = null,
 )
 
 enum class TransactionDirection { INCOME, EXPENSE }
@@ -51,6 +52,7 @@ data class FinanceTransaction(
     val note: String?,
     val createdAt: Long,
     val updatedAt: Long,
+    val splitGroupId: String? = null,
 )
 
 data class TransactionDraft(

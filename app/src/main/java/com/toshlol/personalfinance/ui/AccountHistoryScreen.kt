@@ -188,6 +188,7 @@ private fun ShowTransactionHistoryActivity(
     val label: String = if (isIncome) "Income" else "Expense"
     val color: Color = if (isIncome) historyIncomeGreen else historyExpenseRed
     val title: String = "$label \u00B7 $sign${content.currency} ${formatMoney(transaction.amountMinor, content.currency)}"
+    if (transaction.splitGroupId != null) TransactionSplitMarker()
     if (account.isArchived) {
         Text(title, color = color, style = MaterialTheme.typography.titleMedium)
     } else {
@@ -202,7 +203,11 @@ private fun ShowTransactionHistoryActivity(
             tagNames.joinToString(prefix = " \u00B7 ").takeIf { tagNames.isNotEmpty() }.orEmpty(),
     )
     transaction.note?.let { note: String -> Text(note) }
-    if (!account.isArchived) TextButton(onClick = { content.actions.deleteTransaction(transaction.id) }) { Text("Delete") }
+    if (!account.isArchived &&
+        transaction.splitGroupId == null
+    ) {
+        TextButton(onClick = { content.actions.deleteTransaction(transaction.id) }) { Text("Delete") }
+    }
 }
 
 @Composable

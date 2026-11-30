@@ -26,6 +26,7 @@ internal class RoomBackupStore(
         saveAccounts(backup.accounts)
         saveCategories(backup.categories)
         saveTags(backup.tags)
+        backup.transactionSplits.forEach { database.transactionSplitDao().save(it.toEntity()) }
         saveTransactions(backup.transactions)
         saveTransfers(backup.transfers)
         saveBudgets(backup.budgets)
@@ -40,7 +41,8 @@ internal class RoomBackupStore(
                 database.transactionDao().loadAll().isNotEmpty() ||
                 database.transferDao().loadAll().isNotEmpty() ||
                 database.budgetDao().loadAll().isNotEmpty() ||
-                database.recurringBudgetDao().loadAll().isNotEmpty()
+                database.recurringBudgetDao().loadAll().isNotEmpty() ||
+                database.transactionSplitDao().loadAll().isNotEmpty()
         if (hasLocalData) throw BackupImportRejected("local_data_invalid", "Local ledger settings are missing.")
     }
 
@@ -68,6 +70,7 @@ internal class RoomBackupStore(
                     ),
                 )
             },
+            database.transactionSplitDao().loadAll().map { it.toBackup() },
         )
     }
 
@@ -104,6 +107,7 @@ internal class RoomBackupStore(
             transaction.note,
             transaction.createdAt,
             transaction.updatedAt,
+            transaction.splitGroupId,
         )
 
     private fun createBackupTransfer(transfer: TransferEntity): BackupTransfer =
@@ -144,6 +148,7 @@ internal class RoomBackupStore(
         database.recurringBudgetDao().clear()
         database.transferDao().clear()
         database.transactionDao().clear()
+        database.transactionSplitDao().clear()
         database.categoryTagDao().clearTags()
         database.categoryTagDao().clearCategories()
         database.accountDao().clear()
@@ -193,6 +198,7 @@ internal class RoomBackupStore(
                     transaction.note,
                     transaction.createdAt,
                     transaction.updatedAt,
+                    transaction.splitGroupId,
                 ),
             )
             database.categoryTagDao().clearTransactionTags(transaction.id)

@@ -1,0 +1,8 @@
+
+com.toshlol.personalfinance.OverviewPersistenceHandoffTest:.
+
+Time: 2.655
+
+OK (1 test)
+
+

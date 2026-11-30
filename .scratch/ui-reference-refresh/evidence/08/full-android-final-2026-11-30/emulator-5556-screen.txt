@@ -1,0 +1,3 @@
+Physical size: 1080x2160
+Physical density: 480
+1.0

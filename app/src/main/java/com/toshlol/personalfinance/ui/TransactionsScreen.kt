@@ -101,6 +101,7 @@ fun TransactionsScreen(
                 Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
                     val isAccountActive: Boolean = state.accounts.firstOrNull { it.id == transaction.accountId }?.isArchived == false
                     val displayedTags: List<String> = formatTransactionTags(transaction, state.tags)
+                    if (transaction.splitGroupId != null) TransactionSplitMarker()
                     TextButton(onClick = { actions.openDetails(transaction) }, enabled = isAccountActive) {
                         Text(
                             "${transaction.direction.name.lowercase().replaceFirstChar(

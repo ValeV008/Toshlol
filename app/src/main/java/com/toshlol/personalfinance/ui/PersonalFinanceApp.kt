@@ -87,6 +87,7 @@ data class TransactionActions(
     val delete: (String) -> Unit,
     val form: TransactionFormActions,
     val deleteConfirmation: TransactionDeleteActions,
+    val split: TransactionSplitActions = TransactionSplitActions(),
 )
 
 data class TransferActions(
@@ -252,6 +253,7 @@ fun PersonalFinanceApp(
             Column(modifier = Modifier.fillMaxSize()) {
                 if (uiState.isSetupComplete &&
                     transactionsState.selectedArea != "Overview" &&
+                    transactionsState.transactions.none { it.id == selectedTransactionDetailsId } &&
                     transactionsState.isLoaded &&
                     transactionsState.accountHistoryAccountId == null &&
                     !transactionsState.isOrganizerVisible &&
@@ -276,6 +278,11 @@ fun PersonalFinanceApp(
                                 currency = uiState.currency,
                                 categories = transactionsState.categories,
                                 tags = transactionsState.tags,
+                                relatedParts =
+                                    transactionsState.transactions.filter {
+                                        transaction.splitGroupId != null &&
+                                            it.splitGroupId == transaction.splitGroupId
+                                    },
                                 actions =
                                     TransactionDetailsActions(
                                         back = { selectedTransactionDetailsId = null },
@@ -283,6 +290,8 @@ fun PersonalFinanceApp(
                                             actions.transactions.edit(it)
                                         },
                                         delete = actions.transactions.delete,
+                                        split = actions.transactions.split.begin,
+                                        openRelated = { selectedTransactionDetailsId = it.id },
                                     ),
                             )
                         }
@@ -297,7 +306,7 @@ fun PersonalFinanceApp(
                         uiState.isSetupComplete && transactionsState.accountHistoryAccountId != null ->
                             AccountHistoryScreen(
                                 state = transactionsState.copy(currency = uiState.currency),
-                                actions = actions.accountHistory.screen,
+                                actions = actions.accountHistory.screen.copy(editTransaction = { selectedTransactionDetailsId = it.id }),
                             )
                         uiState.isSetupComplete && transactionsState.isOrganizerVisible ->
                             CategoryTagScreen(
@@ -469,6 +478,9 @@ fun PersonalFinanceApp(
                                     ),
                             ),
                         )
+                        if (transactionsState.splitOriginal != null) {
+                            TransactionSplitEditor(transactionsState, actions.transactions.split, actions.transactions.form)
+                        }
                         TransferEntryDialogs(
                             transactionsState,
                             actions.transfers.form,

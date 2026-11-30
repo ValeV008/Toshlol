@@ -17,7 +17,7 @@ import java.io.IOException
 import java.io.OutputStream
 import java.time.LocalDate
 
-const val CURRENT_BACKUP_SCHEMA_VERSION: Int = 4
+const val CURRENT_BACKUP_SCHEMA_VERSION: Int = 5
 const val MAX_BACKUP_BYTES: Int = 5 * 1024 * 1024
 const val MAX_BACKUP_RECORDS: Int = 100_000
 private const val DEFAULT_OPENING_BALANCE_MINOR: Long = 0
@@ -33,6 +33,7 @@ data class FinanceBackup(
     val transfers: List<BackupTransfer>,
     val budgets: List<BackupBudget>,
     val recurringBudgets: List<BackupRecurringBudget> = emptyList(),
+    val transactionSplits: List<BackupTransactionSplit> = emptyList(),
 )
 
 @Serializable
@@ -84,6 +85,7 @@ data class BackupTransaction(
     val note: String?,
     val createdAt: Long,
     override val updatedAt: Long,
+    val splitGroupId: String? = null,
 ) : BackupEntityRecord
 
 @Serializable
@@ -204,6 +206,10 @@ object FinanceBackupCodec {
             1 -> normalizeV1(json.decodeFromString<FinanceBackupV1>(contents))
             2 -> normalizeV2(json.decodeFromString<FinanceBackupV2>(contents))
             3 -> normalizeV3(json.decodeFromString<FinanceBackupV3>(contents))
+            4 ->
+                json.decodeFromString<FinanceBackup>(contents).copy(schemaVersion = CURRENT_BACKUP_SCHEMA_VERSION).also {
+                    require(it.transactionSplits.isEmpty() && it.transactions.all { transaction -> transaction.splitGroupId == null })
+                }
             CURRENT_BACKUP_SCHEMA_VERSION -> json.decodeFromString<FinanceBackup>(contents)
             else -> throw SerializationException("Unsupported Backup schema version: $version")
         }
@@ -342,6 +348,7 @@ class RoomBackupExporter(
                     ),
                 )
             },
+            database.transactionSplitDao().loadAll().map { it.toBackup() },
         )
     }
 
@@ -353,7 +360,7 @@ class RoomBackupExporter(
     private fun TagEntity.toBackup(): BackupTag = BackupTag(id, name, categoryId, archived, createdAt, updatedAt)
 
     private fun TransactionEntity.toBackup(tagIds: List<String>): BackupTransaction =
-        BackupTransaction(id, accountId, amountMinor, direction, date, categoryId, tagIds, note, createdAt, updatedAt)
+        BackupTransaction(id, accountId, amountMinor, direction, date, categoryId, tagIds, note, createdAt, updatedAt, splitGroupId)
 
     private fun TransferEntity.toBackup(): BackupTransfer =
         BackupTransfer(id, sourceAccountId, destinationAccountId, amountMinor, date, createdAt, updatedAt)

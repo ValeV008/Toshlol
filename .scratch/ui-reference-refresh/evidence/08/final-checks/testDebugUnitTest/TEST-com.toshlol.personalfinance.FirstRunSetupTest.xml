@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.toshlol.personalfinance.FirstRunSetupTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-30T16:21:02.385Z" hostname="DESKTOP-T2IASKI" time="0.646">
+  <properties/>
+  <testcase name="account management creates and updates any account opening balance" classname="com.toshlol.personalfinance.FirstRunSetupTest" time="0.631"/>
+  <testcase name="invalid setup never persists currency or accounts" classname="com.toshlol.personalfinance.FirstRunSetupTest" time="0.008"/>
+  <testcase name="create first account normalizes currency and name and restores setup" classname="com.toshlol.personalfinance.FirstRunSetupTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

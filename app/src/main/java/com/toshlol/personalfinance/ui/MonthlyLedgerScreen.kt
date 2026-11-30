@@ -465,6 +465,7 @@ private fun LedgerTransactionRow(
                 }
                 Text(transaction.accountName, color = LedgerSecondary, style = MaterialTheme.typography.bodySmall)
             }
+            if (transaction.splitGroupId != null) TransactionSplitMarker()
             Spacer(Modifier.width(12.dp))
             Text(
                 "${state.currency} ${formatMoney(transaction.amountMinor, state.currency)}",

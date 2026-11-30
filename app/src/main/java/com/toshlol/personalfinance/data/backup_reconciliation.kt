@@ -1,4 +1,4 @@
-@file:Suppress("ktlint:standard:filename")
+@file:Suppress("ktlint:standard:filename", "ktlint:standard:no-unit-return")
 
 package com.toshlol.personalfinance.data
 
@@ -6,8 +6,9 @@ internal class BackupReconciler {
     fun merge(
         local: FinanceBackup,
         imported: FinanceBackup,
-    ): FinanceBackup =
-        FinanceBackup(
+    ): FinanceBackup {
+        validateTransactionTransitions(local, imported)
+        return FinanceBackup(
             CURRENT_BACKUP_SCHEMA_VERSION,
             local.settings,
             reconcile(local.accounts, imported.accounts),
@@ -17,7 +18,35 @@ internal class BackupReconciler {
             reconcile(local.transfers, imported.transfers),
             reconcile(local.budgets, imported.budgets),
             reconcile(local.recurringBudgets, imported.recurringBudgets),
+            reconcile(local.transactionSplits, imported.transactionSplits),
         )
+    }
+
+    private fun validateTransactionTransitions(
+        local: FinanceBackup,
+        imported: FinanceBackup,
+    ): Unit {
+        val localTransactions: Map<String, BackupTransaction> = local.transactions.associateBy(BackupTransaction::id)
+        imported.transactions.forEach { incoming ->
+            val existing: BackupTransaction? = localTransactions[incoming.id]
+            if (existing != null && existing.direction != incoming.direction) {
+                throw BackupImportRejected("direction_conflict", "A Transaction's direction cannot be changed.")
+            }
+        }
+        val localGroups: Map<String, BackupTransactionSplit> = local.transactionSplits.associateBy(BackupTransactionSplit::id)
+        imported.transactionSplits.forEach { incoming ->
+            val existing: BackupTransactionSplit? = localGroups[incoming.id]
+            if (existing != null &&
+                (
+                    existing.memberIds.toSet() != incoming.memberIds.toSet() ||
+                        existing.originalTransactionId != incoming.originalTransactionId ||
+                        existing.direction != incoming.direction
+                )
+            ) {
+                throw BackupImportRejected("split_conflict", "Different Transaction split memberships require Overwrite.")
+            }
+        }
+    }
 
     fun createReport(
         current: FinanceBackup?,
@@ -34,6 +63,7 @@ internal class BackupReconciler {
                     BackupEntityType.TRANSFER to BackupEntityCounts(inserted = imported.transfers.size),
                     BackupEntityType.BUDGET to BackupEntityCounts(inserted = imported.recurringBudgets.size),
                     BackupEntityType.LEGACY_BUDGET to BackupEntityCounts(inserted = imported.budgets.size),
+                    BackupEntityType.TRANSACTION_SPLIT to BackupEntityCounts(inserted = imported.transactionSplits.size),
                 ),
             )
         } else {
@@ -54,6 +84,7 @@ internal class BackupReconciler {
                 BackupEntityType.TRANSFER to countImported(previous?.transfers.orEmpty(), imported.transfers),
                 BackupEntityType.BUDGET to countImported(previous?.recurringBudgets.orEmpty(), imported.recurringBudgets),
                 BackupEntityType.LEGACY_BUDGET to countImported(previous?.budgets.orEmpty(), imported.budgets),
+                BackupEntityType.TRANSACTION_SPLIT to countImported(previous?.transactionSplits.orEmpty(), imported.transactionSplits),
             ),
         )
     }
@@ -79,6 +110,9 @@ internal class BackupReconciler {
         incoming: T,
     ): Boolean =
         when {
+            existing is BackupTransactionSplit && incoming is BackupTransactionSplit ->
+                existing.copy(memberIds = emptyList()) == incoming.copy(memberIds = emptyList()) &&
+                    hasSameIds(existing.memberIds, incoming.memberIds)
             existing is BackupBudget && incoming is BackupBudget -> hasSameContent(existing, incoming)
             existing is BackupRecurringBudget && incoming is BackupRecurringBudget -> hasSameContent(existing, incoming)
             else -> existing == incoming

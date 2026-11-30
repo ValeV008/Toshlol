@@ -166,6 +166,14 @@ class MainActivity : ComponentActivity() {
                                 ),
                             transactions =
                                 TransactionActions(
+                                    split =
+                                        com.toshlol.personalfinance.ui.TransactionSplitActions(
+                                            begin = transactionsViewModel::beginSplit,
+                                            changePart = transactionsViewModel::updateSplitPart,
+                                            addPart = transactionsViewModel::addSplitPart,
+                                            removePart = transactionsViewModel::removeSplitPart,
+                                            save = transactionsViewModel::saveSplit,
+                                        ),
                                     create = transactionsViewModel::beginCreate,
                                     edit = transactionsViewModel::beginEdit,
                                     delete = transactionsViewModel::requestDelete,

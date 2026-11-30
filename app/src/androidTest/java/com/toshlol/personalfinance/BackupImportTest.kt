@@ -440,7 +440,7 @@ class BackupImportTest {
     private fun createCompleteRoundTripBackup(): FinanceBackup {
         val openingDate: Long = LocalDate.of(2026, 11, 1).toEpochDay()
         return FinanceBackup(
-            schemaVersion = 4,
+            schemaVersion = 5,
             settings = BackupSettings("EUR"),
             accounts =
                 listOf(
@@ -596,7 +596,7 @@ class BackupImportTest {
 
     private fun createBackup(): FinanceBackup =
         FinanceBackup(
-            schemaVersion = 4,
+            schemaVersion = 5,
             settings = BackupSettings("EUR"),
             accounts = listOf(BackupAccount("account", "Cash", "CASH", 1L, 2L, 0L, 0L, false)),
             categories = listOf(BackupCategory("category", "Food", TransactionDirection.EXPENSE.name, false, 1L, 2L)),

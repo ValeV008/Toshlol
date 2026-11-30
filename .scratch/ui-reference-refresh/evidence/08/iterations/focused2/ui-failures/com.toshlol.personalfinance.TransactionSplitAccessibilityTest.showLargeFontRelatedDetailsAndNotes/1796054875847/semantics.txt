@@ -1,0 +1,88 @@
+Root 0
+Printing with useUnmergedTree = 'true'
+Node #1297 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ |-Node #1298 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+   IsTraversalGroup = 'true'
+    |-Node #1301 at (l=60.0, t=72.0, r=234.0, b=245.0)px
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |  |-Node #1303 at (l=131.0, t=96.0, r=164.0, b=221.0)px
+    |    Text = '[‹]'
+    |    ContentDescription = '[Back]'
+    |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |-Node #1304 at (l=234.0, t=104.0, r=1020.0, b=214.0)px
+    | Text = '[Expense details]'
+    | [Heading]
+    | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |-Node #1305 at (l=60.0, t=245.0, r=1020.0, b=2016.0)px, Tag: 'transaction-details'
+      IsTraversalGroup = 'true'
+      VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=724.0, reverseScrolling=false)'
+      Actions = [ScrollBy]
+       |-Node #1307 at (l=60.0, t=281.0, r=1020.0, b=508.0)px, Tag: 'transaction-detail-amount'
+       | Text = '[EUR 40.00]'
+       | [Heading]
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1309 at (l=60.0, t=652.0, r=1020.0, b=768.0)px
+       | ContentDescription = '[Account]'
+       |  |-Node #1310 at (l=60.0, t=652.0, r=124.0, b=768.0)px
+       |  | Text = '[▤]'
+       |  | ContentDescription = '[Account]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1311 at (l=208.0, t=655.0, r=727.0, b=765.0)px, Tag: 'transaction-detail-Account'
+       |    Text = '[Cash account]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1312 at (l=60.0, t=864.0, r=1020.0, b=980.0)px
+       | ContentDescription = '[Date]'
+       |  |-Node #1313 at (l=60.0, t=864.0, r=124.0, b=980.0)px
+       |  | Text = '[▣]'
+       |  | ContentDescription = '[Date]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1314 at (l=208.0, t=867.0, r=638.0, b=977.0)px, Tag: 'transaction-detail-Date'
+       |    Text = '[2024-10-04]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1316 at (l=60.0, t=1112.0, r=1020.0, b=1332.0)px
+       | ContentDescription = '[Note]'
+       |  |-Node #1317 at (l=60.0, t=1167.0, r=161.0, b=1277.0)px
+       |  | Text = '[Aa]'
+       |  | ContentDescription = '[Note]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1318 at (l=245.0, t=1112.0, r=1020.0, b=1332.0)px, Tag: 'transaction-detail-Note'
+       |    Text = '[First part with a longer Note]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1319 at (l=60.0, t=1440.0, r=1020.0, b=1656.0)px, Tag: 'split-combined-total'
+       | Text = '[Part of split expense · total EUR 60.00]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1320 at (l=60.0, t=1716.0, r=1020.0, b=2228.0)px, Tag: 'related-part-first'
+       | Focused = 'false'
+       | Role = 'Button'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #1322 at (l=96.0, t=1942.0, r=156.0, b=2002.0)px
+       |  | ContentDescription = '[Transaction split part]'
+       |  |-Node #1324 at (l=192.0, t=1776.0, r=631.0, b=1972.0)px
+       |  | Text = '[Uncategorized]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1325 at (l=192.0, t=1972.0, r=631.0, b=2168.0)px
+       |  | Text = '[First part with a longer Note]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1326 at (l=667.0, t=1923.0, r=984.0, b=2021.0)px
+       |    Text = '[EUR 40.00]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1327 at (l=60.0, t=2228.0, r=1020.0, b=2740.0)px, Tag: 'related-part-second'
+         Focused = 'false'
+         Role = 'Button'
+         Actions = [OnClick, RequestFocus]
+         MergeDescendants = 'true'
+          |-Node #1329 at (l=96.0, t=2454.0, r=156.0, b=2514.0)px
+          | ContentDescription = '[Transaction split part]'
+          |-Node #1331 at (l=192.0, t=2288.0, r=631.0, b=2484.0)px
+          | Text = '[Uncategorized]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #1332 at (l=192.0, t=2484.0, r=631.0, b=2680.0)px
+          | Text = '[Second part Note]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #1333 at (l=667.0, t=2435.0, r=984.0, b=2533.0)px
+            Text = '[EUR 20.00]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

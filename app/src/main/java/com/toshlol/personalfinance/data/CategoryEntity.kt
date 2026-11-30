@@ -93,3 +93,13 @@ data class CategoryTagDraft(
     val direction: TransactionDirection? = null,
     val categoryId: String? = null,
 )
+
+/** Retain only Tags compatible with the newly selected optional Category. */
+fun filterCompatibleTagIds(
+    tagIds: Set<String>,
+    tags: List<FinanceTag>,
+    categoryId: String?,
+): Set<String> =
+    tagIds.filterTo(mutableSetOf()) { tagId: String ->
+        tags.firstOrNull { it.id == tagId }?.categoryId.let { it == null || it == categoryId }
+    }

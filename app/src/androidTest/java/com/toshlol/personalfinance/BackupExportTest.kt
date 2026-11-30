@@ -67,7 +67,7 @@ class BackupExportTest {
         assertThrows(SerializationException::class.java) { FinanceBackupCodec.decode("{") }
         assertThrows(SerializationException::class.java) { FinanceBackupCodec.decode(encodedBackup.dropLast(1) + ",\"unexpected\":true}") }
         assertThrows(SerializationException::class.java) {
-            FinanceBackupCodec.decode(encodedBackup.replace("\"schemaVersion\":4", "\"schemaVersion\":99"))
+            FinanceBackupCodec.decode(encodedBackup.replace("\"schemaVersion\":5", "\"schemaVersion\":99"))
         }
     }
 
@@ -78,7 +78,7 @@ class BackupExportTest {
             {"schemaVersion":1,"settings":{"currency":"EUR"},"accounts":[{"id":"account","name":"Cash","type":"CASH","createdAt":1,"updatedAt":1,"archived":false}],"categories":[],"tags":[],"transactions":[{"id":"transaction","accountId":"account","amountMinor":100,"direction":"EXPENSE","date":20,"categoryId":null,"tagIds":[],"note":null,"createdAt":1,"updatedAt":1}],"budgets":[]}
             """.trimIndent()
         val actualBackup: FinanceBackup = FinanceBackupCodec.decode(versionOneBackup)
-        assertEquals(4, actualBackup.schemaVersion)
+        assertEquals(5, actualBackup.schemaVersion)
         assertEquals(0L, actualBackup.accounts.single().openingBalanceMinor)
         assertEquals(20L, actualBackup.accounts.single().openingBalanceDate)
         assertEquals(emptyList<BackupTransfer>(), actualBackup.transfers)
@@ -135,7 +135,7 @@ class BackupExportTest {
 
     private fun createExpectedBackup(): FinanceBackup =
         FinanceBackup(
-            schemaVersion = 4,
+            schemaVersion = 5,
             settings = BackupSettings("EUR"),
             accounts =
                 listOf(

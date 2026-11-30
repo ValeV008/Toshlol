@@ -13,6 +13,7 @@ import java.util.UUID
         AccountEntity::class,
         AppSettings::class,
         TransactionEntity::class,
+        TransactionSplitEntity::class,
         CategoryEntity::class,
         TagEntity::class,
         TransactionTagCrossRef::class,
@@ -24,13 +25,15 @@ import java.util.UUID
         RecurringBudgetTagEntity::class,
         TransferEntity::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun accountDao(): AccountDao
 
     abstract fun settingsDao(): AppSettingsDao
+
+    abstract fun transactionSplitDao(): TransactionSplitDao
 
     abstract fun transactionDao(): TransactionDao
 
@@ -45,6 +48,16 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun recurringBudgetRestrictionDao(): RecurringBudgetRestrictionDao
 
     companion object {
+        val MIGRATION_9_10: Migration =
+            object : Migration(9, 10) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE transactions ADD COLUMN splitGroupId TEXT")
+                    db.execSQL(
+                        "CREATE TABLE transaction_splits (id TEXT NOT NULL PRIMARY KEY, originalTransactionId TEXT NOT NULL, direction TEXT NOT NULL, memberIds TEXT NOT NULL, createdAt INTEGER NOT NULL, updatedAt INTEGER NOT NULL)",
+                    )
+                }
+            }
+
         @Volatile
         private var instance: AppDatabase? = null
         val MIGRATION_1_2: Migration =
@@ -183,6 +196,7 @@ abstract class AppDatabase : RoomDatabase() {
                     .addMigrations(MIGRATION_6_7)
                     .addMigrations(MIGRATION_7_8)
                     .addMigrations(MIGRATION_8_9)
+                    .addMigrations(MIGRATION_9_10)
                     .build()
                     .also { instance = it }
             }

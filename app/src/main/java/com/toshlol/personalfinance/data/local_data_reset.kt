@@ -14,6 +14,7 @@ class RoomLocalDataResetter(
             database.recurringBudgetDao().clear()
             database.transferDao().clear()
             database.transactionDao().clear()
+            database.transactionSplitDao().clear()
             database.categoryTagDao().clearTags()
             database.categoryTagDao().clearCategories()
             database.accountDao().clear()

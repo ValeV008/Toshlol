@@ -33,7 +33,7 @@ class BudgetBackupCompatibilityTest {
             """{"schemaVersion":3,"settings":{"currency":"EUR"},"accounts":[{"id":"cash","name":"Cash","type":"CASH","createdAt":1,"updatedAt":2,"openingBalanceMinor":0,"openingBalanceDate":0,"archived":false}],"categories":[{"id":"food","name":"Food","direction":"EXPENSE","archived":false,"createdAt":5,"updatedAt":6}],"tags":[],"transactions":[],"transfers":[],"budgets":[],"recurringBudgets":[{"id":"household","name":"Household","limitMinor":1000,"accountIds":["cash"],"createdAt":7,"updatedAt":8}]}"""
         val actual: FinanceBackup = FinanceBackupCodec.decode(versionThreeBackup)
         val budget: BackupRecurringBudget = actual.recurringBudgets.single()
-        assertEquals(4, actual.schemaVersion)
+        assertEquals(5, actual.schemaVersion)
         assertEquals(emptyList<String>(), budget.categoryIds)
         assertEquals(emptyList<String>(), budget.tagIds)
     }
@@ -43,7 +43,7 @@ class BudgetBackupCompatibilityTest {
         val versionTwoBackup: String =
             """{"schemaVersion":2,"settings":{"currency":"EUR"},"accounts":[{"id":"cash","name":"Cash","type":"CASH","createdAt":1,"updatedAt":2,"openingBalanceMinor":0,"openingBalanceDate":0,"archived":false},{"id":"savings","name":"Savings","type":"BANK","createdAt":3,"updatedAt":4,"openingBalanceMinor":0,"openingBalanceDate":0,"archived":false}],"categories":[{"id":"food","name":"Food","direction":"EXPENSE","archived":false,"createdAt":5,"updatedAt":6}],"tags":[],"transactions":[],"transfers":[],"budgets":[{"id":"old-budget","categoryId":"food","month":"2025-12","amountMinor":9000,"createdAt":7,"updatedAt":8}]}"""
         val actualBackup: FinanceBackup = FinanceBackupCodec.decode(versionTwoBackup)
-        assertEquals(4, actualBackup.schemaVersion)
+        assertEquals(5, actualBackup.schemaVersion)
         assertEquals(
             listOf(BackupBudget("old-budget", "food", "2025-12", 9000L, 7L, 8L, listOf("cash", "savings"))),
             actualBackup.budgets,
@@ -68,7 +68,7 @@ class BudgetBackupCompatibilityTest {
             try {
                 val baselineBackup: FinanceBackup =
                     FinanceBackup(
-                        schemaVersion = 4,
+                        schemaVersion = 5,
                         settings = BackupSettings("EUR"),
                         accounts = listOf(BackupAccount("account", "Cash", "CASH", 1L, 2L, 0L, 0L, false)),
                         categories = emptyList(),
@@ -81,7 +81,7 @@ class BudgetBackupCompatibilityTest {
                 assertTrue(importer.import(FinanceBackupCodec.encode(baselineBackup).toByteArray()) is BackupImportOutcome.Success)
                 val invalidBackup: FinanceBackup =
                     FinanceBackup(
-                        schemaVersion = 4,
+                        schemaVersion = 5,
                         settings = BackupSettings("EUR"),
                         accounts = listOf(BackupAccount("account", "Cash", "CASH", 1L, 2L, 0L, 0L, false)),
                         categories =

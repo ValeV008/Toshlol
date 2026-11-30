@@ -39,7 +39,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
-import androidx.compose.ui.text.AnnotatedString
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
@@ -1514,7 +1513,7 @@ class TransactionFlowTest {
         ui.enterText("Category name", "Groceries", "category-tag-list")
         composeRule
             .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("category-editor")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Groceries")))
+            .assert(hasText("Groceries"))
         ui.clickText("Save category", "category-editor")
         ui.showText("Groceries \u00b7 expense", "category-tag-list")
         ui.showText("Lunch", "category-tag-list")
@@ -1522,11 +1521,11 @@ class TransactionFlowTest {
         ui.showText("Edit Tag", "category-tag-list")
         composeRule
             .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("tag-editor")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Lunch")))
+            .assert(hasText("Lunch"))
         ui.enterText("Tag name", "Dinner", "category-tag-list")
         composeRule
             .onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("tag-editor")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Dinner")))
+            .assert(hasText("Dinner"))
         ui.clickText("Save tag", "category-tag-list")
         ui.show(
             hasText("Dinner") and hasAnyAncestor(hasTestTag("tag-row-${fixture.tag.id}")),

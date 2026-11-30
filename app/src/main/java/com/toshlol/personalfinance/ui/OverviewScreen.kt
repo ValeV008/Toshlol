@@ -439,6 +439,7 @@ private fun ActivityCard(
         Column(Modifier.fillMaxWidth().padding(14.dp)) {
             if (transaction != null) {
                 val isEditable: Boolean = state.accounts.firstOrNull { it.id == transaction.accountId }?.isArchived == false
+                if (transaction.splitGroupId != null) TransactionSplitMarker()
                 TextButton(onClick = { actions.openDetails(transaction) }, enabled = isEditable) {
                     Text(
                         "${transaction.direction.name.lowercase().replaceFirstChar(

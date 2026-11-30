@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:no-unit-return")
+
 package com.toshlol.personalfinance.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
@@ -22,7 +24,10 @@ import com.toshlol.personalfinance.data.TagDraft
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import com.toshlol.personalfinance.data.TransactionRepository
+import com.toshlol.personalfinance.data.TransactionSplitDraft
+import com.toshlol.personalfinance.data.TransactionSplitPartDraft
 import com.toshlol.personalfinance.data.TransferDraft
+import com.toshlol.personalfinance.data.filterCompatibleTagIds
 import com.toshlol.personalfinance.data.projectMonthlyOverview
 import com.toshlol.personalfinance.domain.AccountDetailsDraft
 import com.toshlol.personalfinance.domain.AccountManagement
@@ -36,6 +41,13 @@ import java.io.IOException
 import java.time.LocalDate
 import java.time.YearMonth
 import java.util.Currency
+
+data class SplitPartUiState(
+    val amount: String = "",
+    val categoryId: String? = null,
+    val tagIds: Set<String> = emptySet(),
+    val note: String = "",
+)
 
 data class BudgetEditorScope(
     val accountIds: Set<String> = emptySet(),
@@ -66,6 +78,8 @@ data class TransactionsUiState(
     val pendingTransferDeleteId: String? = null,
     val categories: List<FinanceCategory> = emptyList(),
     val tags: List<FinanceTag> = emptyList(),
+    val splitOriginal: FinanceTransaction? = null,
+    val splitParts: List<SplitPartUiState> = emptyList(),
     val isFormVisible: Boolean = false,
     val transactionPicker: String? = null,
     val isNoteEditorVisible: Boolean = false,
@@ -431,7 +445,89 @@ class TransactionsViewModel(
         }
     }
 
+    fun beginSplit(transaction: FinanceTransaction): Unit {
+        if (transaction.splitGroupId != null || uiState.value.accounts.none { it.id == transaction.accountId && !it.isArchived }) return
+        mutableUiState.value =
+            uiState.value.copy(
+                splitOriginal = transaction,
+                splitParts = listOf(SplitPartUiState(), SplitPartUiState()),
+                isFormDirty = false,
+                isDiscardConfirmationVisible = false,
+                error = null,
+            )
+    }
+
+    fun updateSplitPart(
+        index: Int,
+        part: SplitPartUiState,
+    ): Unit {
+        mutableUiState.value =
+            uiState.value.copy(
+                splitParts = uiState.value.splitParts.mapIndexed { partIndex, existing -> if (partIndex == index) part else existing },
+                isFormDirty = true,
+                error = null,
+            )
+    }
+
+    fun addSplitPart(): Unit {
+        mutableUiState.value =
+            uiState.value.copy(splitParts = uiState.value.splitParts + SplitPartUiState(), isFormDirty = true, error = null)
+    }
+
+    fun removeSplitPart(index: Int): Unit {
+        mutableUiState.value =
+            uiState.value.copy(
+                splitParts = uiState.value.splitParts.filterIndexed { partIndex, _ -> partIndex != index },
+                isFormDirty = true,
+                error = null,
+            )
+    }
+
+    fun saveSplit(): Unit {
+        val state: TransactionsUiState = uiState.value
+        val original: FinanceTransaction = state.splitOriginal ?: return
+        val parts: List<TransactionSplitPartDraft> =
+            state.splitParts.map { part ->
+                TransactionSplitPartDraft(
+                    part.amount
+                        .toBigDecimalOrNull()
+                        ?.movePointRight(fractionDigits(state.currency))
+                        ?.longValueExactOrNull(),
+                    part.categoryId,
+                    part.tagIds,
+                    part.note,
+                )
+            }
+        mutableUiState.value = state.copy(isSaving = true, error = null)
+        viewModelScope.launch {
+            try {
+                val transactions: List<FinanceTransaction> =
+                    repository.createSplit(
+                        TransactionSplitDraft(original.id, original.updatedAt, parts),
+                    )
+                mutableUiState.value =
+                    uiState.value.copy(
+                        transactions = transactions,
+                        splitOriginal = null,
+                        splitParts = emptyList(),
+                        isFormDirty = false,
+                        isSaving = false,
+                    )
+                refresh()
+            } catch (exception: IllegalArgumentException) {
+                mutableUiState.value =
+                    uiState.value.copy(isSaving = false, error = exception.message ?: "Check every part amount and classification.")
+            } catch (exception: ArithmeticException) {
+                mutableUiState.value = uiState.value.copy(isSaving = false, error = "Parts must total the original amount exactly.")
+            } catch (exception: IOException) {
+                mutableUiState.value =
+                    uiState.value.copy(isSaving = false, error = "Could not save split. Your original Transaction is unchanged.")
+            }
+        }
+    }
+
     fun beginEdit(transaction: FinanceTransaction) {
+        if (transaction.splitGroupId != null) return
         val fractionDigits: Int = fractionDigits(uiState.value.currency)
         if (uiState.value.accounts.none { it.id == transaction.accountId && !it.isArchived }) return
         mutableUiState.value =
@@ -458,6 +554,7 @@ class TransactionsViewModel(
 
     fun closeForm() {
         val state: TransactionsUiState = uiState.value
+        if (state.isSaving) return
         if (state.isFormDirty) {
             mutableUiState.value = state.copy(isDiscardConfirmationVisible = true, transactionPicker = null, isNoteEditorVisible = false)
             return
@@ -470,9 +567,12 @@ class TransactionsViewModel(
     }
 
     fun discardForm() {
+        if (uiState.value.isSaving) return
         mutableUiState.value =
             uiState.value.copy(
                 isFormVisible = false,
+                splitOriginal = null,
+                splitParts = emptyList(),
                 transactionPicker = null,
                 isNoteEditorVisible = false,
                 isDiscardConfirmationVisible = false,
@@ -523,13 +623,7 @@ class TransactionsViewModel(
         mutableUiState.value =
             state.copy(
                 categoryId = value,
-                tagIds =
-                    uiState.value.tagIds.filterTo(mutableSetOf()) { tagId ->
-                        uiState.value.tags
-                            .firstOrNull { it.id == tagId }
-                            ?.categoryId
-                            .let { it == null || it == value }
-                    },
+                tagIds = filterCompatibleTagIds(state.tagIds, state.tags, value),
                 isFormDirty = state.isFormDirty || value != state.categoryId,
                 transactionPicker = null,
                 error = null,
@@ -1045,6 +1139,12 @@ class TransactionsViewModel(
     }
 
     fun requestDelete(id: String) {
+        if (uiState.value.transactions
+                .firstOrNull { it.id == id }
+                ?.splitGroupId != null
+        ) {
+            return
+        }
         mutableUiState.value = uiState.value.copy(pendingDeleteId = id)
     }
 

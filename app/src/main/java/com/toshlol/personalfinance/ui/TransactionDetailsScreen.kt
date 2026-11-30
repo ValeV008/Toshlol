@@ -1,5 +1,7 @@
 package com.toshlol.personalfinance.ui
 
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,13 +10,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,6 +36,8 @@ data class TransactionDetailsActions(
     val back: () -> Unit,
     val edit: (FinanceTransaction) -> Unit,
     val delete: (String) -> Unit,
+    val split: (FinanceTransaction) -> Unit = {},
+    val openRelated: (FinanceTransaction) -> Unit = {},
 )
 
 @Composable
@@ -44,7 +48,9 @@ fun TransactionDetailsScreen(
     categories: List<FinanceCategory>,
     tags: List<FinanceTag>,
     actions: TransactionDetailsActions,
+    relatedParts: List<FinanceTransaction> = emptyList(),
 ): Unit {
+    val scrollState: ScrollState = remember(transaction.id) { ScrollState(0) }
     val isExpense: Boolean = transaction.direction == TransactionDirection.EXPENSE
     val directionName: String = if (isExpense) "Expense" else "Income"
     val categoryName: String? = formatTransactionCategory(transaction, categories)
@@ -67,21 +73,23 @@ fun TransactionDetailsScreen(
                     style = MaterialTheme.typography.titleLarge,
                     color = DetailGray,
                 )
-                TextButton(onClick = { actions.delete(transaction.id) }, modifier = Modifier.testTag("transaction-details-delete")) {
-                    Text("Delete", color = DetailGray)
-                }
-                TextButton(onClick = { actions.edit(transaction) }, modifier = Modifier.testTag("transaction-details-edit")) {
-                    Text("Edit", color = DetailGray)
+                if (transaction.splitGroupId == null) {
+                    TextButton(onClick = { actions.delete(transaction.id) }, modifier = Modifier.testTag("transaction-details-delete")) {
+                        Text("Delete", color = DetailGray)
+                    }
+                    TextButton(onClick = { actions.edit(transaction) }, modifier = Modifier.testTag("transaction-details-edit")) {
+                        Text("Edit", color = DetailGray)
+                    }
                 }
             }
             Column(
                 Modifier
                     .fillMaxSize()
                     .weight(1f)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .testTag("transaction-details"),
             ) {
-                Spacer(Modifier.height(112.dp))
+                Spacer(Modifier.height(if (transaction.splitGroupId == null) 112.dp else 12.dp))
                 Text(
                     "$currency ${formatMoney(transaction.amountMinor, currency)}",
                     color = Color(0xFF171717),
@@ -89,13 +97,49 @@ fun TransactionDetailsScreen(
                     lineHeight = 72.sp,
                     modifier = Modifier.fillMaxWidth().testTag("transaction-detail-amount").semantics { heading() },
                 )
-                Spacer(Modifier.height(88.dp))
+                Spacer(Modifier.height(if (transaction.splitGroupId == null) 88.dp else 32.dp))
                 TransactionMetadataRow("Category", "\u25C7", categoryName)
                 TransactionMetadataRow("Tags", "\u25C6", tagNames)
                 TransactionMetadataRow("Account", "\u25A4", transaction.accountName)
                 TransactionMetadataRow("Date", "\u25A3", dateText)
-                Spacer(Modifier.height(54.dp))
+                Spacer(Modifier.height(if (transaction.splitGroupId == null) 54.dp else 12.dp))
                 TransactionMetadataRow("Note", "Aa", transaction.note)
+                if (transaction.splitGroupId == null) {
+                    TextButton(onClick = { actions.split(transaction) }, modifier = Modifier.fillMaxWidth().testTag("transaction-split")) {
+                        Text("Split", color = if (isExpense) Color(0xFFB72F50) else Color(0xFF23824F))
+                    }
+                } else {
+                    Text(
+                        "Part of split ${directionName.lowercase()} \u00B7 total $currency ${formatMoney(
+                            relatedParts.fold(0L) { total, part -> Math.addExact(total, part.amountMinor) },
+                            currency,
+                        )}",
+                        Modifier
+                            .fillMaxWidth()
+                            .background(Color(0xFFEDEDE6))
+                            .padding(vertical = 20.dp)
+                            .testTag("split-combined-total"),
+                        color = DetailGray,
+                    )
+                    relatedParts.forEach { part: FinanceTransaction ->
+                        TextButton(
+                            onClick = { actions.openRelated(part) },
+                            modifier = Modifier.fillMaxWidth().testTag("related-part-${part.id}"),
+                        ) {
+                            TransactionSplitMarker()
+                            Column(Modifier.weight(1f).padding(12.dp)) {
+                                Text(formatTransactionCategory(part, categories) ?: "Uncategorized", color = Color(0xFF222222))
+                                val relatedTags: List<String> = formatTransactionTags(part, tags)
+                                if (relatedTags.isNotEmpty()) Text(relatedTags.joinToString(), color = DetailGray)
+                                part.note?.let { Text(it, color = DetailGray) }
+                            }
+                            Text(
+                                "$currency ${formatMoney(part.amountMinor, currency)}",
+                                color = if (isExpense) Color(0xFFB72F50) else Color(0xFF23824F),
+                            )
+                        }
+                    }
+                }
             }
         }
     }

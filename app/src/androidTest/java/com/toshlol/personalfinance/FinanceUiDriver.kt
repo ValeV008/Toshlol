@@ -163,9 +163,9 @@ class FinanceUiDriver(
             } else {
                 showText(label, containerTag)
             }
-        field.performClick().performTextReplacement(value)
+        field.performTextReplacement(value)
         dismissKeyboard()
-        dismissKeyboard()
+        field.assert(hasText(value))
     }
 
     fun show(

@@ -293,7 +293,7 @@ class BackupImportUiTest {
         val destination: Uri = requireNotNull(context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values))
         val backup: FinanceBackup =
             FinanceBackup(
-                schemaVersion = 4,
+                schemaVersion = 5,
                 settings = BackupSettings("USD"),
                 accounts =
                     listOf(

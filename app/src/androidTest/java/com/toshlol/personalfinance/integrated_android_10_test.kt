@@ -40,6 +40,10 @@ import java.util.regex.Pattern
 
 @RunWith(AndroidJUnit4::class)
 class IntegratedAndroid10Test {
+    private companion object {
+        const val DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS: Long = 30_000L
+    }
+
     private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity> = createAndroidComposeRule()
     private val ui: FinanceUiDriver = FinanceUiDriver(composeRule)
 
@@ -284,34 +288,36 @@ class IntegratedAndroid10Test {
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Settings").performClick()
         composeRule.onNodeWithText("Export Backup").performScrollTo().performClick()
-        assertTrue(device.wait(Until.hasObject(By.pkg("com.android.documentsui")), 10_000L))
+        assertTrue(device.wait(Until.hasObject(By.pkg("com.android.documentsui")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS))
         saveExportInDownloads(device)
         ui.showText("Backup exported successfully.")
         capture("settings-export-completed.png")
         ui.clickText("Export Backup")
         val canceledExportSaveButton: androidx.test.uiautomator.UiObject2? =
-            device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), 10_000L)
+            device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Android document picker did not show Save after export was canceled", canceledExportSaveButton != null)
         device.pressBack()
         ui.showText("Backup export canceled.")
         capture("settings-export-canceled.png")
         ui.clickText("Import Backup (Merge)")
-        assertTrue(device.wait(Until.hasObject(By.pkg("com.android.documentsui")), 10_000L))
+        assertTrue(device.wait(Until.hasObject(By.pkg("com.android.documentsui")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS))
         device.pressBack()
         ui.showText("Backup import canceled.")
         verifyResetConfirmation()
     }
 
     private fun saveExportInDownloads(device: UiDevice): Unit {
-        val rootsButton: androidx.test.uiautomator.UiObject2? = device.wait(Until.findObject(By.desc("Show roots")), 10_000L)
+        val rootsButton: androidx.test.uiautomator.UiObject2? =
+            device.wait(Until.findObject(By.desc("Show roots")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Android document picker did not show storage locations", rootsButton != null)
         rootsButton!!.click()
-        val downloadsLocation: androidx.test.uiautomator.UiObject2? = device.wait(Until.findObject(By.text("Downloads")), 10_000L)
+        val downloadsLocation: androidx.test.uiautomator.UiObject2? =
+            device.wait(Until.findObject(By.text("Downloads")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Downloads was not available in Android Documents", downloadsLocation != null)
         downloadsLocation!!.click()
         device.pressBack()
         val saveButton: androidx.test.uiautomator.UiObject2? =
-            device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), 10_000L)
+            device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Android document picker did not show Save", saveButton != null)
         saveButton!!.click()
     }

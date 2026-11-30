@@ -1382,6 +1382,10 @@ class TransactionFlowTest {
         ui.enterText("Tag name", "Any meal", "category-tag-list")
         ui.show(hasTestTag("tag-category-${fixture.category.id}"), "category-tag-list").performClick()
         ui.clickText("Save tag", "category-tag-list")
+        ui.show(
+            hasText("Any meal") and hasAnyAncestor(hasTestTag("tag-row-${fixture.independentTag.id}")),
+            "category-tag-list",
+        )
         val renamedAssociatedTag: FinanceTag = findTag("Any meal")
         assertEquals(fixture.independentTag.id, renamedAssociatedTag.id)
         assertEquals(fixture.category.id, renamedAssociatedTag.categoryId)
@@ -1390,6 +1394,10 @@ class TransactionFlowTest {
         ui.enterText("Tag name", "Flexible lunch", "category-tag-list")
         ui.show(hasTestTag("tag-association-independent"), "category-tag-list").performClick()
         ui.clickText("Save tag", "category-tag-list")
+        ui.show(
+            hasText("Flexible lunch") and hasAnyAncestor(hasTestTag("tag-row-${fixture.associatedTag.id}")),
+            "category-tag-list",
+        )
         val renamedIndependentTag: FinanceTag = findTag("Flexible lunch")
         assertEquals(fixture.associatedTag.id, renamedIndependentTag.id)
         assertNull(renamedIndependentTag.categoryId)

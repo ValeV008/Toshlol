@@ -1,0 +1,86 @@
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.IntegratedAndroid10Test
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.IntegratedAndroid10Test:
+INSTRUMENTATION_STATUS: test=operateRedesignedAppOnAndroid10
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.IntegratedAndroid10Test
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+at com.toshlol.personalfinance.FinanceUiDriver.show$lambda$7(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:424)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:66)
+at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:62)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.completeAndCancelPickerFlows(integrated_android_10_test.kt:302)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.verifyRestartAndLargeFont(integrated_android_10_test.kt:269)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.operateRedesignedAppOnAndroid10(integrated_android_10_test.kt:65)
+
+INSTRUMENTATION_STATUS: stream=
+Error in operateRedesignedAppOnAndroid10(com.toshlol.personalfinance.IntegratedAndroid10Test):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+at com.toshlol.personalfinance.FinanceUiDriver.show$lambda$7(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:424)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:66)
+at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:62)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.completeAndCancelPickerFlows(integrated_android_10_test.kt:302)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.verifyRestartAndLargeFont(integrated_android_10_test.kt:269)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.operateRedesignedAppOnAndroid10(integrated_android_10_test.kt:65)
+
+INSTRUMENTATION_STATUS: test=operateRedesignedAppOnAndroid10
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 158.81
+There was 1 failure:
+1) operateRedesignedAppOnAndroid10(com.toshlol.personalfinance.IntegratedAndroid10Test)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+at com.toshlol.personalfinance.FinanceUiDriver.show$lambda$7(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:424)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:177)
+at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:66)
+at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:62)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.completeAndCancelPickerFlows(integrated_android_10_test.kt:302)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.verifyRestartAndLargeFont(integrated_android_10_test.kt:269)
+at com.toshlol.personalfinance.IntegratedAndroid10Test.operateRedesignedAppOnAndroid10(integrated_android_10_test.kt:65)
+Suppressed: java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+at com.toshlol.personalfinance.UiFailureArtifactsRule.captureFailure$lambda$9(UiFailureArtifactsRule.kt:59)
+at com.toshlol.personalfinance.UiFailureArtifactsRule$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+at com.toshlol.personalfinance.UiFailureArtifactsRule.captureArtifact(UiFailureArtifactsRule.kt:76)
+at com.toshlol.personalfinance.UiFailureArtifactsRule.captureFailure(UiFailureArtifactsRule.kt:58)
+at com.toshlol.personalfinance.UiFailureArtifactsRule.access$captureFailure(UiFailureArtifactsRule.kt:17)
+at com.toshlol.personalfinance.UiFailureArtifactsRule$apply$1.evaluate(UiFailureArtifactsRule.kt:30)
+... 51 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

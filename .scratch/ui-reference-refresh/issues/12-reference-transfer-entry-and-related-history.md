@@ -8,6 +8,10 @@ Approval: the user approved this breakdown and its blocking edges on 2026-11-23.
 
 **What to build:** Users create, inspect/edit, and confirm deletion of Transfers through the adapted amount/From/To/Date flow, with correct paired activity and balances.
 
+## Parked worktree changes
+
+Before implementation, inspect the local Git stash entry labeled `parked Ticket 12 worktree before single-checkout workflow` (`git stash list --format='%gd %gs'`, then `git stash show -p <ref>`). It contains uncommitted work from the removed Ticket 12 worktree; review it before deciding what to restore.
+
 ## Parent-spec requirements
 
 [User stories](../spec.md#user-stories) 10, 41, 89, 95; [Implementation Decisions](../spec.md#implementation-decisions) for distinct Transfers, explicit endpoints, amount/date entry, archive restrictions, and no classification fields.

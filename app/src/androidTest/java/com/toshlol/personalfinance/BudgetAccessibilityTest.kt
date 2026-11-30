@@ -6,6 +6,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.assert
@@ -15,11 +16,13 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertRangeInfoEquals
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
@@ -76,8 +79,9 @@ class BudgetAccessibilityTest {
         composeRule.setContent {
             LargeFontBudgetEditor(createLargeFontBudgetState().copy(recurringBudgets = emptyList(), isBudgetEditorVisible = false))
         }
-        composeRule.onNodeWithText("No Budgets for this month.").assertIsDisplayed()
-        saveScreenEvidence("budget-empty-large-font.png")
+        composeRule.onNodeWithText("No Budgets for this month.").performScrollTo().assertIsDisplayed()
+        composeRule.waitForIdle()
+        saveScreenEvidence("budget-empty-large-font.png", captureComposeRoot = true)
     }
 
     @Test
@@ -363,7 +367,10 @@ class BudgetAccessibilityTest {
     }
 
     @Suppress("ktlint:standard:no-unit-return")
-    private fun saveScreenEvidence(name: String): Unit {
+    private fun saveScreenEvidence(
+        name: String,
+        captureComposeRoot: Boolean = false,
+    ): Unit {
         val outputRoot: File =
             InstrumentationRegistry
                 .getArguments()
@@ -375,7 +382,12 @@ class BudgetAccessibilityTest {
                     .cacheDir
         val outputDirectory: File = File(outputRoot, "budget-restriction-evidence")
         check(outputDirectory.mkdirs() || outputDirectory.isDirectory)
-        val screenshot: Bitmap = checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+        val screenshot: Bitmap =
+            if (captureComposeRoot) {
+                composeRule.onRoot().captureToImage().asAndroidBitmap()
+            } else {
+                checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+            }
         try {
             File(outputDirectory, name).outputStream().use { output: OutputStream ->
                 check(screenshot.compress(Bitmap.CompressFormat.PNG, 100, output))

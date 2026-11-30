@@ -1,0 +1,234 @@
+11-30 10:45:27.643 29232 29258 I TestRunner: started: exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings(com.toshlol.personalfinance.BackupImportUiTest)
+11-30 10:45:27.931 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-30 10:45:27.931 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 10:45:27.931 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-30 10:45:27.932 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, linking, allowed)
+11-30 10:45:27.935 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-30 10:45:27.937 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J (greylist,core-platform-api, linking, allowed)
+11-30 10:45:27.940 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, linking, allowed)
+11-30 10:45:27.948 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->allocateInstance(Ljava/lang/Class;)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 10:45:27.955 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekLong(JZ)J (greylist, reflection, allowed)
+11-30 10:45:27.956 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeLong(JJZ)V (greylist, reflection, allowed)
+11-30 10:45:27.956 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeInt(JIZ)V (greylist, reflection, allowed)
+11-30 10:45:27.956 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekInt(JZ)I (greylist, reflection, allowed)
+11-30 10:45:27.956 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByte(JB)V (greylist, reflection, allowed)
+11-30 10:45:27.956 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByte(J)B (greylist, reflection, allowed)
+11-30 10:45:27.956 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByteArray(J[BII)V (greylist, reflection, allowed)
+11-30 10:45:27.956 29232 29335 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByteArray(J[BII)V (greylist, reflection, allowed)
+11-30 10:45:27.957 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayBaseOffset(Ljava/lang/Class;)I (greylist,core-platform-api, linking, allowed)
+11-30 10:45:27.957 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayIndexScale(Ljava/lang/Class;)I (greylist, linking, allowed)
+11-30 10:45:27.964 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, reflection, allowed)
+11-30 10:45:27.964 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, reflection, allowed)
+11-30 10:45:27.964 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, reflection, allowed)
+11-30 10:45:27.964 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, reflection, allowed)
+11-30 10:45:27.964 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, reflection, allowed)
+11-30 10:45:27.964 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, reflection, allowed)
+11-30 10:45:27.964 29232 29335 W toshlol.financ: Accessing hidden field Ljava/nio/Buffer;->address:J (greylist, reflection, allowed)
+11-30 10:45:27.995 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-30 10:45:27.996 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-30 10:45:28.002 29232 29336 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-30 10:45:28.048 29232 29336 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 10:45:28.061 29232 29336 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-30 10:45:28.066 29232 29258 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.junit4.EspressoLink@a1f88ae]
+11-30 10:45:28.073 29232 29258 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+11-30 10:45:28.104  2158  2291 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:28.194  2158  2291 I chatty  : uid=1000(system) Binder:2158_4 identical 38 lines
+11-30 10:45:28.194  2158  2291 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:28.196 29232 29232 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@4a592e5
+11-30 10:45:28.198  2158  2202 E system_server: Invalid ID 0x00000000.
+11-30 10:45:28.334  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:28.394  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1495040
+11-30 10:45:28.407  2158  5988 D HostConnection: HostConnection::get() New Host Connection established 0x7e77f284a860, tid 5988
+11-30 10:45:28.441  2158  5988 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+11-30 10:45:28.444 29232 29232 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@e008e12 in: PRE_ON_CREATE
+11-30 10:45:28.445 29232 29232 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+11-30 10:45:28.456  2158  5988 D EGL_emulation: eglCreateContext: 0x7e77a163aa00: maj 3 min 0 rcv 3
+11-30 10:45:28.461  2158  5988 D EGL_emulation: eglMakeCurrent: 0x7e77a163aa00: ver 3 0 (tinfo 0x7e77f2985f00)
+11-30 10:45:28.479  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:28.495  2158  2202 I chatty  : uid=1000(system) android.anim identical 8 lines
+11-30 10:45:28.495  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:28.519 29232 29232 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@e008e12 in: CREATED
+11-30 10:45:28.519 29232 29232 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.toshlol.personalfinance.MainActivity@e008e12
+11-30 10:45:28.538 29232 29232 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@e008e12 in: STARTED
+11-30 10:45:28.538 29232 29232 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.toshlol.personalfinance.MainActivity@e008e12
+11-30 10:45:28.540 29232 29232 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@e008e12 in: RESUMED
+11-30 10:45:28.541 29232 29232 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.toshlol.personalfinance.MainActivity@e008e12
+11-30 10:45:29.059  3627  3771 D EGL_emulation: eglMakeCurrent: 0xd4e1b560: ver 3 0 (tinfo 0xd4e0fd10)
+11-30 10:45:29.065  2721  3447 D EGL_emulation: eglMakeCurrent: 0x7e77f284aae0: ver 3 0 (tinfo 0x7e77f28bc140)
+11-30 10:45:29.154 29232 29239 I toshlol.financ: JIT allocated 51KB for compiled code of kotlin.Unit com.toshlol.personalfinance.MainActivity.onCreate$lambda$122$lambda$121(com.toshlol.personalfinance.MainActivity, androidx.activity.compose.ManagedActivityResultLauncher, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.MutableState, androidx.compose.runtime.Composer, int)
+11-30 10:45:29.154 29232 29239 I toshlol.financ: Compiler allocated 5877KB to compile kotlin.Unit com.toshlol.personalfinance.MainActivity.onCreate$lambda$122$lambda$121(com.toshlol.personalfinance.MainActivity, androidx.activity.compose.ManagedActivityResultLauncher, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.MutableState, androidx.compose.runtime.Composer, int)
+11-30 10:45:29.197  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:29.228  1789  1789 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+11-30 10:45:29.229  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:29.263 29232 29260 D EGL_emulation: eglMakeCurrent: 0x7e77f1020860: ver 3 0 (tinfo 0x7e78826bb260)
+11-30 10:45:29.369 29232 29260 I OpenGLRenderer: Davey! duration=857ms; Flags=1, IntendedVsync=45637750924006, Vsync=45637867590668, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=45637875761800, AnimationStart=45637876004300, PerformTraversalsStart=45637876183100, DrawStart=45638524247600, SyncQueued=45638527889900, SyncStart=45638569094200, IssueDrawCommandsStart=45638569166300, SwapBuffers=45638626014700, FrameCompleted=45638650030400, DequeueBufferDuration=1232000, QueueBufferDuration=3562000,
+11-30 10:45:29.372 29232 29232 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+11-30 10:45:29.389  2158  2206 I ActivityTaskManager: Displayed com.toshlol.finance/com.toshlol.personalfinance.MainActivity: +1s298ms
+11-30 10:45:29.619  3627 29325 I PBSessionCacheImpl: Deleted sessionId[1254910900320] from persistence.
+11-30 10:45:29.631  3627  3748 W SearchServiceCore: Abort, client detached.
+11-30 10:45:30.724  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2740224
+11-30 10:45:30.751  1789  1789 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+11-30 10:45:30.754  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2740224
+11-30 10:45:30.770 29232 29260 D EGL_emulation: eglMakeCurrent: 0x7e77f1020860: ver 3 0 (tinfo 0x7e78826bb260)
+11-30 10:45:30.853 29232 29260 I OpenGLRenderer: Davey! duration=807ms; Flags=1, IntendedVsync=45639277114422, Vsync=45639560447744, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=45639567253000, AnimationStart=45639567479900, PerformTraversalsStart=45639568809300, DrawStart=45640031822600, SyncQueued=45640043827400, SyncStart=45640092865600, IssueDrawCommandsStart=45640095468700, SwapBuffers=45640114510200, FrameCompleted=45640133605400, DequeueBufferDuration=266000, QueueBufferDuration=617000,
+11-30 10:45:30.868 29232 29232 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+11-30 10:45:31.266 29232 29258 I UiDevice: Creating a new instance, old instance exists: false
+11-30 10:45:31.313 29232 29258 D UiDevice: Setting accessibility service flags: 65618
+11-30 10:45:31.345 29232 29258 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 10:45:32.374 29232 29258 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 10:45:32.432 29232 29260 D EGL_emulation: eglMakeCurrent: 0x7e77f1020860: ver 3 0 (tinfo 0x7e78826bb260)
+11-30 10:45:32.517 29232 29260 D EGL_emulation: eglMakeCurrent: 0x7e77f1020860: ver 3 0 (tinfo 0x7e78826bb260)
+11-30 10:45:32.751 29232 29232 D Compose Focus: Owner FocusChanged(true)
+11-30 10:45:33.129 29232 29247 I toshlol.financ: Background concurrent copying GC freed 94447(3576KB) AllocSpace objects, 3(80KB) LOS objects, 49% free, 5482KB/10MB, paused 1.893ms total 183.972ms
+11-30 10:45:33.228  1760  1897 I netd    : firewallSetUidRule(2, 10131, 1) <0.66ms>
+11-30 10:45:33.354  1760  1897 I netd    : firewallSetUidRule(2, 10131, 2) <0.10ms>
+11-30 10:45:33.371 29232 29258 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 10:45:33.471  2832  2832 I KeyboardViewUtil: systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+11-30 10:45:33.550  2832  2832 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.toshlol.finance : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+11-30 10:45:33.613 29232 29258 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 10:45:33.845  2832  2832 I Conv2QueryExtension: Current locale: en_US, config allows these locales: de,en,es,fr,it,ms,pt,ta
+11-30 10:45:33.846  2832  2832 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.toshlol.finance] not in whitelist
+11-30 10:45:33.847  2832  2832 I Conv2QueryExtension: onActivate() : Disabled by unsupported host app
+11-30 10:45:33.888  2832  2832 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+11-30 10:45:33.955  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 10:45:33.977  1789  1789 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+11-30 10:45:33.978  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 10:45:34.155  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 10:45:34.288  2832  7061 I OpenGLRenderer: Davey! duration=1018ms; Flags=1, IntendedVsync=45642543806751, Vsync=45643160473393, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=45643170063200, AnimationStart=45643170881500, PerformTraversalsStart=45643170954200, DrawStart=45643270635300, SyncQueued=45643433843700, SyncStart=45643439533700, IssueDrawCommandsStart=45643442943200, SwapBuffers=45643532329300, FrameCompleted=45643567599200, DequeueBufferDuration=71000, QueueBufferDuration=683000,
+11-30 10:45:34.391  2832  2832 I PhenotypeExpConfig: refreshConfiguration() : Force = false : UpdateAvailable = false : Age = 96 minutes : MaxAge = 720 minutes
+11-30 10:45:34.401  2832  2832 I AndroidIME: LatinIme.onDeactivate()
+11-30 10:45:34.407  2832  6006 I native  : input-context-store.cc:123 Ignoring stale client request for FetchSuggestions
+11-30 10:45:34.433  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 10:45:35.399  2933 29175 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 10:45:35.417  2933 29346 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 10:45:35.481  2933 29309 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+11-30 10:45:35.484  2933  2933 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+11-30 10:45:35.486  2933  2933 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+11-30 10:45:35.498  2933 29309 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+11-30 10:45:35.516  2933  3818 W GCoreFlp: No location to return for getLastLocation()
+11-30 10:45:35.619  2933 29345 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 10:45:35.622  2933 29344 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 10:45:35.805  2933  2933 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+11-30 10:45:38.972  2832  2852 W putmethod.lati: Reducing the number of considered missed Gc histogram windows from 179 to 100
+11-30 10:45:39.625  3627  3748 I WorkerManager: dispose()
+11-30 10:45:39.628  3627  3748 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+11-30 10:45:40.503  2158  2206 E memtrack: Couldn't load memtrack module
+11-30 10:45:40.503  2158  2206 W android.os.Debug: failed to get memory consumption info: -1
+11-30 10:45:40.504  2933  2933 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+11-30 10:45:49.482  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:49.505  1639  1639 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+11-30 10:45:49.506 29215 29229 W Gralloc3: mapper 3.x is not supported
+11-30 10:45:49.522 29215 29229 D HostConnection: createUnique: call
+11-30 10:45:49.524 29215 29229 D HostConnection: HostConnection::get() New Host Connection established 0x78efa05f41c0, tid 29229
+11-30 10:45:49.529 29215 29229 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+11-30 10:45:49.531 29215 29229 D eglCodecCommon: allocate: Ask for block of size 0x1000
+11-30 10:45:49.531 29215 29229 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff702000 size 0x2000
+11-30 10:45:49.542  1810  2432 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-30 10:45:49.542  1810  2432 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-30 10:45:49.544 29215 29350 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+11-30 10:45:49.557 29215 29224 I app_process: NativeAlloc concurrent copying GC freed 6477(428KB) AllocSpace objects, 0(0B) LOS objects, 94% free, 90KB/1626KB, paused 7.430ms total 22.674ms
+11-30 10:45:49.580 29215 29350 W libc    : Unable to set property "qemu.gles" to "1": error code: 0x18
+11-30 10:45:49.581 29215 29350 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-30 10:45:49.583 29215 29350 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-30 10:45:49.585 29215 29350 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-30 10:45:49.606 29215 29350 D HostConnection: HostConnection::get() New Host Connection established 0x78ef0ee95500, tid 29350
+11-30 10:45:49.609 29215 29350 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+11-30 10:45:49.620 29215 29350 D EGL_emulation: eglCreateContext: 0x78ef0ee95640: maj 3 min 0 rcv 3
+11-30 10:45:49.623 29215 29350 D EGL_emulation: eglMakeCurrent: 0x78ef0ee95640: ver 3 0 (tinfo 0x78ef0ee18480)
+11-30 10:45:50.512 29232 29258 E UiFailureArtifacts: Failure artifacts: /sdcard/Android/media/com.toshlol.finance/additional_test_output/ui-failures/com.toshlol.personalfinance.BackupImportUiTest.exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings/1796031949468
+11-30 10:45:50.542 29232 29232 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@e008e12 in: PAUSED
+11-30 10:45:50.542 29232 29232 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.toshlol.personalfinance.MainActivity@e008e12
+11-30 10:45:50.542  2158  2202 E system_server: Invalid ID 0x00000000.
+11-30 10:45:50.544  2158  3556 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:50.553  2158  3556 I chatty  : uid=1000(system) Binder:2158_E identical 48 lines
+11-30 10:45:50.553  2158  3556 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:50.557 29265 29265 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@30fbdc2
+11-30 10:45:50.785  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:50.937  1789  1789 I chatty  : uid=1000(system) allocator@2.0-s identical 2 lines
+11-30 10:45:50.939  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:50.943 29265 29286 D EGL_emulation: eglMakeCurrent: 0x7e77f0efe9c0: ver 3 0 (tinfo 0x7e77f0e9d420)
+11-30 10:45:50.977  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:50.978  2158  2202 I chatty  : uid=1000(system) android.anim identical 18 lines
+11-30 10:45:50.978  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:50.988  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 5976064
+11-30 10:45:51.013 29232 29260 D EGL_emulation: eglMakeCurrent: 0x7e77f1020860: ver 3 0 (tinfo 0x7e78826bb260)
+11-30 10:45:51.094  2158  3184 D HostConnection: HostConnection::get() New Host Connection established 0x7e7792a64000, tid 3184
+11-30 10:45:51.096  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:51.109  2158  3184 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+11-30 10:45:51.124  2158  3184 D EGL_emulation: eglCreateContext: 0x7e7792a64140: maj 3 min 0 rcv 3
+11-30 10:45:51.129  2158  3184 D EGL_emulation: eglMakeCurrent: 0x7e7792a64140: ver 3 0 (tinfo 0x7e7792aafe80)
+11-30 10:45:51.137  2158  6818 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:51.139  2158  6818 I chatty  : uid=1000(system) Binder:2158_1E identical 8 lines
+11-30 10:45:51.139  2158  6818 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:51.185  2158  2206 I ActivityTaskManager: Displayed com.toshlol.finance.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +656ms
+11-30 10:45:51.257  2721  2741 I s.nexuslaunche: NativeAlloc concurrent copying GC freed 969(161KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3146KB/6293KB, paused 11.292ms total 163.336ms
+11-30 10:45:51.302  2158  3557 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:51.303  2158  3557 I chatty  : uid=1000(system) Binder:2158_F identical 8 lines
+11-30 10:45:51.303  2158  3557 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:51.486  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:51.537  2158  2201 W system_server: Long monitor contention with owner android.anim (2202) at void com.android.server.wm.WindowAnimator.animate(long)(WindowAnimator.java:141) waiters=1 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 144ms
+11-30 10:45:51.552  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:51.555  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:51.562  5965  5979 I ndroid.systemu: NativeAlloc concurrent copying GC freed 52784(1430KB) AllocSpace objects, 0(0B) LOS objects, 14% free, 34MB/40MB, paused 3.153ms total 474.136ms
+11-30 10:45:51.605  3627  3771 D EGL_emulation: eglMakeCurrent: 0xd4e1b560: ver 3 0 (tinfo 0xd4e0fd10)
+11-30 10:45:51.684 29232 29232 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@e008e12 in: STOPPED
+11-30 10:45:51.685 29232 29232 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.toshlol.personalfinance.MainActivity@e008e12
+11-30 10:45:51.767  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:51.829  1789  1789 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+11-30 10:45:51.831  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 10:45:51.834  2721  3447 D EGL_emulation: eglMakeCurrent: 0x7e77f284aae0: ver 3 0 (tinfo 0x7e77f28bc140)
+11-30 10:45:51.906  3627  3627 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+11-30 10:45:51.953 29232 29232 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@e008e12 in: DESTROYED
+11-30 10:45:51.953 29232 29232 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+11-30 10:45:52.022 29232 29258 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.junit4.EspressoLink@a1f88ae]
+11-30 10:45:52.029  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:52.029  2158  2202 I chatty  : uid=1000(system) android.anim identical 8 lines
+11-30 10:45:52.029  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 10:45:52.038  1789  1789 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 5976064
+11-30 10:45:52.084 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 10:45:52.084 29232 29335 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-30 10:45:52.127 29232 29258 E TestRunner: failed: exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings(com.toshlol.personalfinance.BackupImportUiTest)
+11-30 10:45:52.127 29232 29258 E TestRunner: ----- begin exception -----
+11-30 10:45:52.128 29232 29258 E TestRunner: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at com.toshlol.personalfinance.FinanceUiDriver.showOverview(FinanceUiDriver.kt:45)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at com.toshlol.personalfinance.BackupImportUiTest.exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings(BackupImportUiTest.kt:265)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at com.toshlol.personalfinance.UiFailureArtifactsRule$apply$1.evaluate(UiFailureArtifactsRule.kt:28)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:272)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:271)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:495)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:327)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:379)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:230)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:326)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:353)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:230)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:325)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:366)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:230)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:324)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.junit4.EspressoLink.withStrategy(EspressoLink.android.kt:66)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:323)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.junit4.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:157)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:322)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.junit4.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:146)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:321)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:271)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+11-30 10:45:52.128 29232 29258 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(P
+11-30 10:45:52.129 29232 29258 E TestRunner: ----- end exception -----
+11-30 10:45:52.166 29232 29258 I TestRunner: finished: exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings(com.toshlol.personalfinance.BackupImportUiTest)

@@ -1,0 +1,459 @@
+11-30 11:40:02.672  1087  1109 I TestRunner: started: manageIndependentAndAssociatedTags(com.toshlol.personalfinance.TransactionFlowTest)
+11-30 11:40:02.691  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:02.725  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:02.735  2721  3447 D EGL_emulation: eglMakeCurrent: 0x7e77f284aae0: ver 3 0 (tinfo 0x7e77f28bc140)
+11-30 11:40:02.745  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:02.802  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:02.802  2158  2202 I chatty  : uid=1000(system) android.anim identical 8 lines
+11-30 11:40:02.802  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:02.806  1087  2141 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 11:40:02.808  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 5976064
+11-30 11:40:02.874  1087  1109 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.junit4.EspressoLink@db1fe5]
+11-30 11:40:02.886  1087  1109 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+11-30 11:40:02.915  3627  3748 W SessionLifecycleManager: Handover failed. Creating new session controller.
+11-30 11:40:02.963  2158  2202 E system_server: Invalid ID 0x00000000.
+11-30 11:40:03.043  5965  5979 I ndroid.systemu: NativeAlloc concurrent copying GC freed 42935(1323KB) AllocSpace objects, 0(0B) LOS objects, 13% free, 38MB/44MB, paused 27.100ms total 954.486ms
+11-30 11:40:03.059  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:03.116  2158  3641 I chatty  : uid=1000(system) Binder:2158_10 identical 31 lines
+11-30 11:40:03.116  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:03.116  2721  2741 I s.nexuslaunche: NativeAlloc concurrent copying GC freed 11798(691KB) AllocSpace objects, 1(112KB) LOS objects, 49% free, 3185KB/6371KB, paused 82.052ms total 182.182ms
+11-30 11:40:03.116  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:03.116  2158  3641 I chatty  : uid=1000(system) Binder:2158_10 identical 5 lines
+11-30 11:40:03.116  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:03.117  2721  2743 W System  : A resource failed to call release.
+11-30 11:40:03.117  2721  2743 W System  : A resource failed to call release.
+11-30 11:40:03.132  1087  1087 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@2ee0c8
+11-30 11:40:03.148  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:03.171  1087  1087 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@d9f00e0 in: PRE_ON_CREATE
+11-30 11:40:03.171  1087  1087 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+11-30 11:40:03.222  1087  1087 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@d9f00e0 in: CREATED
+11-30 11:40:03.222  1087  1087 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.toshlol.personalfinance.MainActivity@d9f00e0
+11-30 11:40:03.263  1087  1087 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@d9f00e0 in: STARTED
+11-30 11:40:03.263  1087  1087 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.toshlol.personalfinance.MainActivity@d9f00e0
+11-30 11:40:03.265  1087  1087 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@d9f00e0 in: RESUMED
+11-30 11:40:03.265  1087  1087 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.toshlol.personalfinance.MainActivity@d9f00e0
+11-30 11:40:03.295  3627  2014 W LocationOracle: No location history returned by ContextManager
+11-30 11:40:03.384  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:03.386  2158  2202 I chatty  : uid=1000(system) android.anim identical 8 lines
+11-30 11:40:03.386  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:03.554  2933  3818 W GCoreFlp: No location to return for getLastLocation()
+11-30 11:40:03.555  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:03.564  1810  1810 E Layer   : [Surface(name=AppWindowToken{139ee57 token=Token{4fb8bd6 ActivityRecord{eb943f1 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2993}}})/@0xbed6bd3 - animation-leash#0] No local sync point found
+11-30 11:40:03.576  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:03.598  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:03.603  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:03.612  1087  1111 D EGL_emulation: eglMakeCurrent: 0x7e77f1021a80: ver 3 0 (tinfo 0x7e7882721680)
+11-30 11:40:03.695  1117  1138 D EGL_emulation: eglMakeCurrent: 0x7e77f101f140: ver 3 0 (tinfo 0x7e77f0f2b460)
+11-30 11:40:03.758  1810  1810 E Layer   : [Surface(name=AppWindowToken{139ee57 token=Token{4fb8bd6 ActivityRecord{eb943f1 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2993}}})/@0xbed6bd3 - animation-leash#0] No local sync point found
+11-30 11:40:03.973  1810  1810 E Layer   : [Surface(name=AppWindowToken{3f51cdd token=Token{f5fe8b4 ActivityRecord{9ffb187 u0 com.toshlol.finance.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t5436}}})/@0x89ff2ba - animation-leash#0] No local sync point found
+11-30 11:40:04.042  2158  2206 I ActivityTaskManager: Displayed com.toshlol.finance/com.toshlol.personalfinance.MainActivity: +1s29ms
+11-30 11:40:04.086  2721  3447 D EGL_emulation: eglMakeCurrent: 0x7e77f284aae0: ver 3 0 (tinfo 0x7e77f28bc140)
+11-30 11:40:04.187  3627  3771 D EGL_emulation: eglMakeCurrent: 0xd4e1b560: ver 3 0 (tinfo 0xd4e0fd10)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: exception when setting module id
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: java.lang.IllegalStateException: Unable to get current module info in ModuleManager created with non-module Context
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at com.google.android.chimera.config.ModuleManager.getCurrentModule(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at aewd.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):4)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at aewg.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at aeso.a(Unknown Source:0)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rpm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rlv.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rlt.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rok.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rok.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at rok.g(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at sdr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at scr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at sci.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at scl.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):28)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at android.os.Looper.loop(Looper.java:214)
+11-30 11:40:04.247  2933  3690 E ModuleIdSetter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-30 11:40:04.395  3627 30019 I PBSessionCacheImpl: Deleted sessionId[1254910933275] from persistence.
+11-30 11:40:04.434  2158  3184 D HostConnection: HostConnection::get() New Host Connection established 0x7e7792a64000, tid 3184
+11-30 11:40:04.447  2158  3184 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+11-30 11:40:04.458  2158  3184 D EGL_emulation: eglCreateContext: 0x7e7792a64140: maj 3 min 0 rcv 3
+11-30 11:40:04.464  3627  3748 W SearchServiceCore: Abort, client detached.
+11-30 11:40:04.476  2158  3184 D EGL_emulation: eglMakeCurrent: 0x7e7792a64140: ver 3 0 (tinfo 0x7e7792aafe80)
+11-30 11:40:04.567  2933  2552 W ctxmgr  : [AclManager] No 3 for (accnt=account#-517948760#, com.google.android.gms(10118):UserVelocityProducer, vrsn=202414023, 0, 3pPkg = null ,  3pMdlId = null ,  pid = 2933). Was: 3 for 1, account#-517948760# [CONTEXT service_id=47 ]
+11-30 11:40:04.638  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:04.835  2933  3818 W GCoreFlp: No location to return for getLastLocation()
+11-30 11:40:04.868  2933  2589 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:04.921  1812  1812 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+11-30 11:40:04.944  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:05.094  1087  2142 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 11:40:05.094  1087  2142 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-30 11:40:05.229  2933  2552 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+11-30 11:40:05.293  1087  2142 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-30 11:40:05.537  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:05.568  2933  3818 W GCoreFlp: No location to return for getLastLocation()
+11-30 11:40:05.715  3627 26488 W earchbox:searc: Long monitor contention with owner NonUserFacing114 (2014) at boolean com.google.android.apps.gsa.staticplugins.ad.aw.d()(SourceFile:-1) waiters=0 in void com.google.android.apps.gsa.staticplugins.ad.aw.a(com.google.android.libraries.gcoreclient.f.h) for 472ms
+11-30 11:40:05.783  2158  2177 I system_server: NativeAlloc concurrent copying GC freed 37406(1795KB) AllocSpace objects, 10(408KB) LOS objects, 23% free, 20MB/26MB, paused 3.790ms total 882.361ms
+11-30 11:40:05.788  2933  2590 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:05.889  2933  2933 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+11-30 11:40:05.909  2933  2933 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+11-30 11:40:05.977  2933  2552 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:05.977  2933  2592 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+11-30 11:40:05.978  2933  3818 W GCoreFlp: No location to return for getLastLocation()
+11-30 11:40:05.979  2933  2586 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:06.063  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:06.064  2933  2586 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:06.070  2933  2589 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:06.079  2933  2586 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:06.093  2933  2592 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+11-30 11:40:06.094  2933  2592 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+11-30 11:40:06.119  2933  3818 W GCoreFlp: No location to return for getLastLocation()
+11-30 11:40:06.122  2933  2933 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+11-30 11:40:06.122  2933  2933 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+11-30 11:40:06.126  2933  2552 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+11-30 11:40:06.126  2933  2552 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+11-30 11:40:06.126  2933  2552 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+11-30 11:40:06.126  2933  2552 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:06.126  2933  2552 E cklt    : 	at java.lang.Thread.run(Thread.java:919)
+11-30 11:40:06.223  2933  2232 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+11-30 11:40:06.224  2933  2232 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:06.243  2933  2232 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:06.312  2933  2933 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+11-30 11:40:06.312  2933  2933 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+11-30 11:40:06.323  2933  2933 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+11-30 11:40:06.324  2933  2933 W Places  : BLE failure while scanning - code 5
+11-30 11:40:06.345  2933  2232 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+11-30 11:40:06.346  2933  2232 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:06.346  2933  2232 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:06.353  2158  2182 D WificondControl: Scan result ready event
+11-30 11:40:06.484  2933  2592 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+11-30 11:40:06.484  2933  2592 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:06.484  2933  2592 W LogUtils: 	at java.lang.Thread.run(Thread.java:919)
+11-30 11:40:06.484  2933  2592 W LogUtils:
+11-30 11:40:06.484  2933  2592 W LogUtils: [CONTEXT service_id=253 ]
+11-30 11:40:06.487  2933  2592 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+11-30 11:40:06.493  2933  2552 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:06.495  2933  2589 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:06.846  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:07.147  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:07.489  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:08.174  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:08.318  1087  1101 I toshlol.financ: Background young concurrent copying GC freed 127043(4773KB) AllocSpace objects, 4(116KB) LOS objects, 32% free, 9466KB/13MB, paused 4.226ms total 132.431ms
+11-30 11:40:08.452  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:08.526  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:08.548  1087  1087 D Compose Focus: Owner FocusChanged(true)
+11-30 11:40:08.704  1760  1897 I netd    : firewallSetUidRule(2, 10131, 1) <0.04ms>
+11-30 11:40:08.725  2832  2832 I KeyboardViewUtil: systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+11-30 11:40:08.726  2832  2832 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.toshlol.finance : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+11-30 11:40:08.757  2832  2832 I Conv2QueryExtension: Current locale: en_US, config allows these locales: de,en,es,fr,it,ms,pt,ta
+11-30 11:40:08.758  2832  2832 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.toshlol.finance] not in whitelist
+11-30 11:40:08.758  2832  2832 I Conv2QueryExtension: onActivate() : Disabled by unsupported host app
+11-30 11:40:08.886  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:08.905  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:08.911  1760  1897 I netd    : firewallSetUidRule(2, 10131, 2) <0.03ms>
+11-30 11:40:08.934  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:08.939  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:08.979  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:09.341  1087  1087 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+11-30 11:40:09.347  1087  1087 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+11-30 11:40:09.351  1087  1087 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+11-30 11:40:09.373  2832  2832 I PhenotypeExpConfig: refreshConfiguration() : Force = false : UpdateAvailable = false : Age = 150 minutes : MaxAge = 720 minutes
+11-30 11:40:09.452  1087  1087 W IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+11-30 11:40:09.454  1087  1087 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+11-30 11:40:09.456  1087  1087 W IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+11-30 11:40:09.457  2832  2832 I AndroidIME: LatinIme.onDeactivate()
+11-30 11:40:09.486  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:09.983  2933  2589 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:09.994  2933  2590 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:10.256  2933  2592 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+11-30 11:40:10.257  2933  2933 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+11-30 11:40:10.260  2933  2933 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+11-30 11:40:10.276  2933  2592 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+11-30 11:40:10.309  2933  3818 W GCoreFlp: No location to return for getLastLocation()
+11-30 11:40:10.319  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:10.397  2933  2603 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:10.407  2933  2589 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+11-30 11:40:10.419  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:10.522  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:10.605  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:10.986  2933  2933 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+11-30 11:40:11.194  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:11.524  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:11.583  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:11.724  1087  1108 I toshlol.financ: Waiting for a blocking GC ProfileSaver
+11-30 11:40:11.735  1087  1101 I toshlol.financ: Background concurrent copying GC freed 163716(5976KB) AllocSpace objects, 2(128KB) LOS objects, 42% free, 8171KB/13MB, paused 935us total 154.188ms
+11-30 11:40:11.736  1087  1108 I toshlol.financ: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 11.614ms
+11-30 11:40:11.793  1760  1897 I netd    : firewallSetUidRule(2, 10131, 1) <0.05ms>
+11-30 11:40:11.816  2832  2832 I KeyboardViewUtil: systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+11-30 11:40:11.820  2832  2832 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.toshlol.finance : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+11-30 11:40:11.835  2832  2832 I Conv2QueryExtension: Current locale: en_US, config allows these locales: de,en,es,fr,it,ms,pt,ta
+11-30 11:40:11.836  2832  2832 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.toshlol.finance] not in whitelist
+11-30 11:40:11.836  2832  2832 I Conv2QueryExtension: onActivate() : Disabled by unsupported host app
+11-30 11:40:11.865  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:11.906  1789  1872 I chatty  : uid=1000(system) HwBinder:1789_2 identical 1 line
+11-30 11:40:11.913  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:11.922  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:12.068  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:12.113  1087  1087 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+11-30 11:40:12.177  1087  1087 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+11-30 11:40:12.200  2832  2832 I PhenotypeExpConfig: refreshConfiguration() : Force = false : UpdateAvailable = false : Age = 150 minutes : MaxAge = 720 minutes
+11-30 11:40:12.218  2832  6006 W native  : neural_spatial_model.cc:382 Output symbol table doesn't contain symbol: @
+11-30 11:40:12.220  2832  2832 I AndroidIME: LatinIme.onDeactivate()
+11-30 11:40:12.221  2832  6006 W native  : neural_spatial_model.cc:382 Output symbol table doesn't contain symbol: &
+11-30 11:40:12.221  1760  1897 I netd    : firewallSetUidRule(2, 10131, 2) <0.98ms>
+11-30 11:40:12.232  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:12.306  2832  6006 I native  : input-context-store.cc:172 Ignoring stale client request for FetchSuggestions
+11-30 11:40:12.433  1087  1087 W IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+11-30 11:40:12.433  1087  1087 W IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+11-30 11:40:12.433  1087  1087 W IInputConnectionWrapper: setComposingRegion on inactive InputConnection
+11-30 11:40:13.068  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:13.201  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:13.333  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:13.405  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:13.565  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:14.038  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:14.327  3627  3748 I WorkerManager: dispose()
+11-30 11:40:14.329  3627  3748 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+11-30 11:40:14.383  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:14.425  1760  1897 I netd    : firewallSetUidRule(2, 10131, 1) <0.05ms>
+11-30 11:40:14.432  2832  2832 I KeyboardViewUtil: systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+11-30 11:40:14.433  2832  2832 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.toshlol.finance : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+11-30 11:40:14.455  2832  2832 I Conv2QueryExtension: Current locale: en_US, config allows these locales: de,en,es,fr,it,ms,pt,ta
+11-30 11:40:14.456  2832  2832 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.toshlol.finance] not in whitelist
+11-30 11:40:14.456  2832  2832 I Conv2QueryExtension: onActivate() : Disabled by unsupported host app
+11-30 11:40:14.539  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:14.552  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:14.555  1760  1897 I netd    : firewallSetUidRule(2, 10131, 2) <0.04ms>
+11-30 11:40:14.614  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:14.623  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:14.623  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:15.013  1087  1087 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+11-30 11:40:15.014  2832  2832 W GInputConnectionWrapper: IPC IC_GET_TEXT_BEFORE_CURSOR took 194 ms
+11-30 11:40:15.015  1087  1087 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+11-30 11:40:15.021  1087  1087 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+11-30 11:40:15.034  2832  2832 I PhenotypeExpConfig: refreshConfiguration() : Force = false : UpdateAvailable = false : Age = 150 minutes : MaxAge = 720 minutes
+11-30 11:40:15.098  1087  1366 W toshlol.financ: JNI critical lock held for 40.348ms on Thread[3,tid=1366,Runnable,Thread*=0x7e77a1b75c00,peer=0x130c14c8,"Binder:1087_6"]
+11-30 11:40:15.099  1087  1087 W IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+11-30 11:40:15.102  1087  1087 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+11-30 11:40:15.110  1087  1087 W IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+11-30 11:40:15.114  2832  2832 I AndroidIME: LatinIme.onDeactivate()
+11-30 11:40:15.138  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:15.365  2933  2933 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+11-30 11:40:15.856  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:15.947  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:16.005  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:16.086  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:16.368  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:17.107  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:17.148  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:17.474  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:18.039  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:18.334  1760  1897 I netd    : firewallSetUidRule(2, 10131, 1) <0.04ms>
+11-30 11:40:18.487  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 110592
+11-30 11:40:18.496  1789  1872 I chatty  : uid=1000(system) HwBinder:1789_2 identical 1 line
+11-30 11:40:18.498  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 110592
+11-30 11:40:18.523  1087  1111 D EGL_emulation: eglMakeCurrent: 0x7e77f1021a80: ver 3 0 (tinfo 0x7e7882721680)
+11-30 11:40:18.625  2832  2832 W GInputConnectionWrapper: IPC IC_GET_TEXT_BEFORE_CURSOR_AND_FIX_SELECTION_INDICES took 276 ms
+11-30 11:40:18.716  2832  2832 I KeyboardViewUtil: systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+11-30 11:40:18.716  2832  2832 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.toshlol.finance : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+11-30 11:40:18.737  2832  2832 I Conv2QueryExtension: Current locale: en_US, config allows these locales: de,en,es,fr,it,ms,pt,ta
+11-30 11:40:18.740  2832  2832 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.toshlol.finance] not in whitelist
+11-30 11:40:18.740  2832  2832 I Conv2QueryExtension: onActivate() : Disabled by unsupported host app
+11-30 11:40:18.803  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:18.838  1789  1872 I chatty  : uid=1000(system) HwBinder:1789_2 identical 1 line
+11-30 11:40:18.842  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:18.854  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:18.898  1087  1111 D EGL_emulation: eglMakeCurrent: 0x7e77f1021a80: ver 3 0 (tinfo 0x7e7882721680)
+11-30 11:40:19.381  1760  1897 I netd    : trafficSwapActiveStatsMap() <32.60ms>
+11-30 11:40:19.415  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:19.416  1760  1897 I netd    : tetherGetStats() <18.26ms>
+11-30 11:40:19.424  1760  1897 I netd    : firewallSetUidRule(2, 10131, 2) <0.09ms>
+11-30 11:40:19.441  2832  2832 I PhenotypeExpConfig: refreshConfiguration() : Force = false : UpdateAvailable = false : Age = 150 minutes : MaxAge = 720 minutes
+11-30 11:40:19.451  2832  2832 I AndroidIME: LatinIme.onDeactivate()
+11-30 11:40:19.514  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:19.520  2832  6006 I native  : input-context-store.cc:172 Ignoring stale client request for FetchSuggestions
+11-30 11:40:20.447  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:20.449  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:20.487  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:20.874  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:21.099  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:21.266  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:21.398  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:21.690  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:21.879  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:21.924  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:21.933  1087  1101 I toshlol.financ: Background young concurrent copying GC freed 144202(5199KB) AllocSpace objects, 0(0B) LOS objects, 35% free, 9218KB/13MB, paused 7.360ms total 53.706ms
+11-30 11:40:21.975  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:22.674  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:22.885  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:23.125  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 110592
+11-30 11:40:23.194  1789  1872 I chatty  : uid=1000(system) HwBinder:1789_2 identical 1 line
+11-30 11:40:23.195  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 110592
+11-30 11:40:23.219  1087  1111 D EGL_emulation: eglMakeCurrent: 0x7e77f1021a80: ver 3 0 (tinfo 0x7e7882721680)
+11-30 11:40:23.291  1760  1897 I netd    : firewallSetUidRule(2, 10131, 1) <0.03ms>
+11-30 11:40:23.482  2832  2832 W GInputConnectionWrapper: IPC IC_GET_TEXT_AFTER_CURSOR took 106 ms
+11-30 11:40:23.521  2832  2832 I KeyboardViewUtil: systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+11-30 11:40:23.521  2832  2832 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.toshlol.finance : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+11-30 11:40:23.554  2832  2832 I Conv2QueryExtension: Current locale: en_US, config allows these locales: de,en,es,fr,it,ms,pt,ta
+11-30 11:40:23.555  2832  2832 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.toshlol.finance] not in whitelist
+11-30 11:40:23.555  2832  2832 I Conv2QueryExtension: onActivate() : Disabled by unsupported host app
+11-30 11:40:23.575  1087  1111 D EGL_emulation: eglMakeCurrent: 0x7e77f1021a80: ver 3 0 (tinfo 0x7e7882721680)
+11-30 11:40:23.627  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:23.687  1789  1872 I chatty  : uid=1000(system) HwBinder:1789_2 identical 1 line
+11-30 11:40:23.703  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9023488
+11-30 11:40:23.711  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:23.801  2158  5964 W system_server: Long monitor contention with owner ActivityManager (2207) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:948) waiters=0 in boolean com.android.server.am.ActivityManagerService.unbindService(android.app.IServiceConnection) for 111ms
+11-30 11:40:24.017  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:24.034  1087  1087 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+11-30 11:40:24.035  2832  2832 W GInputConnectionWrapper: IPC IC_GET_TEXT_BEFORE_CURSOR took 133 ms
+11-30 11:40:24.043  1760  1897 I netd    : firewallSetUidRule(2, 10131, 2) <0.07ms>
+11-30 11:40:24.085  1760  2608 E ResolverController: No valid NAT64 prefix (100, <unspecified>/0)
+11-30 11:40:24.136  2933  2235 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+11-30 11:40:24.136  2933  2235 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:24.136  2933  2235 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:24.241  1087  1087 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+11-30 11:40:24.291  1087  1087 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+11-30 11:40:24.378  2933  2235 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+11-30 11:40:24.384  2933  2235 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+11-30 11:40:24.384  2933  2235 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+11-30 11:40:24.395  2832  2832 I KeyboardViewUtil: systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+11-30 11:40:24.403  2832  6006 I native  : input-context-store.cc:172 Ignoring stale client request for FetchSuggestions
+11-30 11:40:24.443  2933  2947 I .gms.persisten: Background young concurrent copying GC freed 84349(4464KB) AllocSpace objects, 6(312KB) LOS objects, 16% free, 23MB/28MB, paused 2.298ms total 135.189ms
+11-30 11:40:24.460  2832  2832 I AndroidIME: LatinIme.onDeactivate()
+11-30 11:40:24.470  2832  2832 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.toshlol.finance : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+11-30 11:40:24.499  2832  2832 I Conv2QueryExtension: Current locale: en_US, config allows these locales: de,en,es,fr,it,ms,pt,ta
+11-30 11:40:24.499  2832  2832 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.toshlol.finance] not in whitelist
+11-30 11:40:24.499  2832  2832 I Conv2QueryExtension: onActivate() : Disabled by unsupported host app
+11-30 11:40:24.511  2832  2832 I PhenotypeExpConfig: refreshConfiguration() : Force = false : UpdateAvailable = false : Age = 150 minutes : MaxAge = 720 minutes
+11-30 11:40:24.515  2832  2832 I AndroidIME: LatinIme.onDeactivate()
+11-30 11:40:24.521  2832  7061 D EGL_emulation: eglMakeCurrent: 0x7e77a3d84100: ver 3 0 (tinfo 0x7e77a3d854a0)
+11-30 11:40:25.302  3604 32739 I Checkin : [EventLogChimeraService] Opted in for usage reporting: false
+11-30 11:40:25.302  3604 32739 I Checkin : [EventLogChimeraService] Aggregate from 1796033587779 (log), 1796033587779 (data)
+11-30 11:40:25.346  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:25.349  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:25.390  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:25.620  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:25.843  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:25.937  1087  1109 D UiDevice: Retrieving node with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:26.066  1087  1101 I toshlol.financ: Background young concurrent copying GC freed 124422(4475KB) AllocSpace objects, 0(0B) LOS objects, 30% free, 9985KB/13MB, paused 857us total 191.438ms
+11-30 11:40:26.178  1087  1109 D UiDevice: Node not found with selector: BySelector [PKG='\Qcom.google.android.inputmethod.latin\E'].
+11-30 11:40:27.972  1087  1101 I toshlol.financ: Background concurrent copying GC freed 165685(6277KB) AllocSpace objects, 6(128KB) LOS objects, 42% free, 8196KB/14MB, paused 1.488ms total 237.416ms
+11-30 11:40:34.621  1760  1897 I netd    : trafficSwapActiveStatsMap() <33.49ms>
+11-30 11:40:34.683  1760  1897 I netd    : tetherGetStats() <56.31ms>
+11-30 11:40:39.032  1087  1101 I toshlol.financ: Background young concurrent copying GC freed 65978(2614KB) AllocSpace objects, 2(48KB) LOS objects, 17% free, 11MB/14MB, paused 6.134ms total 136.311ms
+11-30 11:40:39.874  1087  1101 I toshlol.financ: Background concurrent copying GC freed 171693(6282KB) AllocSpace objects, 6(144KB) LOS objects, 43% free, 7842KB/13MB, paused 1.300ms total 105.778ms
+11-30 11:40:41.529  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:42.209  1087  1109 E UiFailureArtifacts: Failure artifacts: /sdcard/Android/media/com.toshlol.finance/additional_test_output/ui-failures/com.toshlol.personalfinance.TransactionFlowTest.manageIndependentAndAssociatedTags/1796035241513
+11-30 11:40:42.271  2158  2202 E system_server: Invalid ID 0x00000000.
+11-30 11:40:42.283  1087  1087 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@d9f00e0 in: PAUSED
+11-30 11:40:42.283  1087  1087 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.toshlol.personalfinance.MainActivity@d9f00e0
+11-30 11:40:42.286  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:42.346  2158  3641 I chatty  : uid=1000(system) Binder:2158_10 identical 41 lines
+11-30 11:40:42.346  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:42.348  1117  1117 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@2b1f774
+11-30 11:40:42.355  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:42.355  2158  3641 I chatty  : uid=1000(system) Binder:2158_10 identical 5 lines
+11-30 11:40:42.355  2158  3641 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:42.496  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:42.601  2158  5964 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:42.606  2158  5964 I chatty  : uid=1000(system) Binder:2158_1C identical 18 lines
+11-30 11:40:42.606  2158  5964 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:42.624  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 5976064
+11-30 11:40:42.665  1087  1111 D EGL_emulation: eglMakeCurrent: 0x7e77f1021a80: ver 3 0 (tinfo 0x7e7882721680)
+11-30 11:40:42.776  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:42.798  1789  1872 I chatty  : uid=1000(system) HwBinder:1789_2 identical 1 line
+11-30 11:40:42.802  1789  1872 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:42.802  1117  1138 D EGL_emulation: eglMakeCurrent: 0x7e77f101f140: ver 3 0 (tinfo 0x7e77f0f2b460)
+11-30 11:40:42.810  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:42.945  2158  5964 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:42.946  2158  5964 I chatty  : uid=1000(system) Binder:2158_1C identical 8 lines
+11-30 11:40:42.951  2158  5964 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:43.024  2158  5568 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:43.025  2158  5568 I chatty  : uid=1000(system) Binder:2158_18 identical 8 lines
+11-30 11:40:43.025  2158  5568 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:43.094  2158  2206 I ActivityTaskManager: Displayed com.toshlol.finance.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +746ms
+11-30 11:40:43.113  1087  1087 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@d9f00e0 in: STOPPED
+11-30 11:40:43.113  1087  1087 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.toshlol.personalfinance.MainActivity@d9f00e0
+11-30 11:40:43.175  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:43.207  1087  1087 D LifecycleMonitor: Lifecycle status change: com.toshlol.personalfinance.MainActivity@d9f00e0 in: DESTROYED
+11-30 11:40:43.208  1087  1087 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+11-30 11:40:43.225  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:43.236  1087  1109 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.junit4.EspressoLink@db1fe5]
+11-30 11:40:43.238  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:43.246  3627  3771 D EGL_emulation: eglMakeCurrent: 0xd4e1b560: ver 3 0 (tinfo 0xd4e0fd10)
+11-30 11:40:43.280  2721  2741 I s.nexuslaunche: NativeAlloc concurrent copying GC freed 937(122KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3177KB/6355KB, paused 5.929ms total 434.097ms
+11-30 11:40:43.300  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:43.328  1789  1867 I chatty  : uid=1000(system) HwBinder:1789_1 identical 1 line
+11-30 11:40:43.335  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+11-30 11:40:43.338  2721  3447 D EGL_emulation: eglMakeCurrent: 0x7e77f284aae0: ver 3 0 (tinfo 0x7e77f28bc140)
+11-30 11:40:43.406  3627  3627 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+11-30 11:40:43.541  1087  2142 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 11:40:43.542  1087  2142 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-30 11:40:43.546  1087  2142 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-30 11:40:43.556  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:43.557  2158  2202 I chatty  : uid=1000(system) android.anim identical 8 lines
+11-30 11:40:43.557  2158  2202 W InputReader: Device has associated, but no associated display id.
+11-30 11:40:43.565  1789  1867 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 5976064
+11-30 11:40:43.606  1087  1109 E TestRunner: failed: manageIndependentAndAssociatedTags(com.toshlol.personalfinance.TransactionFlowTest)
+11-30 11:40:43.607  1087  1109 E TestRunner: ----- begin exception -----
+11-30 11:40:43.616  1087  1109 E TestRunner: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at com.toshlol.personalfinance.FinanceUiDriver.showInContainer(FinanceUiDriver.kt:200)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:175)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at com.toshlol.personalfinance.TransactionFlowTest.renameTagAssociations(TransactionFlowTest.kt:1397)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at com.toshlol.personalfinance.TransactionFlowTest.manageIndependentAndAssociatedTags(TransactionFlowTest.kt:1287)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at com.toshlol.personalfinance.UiFailureArtifactsRule$apply$1.evaluate(UiFailureArtifactsRule.kt:28)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:272)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:271)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:495)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:327)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:379)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:230)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:326)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:353)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:230)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:325)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:366)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:230)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:324)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.junit4.EspressoLink.withStrategy(EspressoLink.android.kt:66)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:323)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.junit4.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:157)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:322)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.junit4.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:146)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:321)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:271)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+11-30 11:40:43.616  1087  1109 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(Bl
+11-30 11:40:43.622  1087  1109 E TestRunner: ----- end exception -----
+11-30 11:40:43.625  1087  1109 I TestRunner: finished: manageIndependentAndAssociatedTags(com.toshlol.personalfinance.TransactionFlowTest)

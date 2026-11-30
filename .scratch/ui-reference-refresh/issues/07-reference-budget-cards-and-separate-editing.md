@@ -4,7 +4,7 @@ Status: resolved
 
 Blocked by: 02
 
-Approval: the user approved this breakdown and its blocking edges on 2026-11-23. Implementation is in progress on the isolated Ticket 07 branch.
+Approval: the user approved this breakdown and its blocking edges on 2026-11-23. Implementation was completed on the isolated Ticket 07 branch and merged into the integration branch.
 
 **What to build:** Users review one reference-style card per monthly Budget and create/edit definitions on a separate screen while their existing saved scopes remain independent of main Account selection.
 

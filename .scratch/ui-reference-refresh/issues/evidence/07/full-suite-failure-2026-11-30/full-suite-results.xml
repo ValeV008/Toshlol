@@ -1,0 +1,268 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="111" failures="1" errors="0" skipped="0" time="1396.415" timestamp="2026-11-30T10:08:08" hostname="localhost">
+  <testsuite name="com.toshlol.personalfinance.AccessibilityTest" tests="6" failures="0" errors="0" skipped="0" time="25.368" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="announceSetupLoadingProgressAtLargeFont" classname="com.toshlol.personalfinance.AccessibilityTest" time="6.086" />
+    <testcase name="captureRetryStateAtNormalFont" classname="com.toshlol.personalfinance.AccessibilityTest" time="3.356" />
+    <testcase name="exposeLabeledInputsSelectedTypesAndValidationAtLargeFont" classname="com.toshlol.personalfinance.AccessibilityTest" time="5.817" />
+    <testcase name="showAccountSavingProgressAtLargeFont" classname="com.toshlol.personalfinance.AccessibilityTest" time="4.155" />
+    <testcase name="exposeRetryActionForSetupLoadFailureAtLargeFont" classname="com.toshlol.personalfinance.AccessibilityTest" time="3.623" />
+    <testcase name="exposeSelectedNavigationAndMenuAtLargeFont" classname="com.toshlol.personalfinance.AccessibilityTest" time="2.331" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.AppDatabaseTest" tests="17" failures="0" errors="0" skipped="0" time="6.989" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="organizeCategoriesAndTagsWithoutDamagingHistoricalTransactions" classname="com.toshlol.personalfinance.AppDatabaseTest" time="2.505" />
+    <testcase name="persistDistinctFixtureRecordsAndEditOnlyTheRequestedTransaction" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.295" />
+    <testcase name="persistFirstAccountAndCurrencyAcrossDatabaseReopen" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.192" />
+    <testcase name="keepMigratedSetupUsableWhenLegacyCleanupFails" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.484" />
+    <testcase name="calculateMonthlyBudgetFromExpenseTransactionsAndKeepArchivedHistory" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.27" />
+    <testcase name="loadCompletedSetupWithoutConsultingLegacyPreferences" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.087" />
+    <testcase name="persistTransactionAndPreserveIdentityAndCreationTimeWhenEdited" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.112" />
+    <testcase name="rejectEditingTransactionDirectionAndPreserveOriginalSnapshot" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.112" />
+    <testcase name="archiveAccountRetainsHistoryAndRejectsNewMovements" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.263" />
+    <testcase name="transfersPersistValidateAndChangeAccountBalancesByOpeningDate" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.349" />
+    <testcase name="completeConcurrentSubmissionsWithExactlyOneAccount" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.14" />
+    <testcase name="loadFreshDatabaseWithoutSeededAccountsOrCurrency" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.085" />
+    <testcase name="migrateSeparateInstallationsWithUniqueStableIdentifiers" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.834" />
+    <testcase name="rollBackAccountWhenSavingCurrencyFails" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.11" />
+    <testcase name="migrateVersionThreeTransactionsWithoutLosingHistory" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.521" />
+    <testcase name="saveOpeningBalanceAndDateRecalculatesPersistedBalance" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.187" />
+    <testcase name="migratePrototypeAccountAndLegacyCurrencyWithoutDataLoss" classname="com.toshlol.personalfinance.AppDatabaseTest" time="0.443" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.BackupExportTest" tests="4" failures="0" errors="0" skipped="0" time="0.578" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="codecRoundTripsAndRejectsMalformedUnknownAndUnsupportedInput" classname="com.toshlol.personalfinance.BackupExportTest" time="0.161" />
+    <testcase name="codecNormalizesVersionOneOpeningBalancesAndTransfers" classname="com.toshlol.personalfinance.BackupExportTest" time="0.035" />
+    <testcase name="failedDocumentWriteLeavesFinanceSnapshotUnchanged" classname="com.toshlol.personalfinance.BackupExportTest" time="0.193" />
+    <testcase name="exportWritesCompleteVersionedSnapshot" classname="com.toshlol.personalfinance.BackupExportTest" time="0.189" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.BackupImportTest" tests="10" failures="0" errors="0" skipped="0" time="2.532" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="failedCommitRollsBackEveryEntityAndSetting" classname="com.toshlol.personalfinance.BackupImportTest" time="0.188" />
+    <testcase name="localResetClearsBackupDataAndAllowsFirstRunSetupAgain" classname="com.toshlol.personalfinance.BackupImportTest" time="0.139" />
+    <testcase name="mergeIsIdempotentAndAppliesNewerWholeRecords" classname="com.toshlol.personalfinance.BackupImportTest" time="0.319" />
+    <testcase name="rejectsCurrencyTimestampAndFinalDatasetConflictsAtomically" classname="com.toshlol.personalfinance.BackupImportTest" time="0.213" />
+    <testcase name="reconcileBudgetAsCompleteBackupRecordWithoutStaleAccountUnion" classname="com.toshlol.personalfinance.BackupImportTest" time="0.575" />
+    <testcase name="canceledImportDoesNotMutateLedger" classname="com.toshlol.personalfinance.BackupImportTest" time="0.136" />
+    <testcase name="invalidReferencesAndMalformedInputLeaveDataUnchanged" classname="com.toshlol.personalfinance.BackupImportTest" time="0.111" />
+    <testcase name="exportAndRestoreCompleteCustomBudgetDataset" classname="com.toshlol.personalfinance.BackupImportTest" time="0.552" />
+    <testcase name="importerNormalizesV1AndRejectsUnsupportedSchemaWithoutMutation" classname="com.toshlol.personalfinance.BackupImportTest" time="0.139" />
+    <testcase name="overwriteReplacesCompleteDatasetAndSettingsAndReportsInsertedCounts" classname="com.toshlol.personalfinance.BackupImportTest" time="0.16" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.BackupImportUiTest" tests="2" failures="1" errors="0" skipped="0" time="72.869" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings" classname="com.toshlol.personalfinance.BackupImportUiTest" time="24.54">
+      <failure>androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at com.toshlol.personalfinance.FinanceUiDriver.showOverview(FinanceUiDriver.kt:45)
+at com.toshlol.personalfinance.BackupImportUiTest.exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings(BackupImportUiTest.kt:265)
+</failure>
+    </testcase>
+    <testcase name="settingsLaunchesDocumentPickerForMergeAndCancellationReturnsToSettings" classname="com.toshlol.personalfinance.BackupImportUiTest" time="48.329" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.BudgetAccessibilityTest" tests="3" failures="0" errors="0" skipped="0" time="17.348" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="operateNamedBudgetEditorAtLargeFont" classname="com.toshlol.personalfinance.BudgetAccessibilityTest" time="10.772" />
+    <testcase name="showsContextualEmptyBudgetState" classname="com.toshlol.personalfinance.BudgetAccessibilityTest" time="3.277" />
+    <testcase name="showsRenamedCategoryAndTagNamesForSavedBudget" classname="com.toshlol.personalfinance.BudgetAccessibilityTest" time="3.299" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.BudgetBackupCompatibilityTest" tests="3" failures="0" errors="0" skipped="0" time="0.923" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="rejectIncomeCategoryAsExpenseBudgetFilterBeforeMutation" classname="com.toshlol.personalfinance.BudgetBackupCompatibilityTest" time="0.787" />
+    <testcase name="restoresVersionThreeBudgetsWithoutOptionalCategoryOrTagRestrictions" classname="com.toshlol.personalfinance.BudgetBackupCompatibilityTest" time="0.081" />
+    <testcase name="restoresVersionTwoBudgetsWithTheirOriginalAllAccountScope" classname="com.toshlol.personalfinance.BudgetBackupCompatibilityTest" time="0.055" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.BudgetMigrationTest" tests="2" failures="0" errors="0" skipped="0" time="2.61" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="migrateVersionEightBudgetKeepsEmptyOptionalGroupsUnrestrictedAfterReopen" classname="com.toshlol.personalfinance.BudgetMigrationTest" time="1.895" />
+    <testcase name="migrateLegacyBudgetPreservesIdentityProvenanceAndAllExistingAccountsAcrossReopen" classname="com.toshlol.personalfinance.BudgetMigrationTest" time="0.715" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.CategoryTagAccessibilityTest" tests="1" failures="0" errors="0" skipped="0" time="5.702" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="operateClassificationManagementAtLargeFont" classname="com.toshlol.personalfinance.CategoryTagAccessibilityTest" time="5.702" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.CategoryTagPersistenceTest" tests="1" failures="0" errors="0" skipped="0" time="1.614" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="classificationNamesArchivesAndBudgetReferencesPersistAfterDatabaseReopen" classname="com.toshlol.personalfinance.CategoryTagPersistenceTest" time="1.614" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.FirstRunFlowTest" tests="4" failures="0" errors="0" skipped="0" time="57.784" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="createFirstAccountAndKeepOverviewAcrossRelaunch" classname="com.toshlol.personalfinance.FirstRunFlowTest" time="29.688" />
+    <testcase name="requireCurrencyAndAccountNameBeforeContinuing" classname="com.toshlol.personalfinance.FirstRunFlowTest" time="7.27" />
+    <testcase name="retainUnsubmittedFormAcrossActivityRecreation" classname="com.toshlol.personalfinance.FirstRunFlowTest" time="8.994" />
+    <testcase name="captureFirstRunDesignExamples" classname="com.toshlol.personalfinance.FirstRunFlowTest" time="11.832" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.IntegratedAndroid10Test" tests="1" failures="0" errors="0" skipped="0" time="162.441" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="operateRedesignedAppOnAndroid10" classname="com.toshlol.personalfinance.IntegratedAndroid10Test" time="162.441" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.MonthlyLedgerTest" tests="2" failures="0" errors="0" skipped="0" time="35.084" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="switchCategorySummaryAndDrillDown" classname="com.toshlol.personalfinance.MonthlyLedgerTest" time="19.27" />
+    <testcase name="showDirectionTotalsAndPairedTransferInDayGroupedLedgers" classname="com.toshlol.personalfinance.MonthlyLedgerTest" time="15.814" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.OverviewAccessibilityTest" tests="2" failures="0" errors="0" skipped="0" time="10.302" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="largeFontDrawerSelectionPreservesActivityOrder" classname="com.toshlol.personalfinance.OverviewAccessibilityTest" time="5.796" />
+    <testcase name="largeFontOverviewControlsRemainAccessible" classname="com.toshlol.personalfinance.OverviewAccessibilityTest" time="4.506" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.OverviewAccountSelectionTest" tests="7" failures="0" errors="0" skipped="0" time="79.146" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="persistSelectedAndExplicitlyEmptyAccountIdsInDataStore" classname="com.toshlol.personalfinance.OverviewAccountSelectionTest" time="2.992" />
+    <testcase name="preserveBudgetModelAndSeparateEditor" classname="com.toshlol.personalfinance.OverviewAccountSelectionTest" time="12.309" />
+    <testcase name="shareMonthAndActiveAccountScopeAcrossDestinations" classname="com.toshlol.personalfinance.OverviewAccountSelectionTest" time="9.396" />
+    <testcase name="operateBudgetDrawerWithoutChangingBudgetScope" classname="com.toshlol.personalfinance.OverviewAccountSelectionTest" time="11.654" />
+    <testcase name="persistEmptyPartialAndBulkAccountSelection" classname="com.toshlol.personalfinance.OverviewAccountSelectionTest" time="6.639" />
+    <testcase name="selectAccountAndRetainMonthAcrossOverviewAndBudgetNavigation" classname="com.toshlol.personalfinance.OverviewAccountSelectionTest" time="9.616" />
+    <testcase name="archiveSelectedAccountAndKeepHistoricalData" classname="com.toshlol.personalfinance.OverviewAccountSelectionTest" time="26.54" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.OverviewPersistenceHandoffTest" tests="2" failures="0" errors="0" skipped="0" time="1.668" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="prepareSelectedOverviewForHostProcessRestart" classname="com.toshlol.personalfinance.OverviewPersistenceHandoffTest" time="0.887" />
+    <testcase name="prepareEmptyOverviewForHostProcessRestart" classname="com.toshlol.personalfinance.OverviewPersistenceHandoffTest" time="0.781" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.RecurringBudgetMatchingTest" tests="2" failures="0" errors="0" skipped="0" time="1.302" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="supportUnrestrictedBudgetGroups" classname="com.toshlol.personalfinance.RecurringBudgetMatchingTest" time="0.654" />
+    <testcase name="matchBudgetAcrossAccountCategoryAndTagSelections" classname="com.toshlol.personalfinance.RecurringBudgetMatchingTest" time="0.648" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" tests="10" failures="0" errors="0" skipped="0" time="2.536" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="archivingAccountKeepsExistingBudgetScopeAndSpending" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.19" />
+    <testcase name="overlappingBudgetsCountExpensesIndependentlyAndIgnoreIncomeTransfersAndNewAccounts" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.319" />
+    <testcase name="editCategoryAndTagFiltersRecalculatesPastCurrentAndFutureMonths" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.397" />
+    <testcase name="invalidBudgetDraftDoesNotMutateSavedDefinition" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.111" />
+    <testcase name="editNamedBudgetChangesAllMonthsAndReplacesItsAccountScope" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.267" />
+    <testcase name="preserveFiltersThroughRenamesAndArchives" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.297" />
+    <testcase name="deletingExpenseRecalculatesBudgetProgress" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.217" />
+    <testcase name="preserveNamedBudgetRestrictionsAcrossDatabaseReopen" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.325" />
+    <testcase name="rejectMissingOrIncomeCategoryFiltersWithoutReplacingSavedBudget" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.195" />
+    <testcase name="saveAndReloadNamedBudgetUsesOnlyItsSelectedAccounts" classname="com.toshlol.personalfinance.RecurringBudgetRepositoryTest" time="0.218" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.SettingsAccessibilityTest" tests="2" failures="0" errors="0" skipped="0" time="12.663" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="announceBackupFailureAsLiveStatus" classname="com.toshlol.personalfinance.SettingsAccessibilityTest" time="3.762" />
+    <testcase name="operateDataManagementAtLargeFont" classname="com.toshlol.personalfinance.SettingsAccessibilityTest" time="8.901" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.TransactionFlowTest" tests="29" failures="0" errors="0" skipped="0" time="871.59" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="createBudgetAndSeeExpenseProgressOnBudgetsAndOverview" classname="com.toshlol.personalfinance.TransactionFlowTest" time="46.305" />
+    <testcase name="operateReferenceEntryPickersAndDrafts" classname="com.toshlol.personalfinance.TransactionFlowTest" time="32.209" />
+    <testcase name="editTransactionKeepsIdentityAndRecalculatesBothAccountBalances" classname="com.toshlol.personalfinance.TransactionFlowTest" time="36.694" />
+    <testcase name="editBudgetCategoryAndTagFiltersRecalculatesPastCurrentAndFutureMonthsOnBothScreens" classname="com.toshlol.personalfinance.TransactionFlowTest" time="35.455" />
+    <testcase name="manageTextOnlyDirectionScopedCategories" classname="com.toshlol.personalfinance.TransactionFlowTest" time="25.487" />
+    <testcase name="cancelAndConfirmTransactionDeletionUpdateLedger" classname="com.toshlol.personalfinance.TransactionFlowTest" time="14.68" />
+    <testcase name="renameAndArchiveClassificationsWithoutChangingTransactions" classname="com.toshlol.personalfinance.TransactionFlowTest" time="67.935" />
+    <testcase name="selectsTransactionDateFromCalendarPicker" classname="com.toshlol.personalfinance.TransactionFlowTest" time="13.222" />
+    <testcase name="recordAndEditTransferThroughFullScreenEntry" classname="com.toshlol.personalfinance.TransactionFlowTest" time="126.296" />
+    <testcase name="validatesAmountAndDateWithoutMutationAndSavesWithoutOptionalFields" classname="com.toshlol.personalfinance.TransactionFlowTest" time="15.371" />
+    <testcase name="transferDoesNotContributeToBudgetActualSpending" classname="com.toshlol.personalfinance.TransactionFlowTest" time="7.719" />
+    <testcase name="accountManagementWrapsArchiveActionAndKeepsArchivedHistoryReadOnly" classname="com.toshlol.personalfinance.TransactionFlowTest" time="12.467" />
+    <testcase name="createCategoryAndTagThenAssignThemToAnExpense" classname="com.toshlol.personalfinance.TransactionFlowTest" time="35.253" />
+    <testcase name="transactionDetailsRemainReadableAtLargeFontScale" classname="com.toshlol.personalfinance.TransactionFlowTest" time="26.196" />
+    <testcase name="createEditAndReopenAccountKeepsOverviewSelectionAndSignedOpeningValues" classname="com.toshlol.personalfinance.TransactionFlowTest" time="33.642" />
+    <testcase name="changeTransactionDirectionScopesCategoriesAndRemovesAssociatedTags" classname="com.toshlol.personalfinance.TransactionFlowTest" time="17.877" />
+    <testcase name="transactionEntryPickerEditorsAreAccessibleAtNormalFontScale" classname="com.toshlol.personalfinance.TransactionFlowTest" time="8.864" />
+    <testcase name="recordExpenseAndReviewItOnOverview" classname="com.toshlol.personalfinance.TransactionFlowTest" time="14.526" />
+    <testcase name="inspectDetailsThenEditWithFixedDirection" classname="com.toshlol.personalfinance.TransactionFlowTest" time="43.017" />
+    <testcase name="navigateFilterTransactionsAndQuickAddFromEveryMainArea" classname="com.toshlol.personalfinance.TransactionFlowTest" time="49.637" />
+    <testcase name="preserveSelectedMonthFinanceAndTransferRules" classname="com.toshlol.personalfinance.TransactionFlowTest" time="37.306" />
+    <testcase name="editTransactionPreservesAccountAndReusesLastAccountAcrossDirections" classname="com.toshlol.personalfinance.TransactionFlowTest" time="26.066" />
+    <testcase name="manageIndependentAndAssociatedTags" classname="com.toshlol.personalfinance.TransactionFlowTest" time="39.346" />
+    <testcase name="refreshClassificationChoicesWithoutResettingMonth" classname="com.toshlol.personalfinance.TransactionFlowTest" time="39.225" />
+    <testcase name="navigateReferenceShellAndBottomActions" classname="com.toshlol.personalfinance.TransactionFlowTest" time="31.049" />
+    <testcase name="requiresAnActiveAccountBeforeSavingTransaction" classname="com.toshlol.personalfinance.TransactionFlowTest" time="8.321" />
+    <testcase name="transferEntryRemainsUsableAtLargeFontScale" classname="com.toshlol.personalfinance.TransactionFlowTest" time="10.153" />
+    <testcase name="recurringBudgetUsesSharedMonthAndResetsWithoutCarryover" classname="com.toshlol.personalfinance.TransactionFlowTest" time="7.931" />
+    <testcase name="reviewEmptyAccountBeforeAndAfterArchiving" classname="com.toshlol.personalfinance.TransactionFlowTest" time="9.341" />
+  </testsuite>
+  <testsuite name="com.toshlol.personalfinance.UiFailureArtifactsRuleTest" tests="1" failures="0" errors="0" skipped="0" time="3.406" timestamp="2026-11-30T10:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="xperia_xz2_compact(AVD) - 10" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="captureVisibleFailureBeforeCleanupAndPreserveOriginalException" classname="com.toshlol.personalfinance.UiFailureArtifactsRuleTest" time="3.406" />
+  </testsuite>
+</testsuites>

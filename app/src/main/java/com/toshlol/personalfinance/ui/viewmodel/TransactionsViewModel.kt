@@ -21,15 +21,19 @@ import com.toshlol.personalfinance.data.RecurringBudgetProgress
 import com.toshlol.personalfinance.data.RecurringBudgetRepository
 import com.toshlol.personalfinance.data.RecurringBudgetRestrictions
 import com.toshlol.personalfinance.data.SplitTotalOverflowException
+import com.toshlol.personalfinance.data.StaleTransactionSplitException
 import com.toshlol.personalfinance.data.TagDraft
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import com.toshlol.personalfinance.data.TransactionRepository
 import com.toshlol.personalfinance.data.TransactionSplitDraft
 import com.toshlol.personalfinance.data.TransactionSplitPartDraft
+import com.toshlol.personalfinance.data.TransactionUnsplitContext
+import com.toshlol.personalfinance.data.TransactionUnsplitDraft
 import com.toshlol.personalfinance.data.TransferDraft
 import com.toshlol.personalfinance.data.filterCompatibleTagIds
 import com.toshlol.personalfinance.data.projectMonthlyOverview
+import com.toshlol.personalfinance.data.sumSplitAmounts
 import com.toshlol.personalfinance.domain.AccountDetailsDraft
 import com.toshlol.personalfinance.domain.AccountManagement
 import com.toshlol.personalfinance.domain.FirstRunSetup
@@ -90,6 +94,7 @@ data class TransactionsUiState(
     val isFormDirty: Boolean = false,
     val editingId: String? = null,
     val editingSplitPart: FinanceTransaction? = null,
+    val unsplitDraft: TransactionUnsplitDraft? = null,
     val splitEditErrorField: SplitEditField? = null,
     val amount: String = "",
     val transactionAccountId: String? = null,
@@ -534,31 +539,58 @@ class TransactionsViewModel(
     }
 
     fun beginEdit(transaction: FinanceTransaction) {
-        val fractionDigits: Int = fractionDigits(uiState.value.currency)
         if (uiState.value.accounts.none { it.id == transaction.accountId && !it.isArchived }) return
-        mutableUiState.value =
-            uiState.value.copy(
-                isFormVisible = true,
-                transactionPicker = null,
-                isNoteEditorVisible = false,
-                isDiscardConfirmationVisible = false,
-                isFormDirty = false,
-                editingId = transaction.id,
-                editingSplitPart = transaction.takeIf { it.splitGroupId != null },
-                splitEditErrorField = null,
-                amount =
-                    java.math.BigDecimal
-                        .valueOf(transaction.amountMinor, fractionDigits)
-                        .toPlainString(),
-                direction = transaction.direction,
-                date = LocalDate.ofEpochDay(transaction.date).toString(),
-                note = transaction.note.orEmpty(),
-                categoryId = transaction.categoryId,
-                tagIds = transaction.tagIds.toSet(),
-                transactionAccountId = transaction.accountId,
-                error = null,
-            )
+        mutableUiState.value = createTransactionEditorState(transaction)
     }
+
+    fun beginUnsplit(transaction: FinanceTransaction): Unit {
+        val state: TransactionsUiState = uiState.value
+        val groupId: String = transaction.splitGroupId ?: return
+        if (state.accounts.none { it.id == transaction.accountId && !it.isArchived }) return
+        val parts: List<FinanceTransaction> = state.transactions.filter { it.splitGroupId == groupId }
+        if (parts.size < 2 || parts.none { it.id == transaction.id }) return
+        val total: Long = sumSplitAmounts(parts, FinanceTransaction::amountMinor)
+        mutableUiState.value =
+            createTransactionEditorState(transaction)
+                .copy(
+                    editingSplitPart = null,
+                    amount = formatAmount(total, state.currency),
+                    categoryId = null,
+                    tagIds = emptySet(),
+                    note = "",
+                    unsplitDraft =
+                        TransactionUnsplitDraft(
+                            transaction.id,
+                            groupId,
+                            parts.associate { it.id to it.updatedAt },
+                            TransactionUnsplitContext(transaction.accountId, transaction.date, transaction.direction, total),
+                        ),
+                )
+    }
+
+    private fun createTransactionEditorState(transaction: FinanceTransaction): TransactionsUiState =
+        uiState.value.copy(
+            isFormVisible = true,
+            transactionPicker = null,
+            isNoteEditorVisible = false,
+            isDiscardConfirmationVisible = false,
+            isFormDirty = false,
+            editingId = transaction.id,
+            editingSplitPart = transaction.takeIf { it.splitGroupId != null },
+            unsplitDraft = null,
+            splitEditErrorField = null,
+            amount =
+                java.math.BigDecimal
+                    .valueOf(transaction.amountMinor, fractionDigits(uiState.value.currency))
+                    .toPlainString(),
+            direction = transaction.direction,
+            date = LocalDate.ofEpochDay(transaction.date).toString(),
+            note = transaction.note.orEmpty(),
+            categoryId = transaction.categoryId,
+            tagIds = transaction.tagIds.toSet(),
+            transactionAccountId = transaction.accountId,
+            error = null,
+        )
 
     fun closeForm() {
         val state: TransactionsUiState = uiState.value
@@ -579,6 +611,7 @@ class TransactionsViewModel(
         mutableUiState.value =
             uiState.value.copy(
                 isFormVisible = false,
+                unsplitDraft = null,
                 splitOriginal = null,
                 splitParts = emptyList(),
                 transactionPicker = null,
@@ -590,6 +623,7 @@ class TransactionsViewModel(
     }
 
     fun openTransactionPicker(picker: String) {
+        if (uiState.value.isSaving) return
         if (picker == "Note") {
             mutableUiState.value = uiState.value.copy(isNoteEditorVisible = true)
             return
@@ -1185,6 +1219,10 @@ class TransactionsViewModel(
     fun save() {
         val state: TransactionsUiState = uiState.value
         if (state.isSaving) return
+        if (state.unsplitDraft != null) {
+            saveUnsplit(state, state.unsplitDraft)
+            return
+        }
         val minorAmount: Long? =
             state.amount
                 .toBigDecimalOrNull()
@@ -1249,6 +1287,49 @@ class TransactionsViewModel(
         }
     }
 
+    private fun saveUnsplit(
+        state: TransactionsUiState,
+        draft: TransactionUnsplitDraft,
+    ): Unit {
+        mutableUiState.value = state.copy(isSaving = true, error = null)
+        viewModelScope.launch {
+            val transactions: List<FinanceTransaction> =
+                try {
+                    repository.unsplit(draft.copy(categoryId = state.categoryId, tagIds = state.tagIds, note = state.note))
+                } catch (_: StaleTransactionSplitException) {
+                    refreshStaleUnsplit()
+                    return@launch
+                } catch (exception: IllegalArgumentException) {
+                    mutableUiState.value = uiState.value.copy(isSaving = false, error = exception.message)
+                    return@launch
+                } catch (_: IOException) {
+                    mutableUiState.value =
+                        uiState.value.copy(isSaving = false, error = "Could not unsplit Transaction. Your parts are unchanged.")
+                    return@launch
+                }
+            finishTransactionMutation(transactions)
+        }
+    }
+
+    private suspend fun refreshStaleUnsplit(): Unit {
+        try {
+            val transactions: List<FinanceTransaction> = repository.loadTransactions()
+            val accounts: List<Account> = accountManagement.loadAccounts()
+            val classification: CategoryTagSnapshot = categoryTagRepository.load()
+            mutableUiState.value =
+                uiState.value.copy(
+                    transactions = transactions,
+                    accounts = accounts,
+                    categories = classification.categories,
+                    tags = classification.tags,
+                    isSaving = false,
+                    error = "Split changed. Reopen it before continuing.",
+                )
+        } catch (_: IOException) {
+            mutableUiState.value = uiState.value.copy(isSaving = false, error = "Split changed and could not be refreshed. Try again.")
+        }
+    }
+
     private suspend fun finishTransactionMutation(
         transactions: List<FinanceTransaction>,
         lastAccountId: String? = null,
@@ -1271,6 +1352,7 @@ class TransactionsViewModel(
                 isFormDirty = false,
                 isSaving = false,
                 editingSplitPart = null,
+                unsplitDraft = null,
                 pendingDelete = null,
             )
     }

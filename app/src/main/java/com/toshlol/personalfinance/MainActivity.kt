@@ -176,6 +176,7 @@ class MainActivity : ComponentActivity() {
                                         ),
                                     create = transactionsViewModel::beginCreate,
                                     edit = transactionsViewModel::beginEdit,
+                                    unsplit = transactionsViewModel::beginUnsplit,
                                     delete = transactionsViewModel::requestDelete,
                                     form =
                                         TransactionFormActions(

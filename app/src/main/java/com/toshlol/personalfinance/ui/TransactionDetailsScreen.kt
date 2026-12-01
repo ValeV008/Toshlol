@@ -34,6 +34,7 @@ import com.toshlol.personalfinance.data.FinanceCategory
 import com.toshlol.personalfinance.data.FinanceTag
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.TransactionDirection
+import com.toshlol.personalfinance.data.sumSplitAmounts
 import java.time.LocalDate
 
 data class TransactionDetailsActions(
@@ -41,6 +42,7 @@ data class TransactionDetailsActions(
     val edit: (FinanceTransaction) -> Unit,
     val delete: (String) -> Unit,
     val split: (FinanceTransaction) -> Unit = {},
+    val unsplit: (FinanceTransaction) -> Unit = {},
     val openRelated: (FinanceTransaction) -> Unit = {},
 )
 
@@ -57,11 +59,12 @@ fun TransactionDetailsScreen(
 ): Unit {
     val scrollState: ScrollState = remember(transaction.id) { ScrollState(0) }
     val isExpense: Boolean = transaction.direction == TransactionDirection.EXPENSE
+    val actionColor: Color = if (isExpense) ExpenseActionColor else IncomeActionColor
     val directionName: String = if (isExpense) "Expense" else "Income"
     val categoryName: String? = formatTransactionCategory(transaction, categories)
     val tagNames: String? = formatTransactionTags(transaction, tags).takeIf { it.isNotEmpty() }?.joinToString()
     val dateText: String = LocalDate.ofEpochDay(transaction.date).toString()
-    Surface(color = Color(0xFFF7F7F2), modifier = Modifier.fillMaxSize()) {
+    Surface(color = Color(0xFFF7F7F2), modifier = Modifier.fillMaxSize().testTag("transaction-details-screen")) {
         Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = actions.back) {
@@ -118,17 +121,17 @@ fun TransactionDetailsScreen(
                 TransactionMetadataRow("Note", "Aa", transaction.note)
                 if (transaction.splitGroupId == null && canModify) {
                     TextButton(onClick = { actions.split(transaction) }, modifier = Modifier.fillMaxWidth().testTag("transaction-split")) {
-                        Text("Split", color = if (isExpense) Color(0xFFB72F50) else Color(0xFF23824F))
+                        Text("Split", color = actionColor)
                     }
                 } else if (transaction.splitGroupId != null) {
                     Text(
                         "Part of split ${directionName.lowercase()} \u00B7 total $currency ${formatMoney(
-                            relatedParts.fold(0L) { total, part -> Math.addExact(total, part.amountMinor) },
+                            sumSplitAmounts(relatedParts, FinanceTransaction::amountMinor),
                             currency,
                         )}",
                         Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFFEDEDE6))
+                            .background(SplitSectionBackground)
                             .padding(vertical = 20.dp)
                             .testTag("split-combined-total"),
                         color = DetailGray,
@@ -147,8 +150,16 @@ fun TransactionDetailsScreen(
                             }
                             Text(
                                 "$currency ${formatMoney(part.amountMinor, currency)}",
-                                color = if (isExpense) Color(0xFFB72F50) else Color(0xFF23824F),
+                                color = actionColor,
                             )
+                        }
+                    }
+                    if (canModify) {
+                        TextButton(
+                            onClick = { actions.unsplit(transaction) },
+                            modifier = Modifier.fillMaxWidth().background(SplitSectionBackground).testTag("transaction-unsplit"),
+                        ) {
+                            Text("Unsplit", color = actionColor)
                         }
                     }
                 }
@@ -186,3 +197,6 @@ private fun TransactionMetadataRow(
 
 private val DetailGray: Color = Color(0xFF858585)
 private val IconGray: Color = Color(0xFFB0B0B0)
+private val ExpenseActionColor: Color = Color(0xFFB72F50)
+private val IncomeActionColor: Color = Color(0xFF23824F)
+private val SplitSectionBackground: Color = Color(0xFFEDEDE6)

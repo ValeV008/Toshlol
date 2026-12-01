@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.toshlol.personalfinance.TransferManagementTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T13:45:52.268Z" hostname="PC" time="0.109">
+  <properties/>
+  <testcase name="save transfer delegates valid draft" classname="com.toshlol.personalfinance.TransferManagementTest" time="0.034"/>
+  <testcase name="save transfer rejects invalid drafts before repository write" classname="com.toshlol.personalfinance.TransferManagementTest" time="0.075"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

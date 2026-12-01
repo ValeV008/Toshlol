@@ -50,7 +50,31 @@ data class TransactionSplitDraft(
     val parts: List<TransactionSplitPartDraft>,
 )
 
+data class TransactionUnsplitDraft(
+    val partId: String,
+    val expectedGroupId: String,
+    val expectedPartVersions: Map<String, Long>,
+    val expectedContext: TransactionUnsplitContext,
+    val categoryId: String? = null,
+    val tagIds: Set<String> = emptySet(),
+    val note: String? = null,
+)
+
+data class TransactionUnsplitContext(
+    val accountId: String,
+    val date: Long,
+    val direction: TransactionDirection,
+    val amountMinor: Long,
+)
+
 class SplitTotalOverflowException : IllegalArgumentException("Split total is too large.")
+
+class StaleTransactionSplitException : IllegalArgumentException("Split changed. Reopen it before continuing.")
+
+internal fun <Part> sumSplitAmounts(
+    parts: List<Part>,
+    getAmountMinor: (Part) -> Long,
+): Long = parts.fold(0L) { total, part -> Math.addExact(total, getAmountMinor(part)) }
 
 @Serializable
 data class BackupTransactionSplit(

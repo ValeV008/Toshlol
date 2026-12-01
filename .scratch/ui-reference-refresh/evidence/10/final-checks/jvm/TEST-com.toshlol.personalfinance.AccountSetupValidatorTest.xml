@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.toshlol.personalfinance.AccountSetupValidatorTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T13:45:51.680Z" hostname="PC" time="0.064">
+  <properties/>
+  <testcase name="validate accepts supported currency and type" classname="com.toshlol.personalfinance.AccountSetupValidatorTest" time="0.058"/>
+  <testcase name="validate rejects empty account name" classname="com.toshlol.personalfinance.AccountSetupValidatorTest" time="0.0"/>
+  <testcase name="validate rejects empty currency" classname="com.toshlol.personalfinance.AccountSetupValidatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

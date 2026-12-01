@@ -88,6 +88,7 @@ data class TransactionActions(
     val form: TransactionFormActions,
     val deleteConfirmation: TransactionDeleteActions,
     val split: TransactionSplitActions = TransactionSplitActions(),
+    val unsplit: (FinanceTransaction) -> Unit = {},
 )
 
 data class TransferActions(
@@ -292,6 +293,7 @@ fun PersonalFinanceApp(
                                         },
                                         delete = actions.transactions.delete,
                                         split = actions.transactions.split.begin,
+                                        unsplit = actions.transactions.unsplit,
                                         openRelated = { selectedTransactionDetailsId = it.id },
                                     ),
                             )

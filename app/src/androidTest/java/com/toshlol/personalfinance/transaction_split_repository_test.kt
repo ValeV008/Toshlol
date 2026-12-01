@@ -19,6 +19,7 @@ import com.toshlol.personalfinance.data.CategoryDraft
 import com.toshlol.personalfinance.data.FinanceBackup
 import com.toshlol.personalfinance.data.FinanceBackupCodec
 import com.toshlol.personalfinance.data.FinanceTransaction
+import com.toshlol.personalfinance.data.MonthlyOverview
 import com.toshlol.personalfinance.data.RecurringBudgetDraft
 import com.toshlol.personalfinance.data.RoomAccountRepository
 import com.toshlol.personalfinance.data.RoomBackupExporter
@@ -30,6 +31,8 @@ import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import com.toshlol.personalfinance.data.TransactionSplitDraft
 import com.toshlol.personalfinance.data.TransactionSplitPartDraft
+import com.toshlol.personalfinance.data.TransactionUnsplitContext
+import com.toshlol.personalfinance.data.TransactionUnsplitDraft
 import com.toshlol.personalfinance.data.projectMonthlyOverview
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
@@ -177,9 +180,53 @@ class TransactionSplitRepositoryTest {
                 } catch (_: IllegalArgumentException) {
                     assertEquals(splitSnapshot, exportSnapshot(database))
                 }
+                verifyUnsplitRollback(database, fixtures.transactions, part, splitSnapshot)
             } finally {
                 database.close()
             }
+        }
+
+    private suspend fun verifyUnsplitRollback(
+        database: AppDatabase,
+        repository: RoomTransactionRepository,
+        part: FinanceTransaction,
+        baseline: FinanceBackup,
+    ): Unit =
+        kotlinx.coroutines.coroutineScope {
+            val draft: TransactionUnsplitDraft = createUnsplitDraft(part, repository.loadRelatedParts(part.id))
+            val invalidDrafts: List<TransactionUnsplitDraft> =
+                listOf(
+                    draft.copy(categoryId = "missing-category"),
+                    draft.copy(tagIds = setOf("missing-tag")),
+                    draft.copy(expectedPartVersions = draft.expectedPartVersions - part.id),
+                    draft.copy(expectedContext = draft.expectedContext.copy(direction = TransactionDirection.INCOME)),
+                )
+            invalidDrafts.forEach { invalid ->
+                try {
+                    repository.unsplit(invalid)
+                    fail("Invalid Unsplit committed")
+                } catch (_: IllegalArgumentException) {
+                    assertEquals(baseline, exportSnapshot(database))
+                }
+            }
+            val failing: RoomTransactionRepository =
+                RoomTransactionRepository(database, beforeSplitCommit = { throw IOException("Injected Unsplit failure") })
+            try {
+                failing.unsplit(draft)
+                fail("Unsplit committed after a storage failure")
+            } catch (_: IOException) {
+                assertEquals(baseline, exportSnapshot(database))
+            }
+            val enteredCommit: CompletableDeferred<Unit> = CompletableDeferred()
+            val cancellable: RoomTransactionRepository =
+                RoomTransactionRepository(database, beforeSplitCommit = {
+                    enteredCommit.complete(Unit)
+                    awaitCancellation()
+                })
+            val operation: kotlinx.coroutines.Job = launch { cancellable.unsplit(draft) }
+            enteredCommit.await()
+            operation.cancelAndJoin()
+            assertEquals(baseline, exportSnapshot(database))
         }
 
     @Test
@@ -827,6 +874,45 @@ class TransactionSplitRepositoryTest {
         }
 
     @Test
+    fun recombineEditedPartsIntoOneOrdinaryTransaction(): Unit =
+        runTest {
+            withSplitBackupFixture { fixture ->
+                val repository: RoomTransactionRepository = RoomTransactionRepository(fixture.remote)
+                val first: FinanceTransaction = repository.loadTransactions().first { it.note == "First" }
+                val fixtures: FinanceTestFixtures = FinanceTestFixtures(fixture.remote)
+                fixtures.accounts.saveAccount(first.accountId, first.accountName, openingBalanceMinor = 0, openingBalanceDate = first.date)
+                repository.editSplitPart(toEditDraft(first).copy(amountMinor = 4500), first.updatedAt)
+                val related: List<FinanceTransaction> = repository.loadRelatedParts(first.id)
+                val opened: FinanceTransaction = related.first { it.note == "Second" }
+                val draft: TransactionUnsplitDraft = createUnsplitDraft(opened, related).copy(note = "Final note")
+                val result: FinanceTransaction = repository.unsplit(draft).single()
+                assertEquals(opened.id, result.id)
+                assertEquals(opened.createdAt, result.createdAt)
+                assertTrue(result.updatedAt > related.maxOf(FinanceTransaction::updatedAt))
+                assertEquals(6500L, result.amountMinor)
+                assertEquals(opened.direction, result.direction)
+                assertEquals(opened.accountId, result.accountId)
+                assertEquals(opened.date, result.date)
+                assertEquals("Final note", result.note)
+                assertNull(result.splitGroupId)
+                assertEquals(emptyList<FinanceTransaction>(), repository.loadRelatedParts(opened.id))
+                assertEquals(listOf(result), RoomTransactionRepository(fixture.remote).loadTransactions())
+                val accounts: List<Account> = fixtures.accounts.loadSetup().accounts
+                assertEquals(-6500L, accounts.single().balanceMinor)
+                val month: YearMonth = YearMonth.from(LocalDate.ofEpochDay(result.date))
+                val overview: MonthlyOverview =
+                    projectMonthlyOverview(month, accounts, listOf(result), emptyList(), setOf(result.accountId))
+                assertEquals(6500L, overview.expenseMinor)
+                try {
+                    repository.unsplit(draft)
+                    fail("Unsplit replay committed")
+                } catch (_: IllegalArgumentException) {
+                    assertEquals(listOf(result), repository.loadTransactions())
+                }
+            }
+        }
+
+    @Test
     fun reconcileSplitTransitionsWithoutViolatingMergePolicy(): Unit =
         runTest {
             withSplitBackupFixture { fixture ->
@@ -865,8 +951,181 @@ class TransactionSplitRepositoryTest {
                 assertEquals(2000L, restored.amountMinor)
                 assertEquals(newDate, restored.date)
                 assertNull(restored.splitGroupId)
+                verifyUnsplitBackupTransitions(fixture, edited)
             }
         }
+
+    private suspend fun verifyUnsplitBackupTransitions(
+        fixture: SplitBackupFixture,
+        edited: FinanceBackup,
+    ): Unit {
+        val database: AppDatabase = fixture.remote
+        val repository: RoomTransactionRepository = RoomTransactionRepository(database)
+        assertTrue(importBackup(database, edited, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+        val parts: List<FinanceTransaction> = repository.loadTransactions()
+        val originalId: String =
+            fixture.ordinary.transactions
+                .single()
+                .id
+        val draft: TransactionUnsplitDraft = createUnsplitDraft(parts.first { it.id == originalId }, parts).copy(note = "Recombined")
+        val result: FinanceTransaction = repository.unsplit(draft).single()
+        val recombined: FinanceBackup = exportSnapshot(database)
+        assertEquals(6500L, result.amountMinor)
+        assertEquals("Recombined", result.note)
+        assertTrue(importBackup(database, edited) is BackupImportOutcome.Failure)
+        assertEquals(recombined, exportSnapshot(database))
+        assertTrue(importBackup(database, edited, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+        assertTrue(importBackup(database, recombined) is BackupImportOutcome.Failure)
+        assertEquals(edited, exportSnapshot(database))
+        assertTrue(importBackup(database, recombined, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+        repeat(2) { assertTrue(importBackup(database, recombined) is BackupImportOutcome.Success) }
+        assertEquals(recombined, exportSnapshot(database))
+        assertEquals(listOf(result), RoomTransactionRepository(database).loadTransactions())
+        assertTrue(importBackup(database, fixture.ordinary, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+        assertTrue(importBackup(database, recombined) is BackupImportOutcome.Success)
+        assertEquals(listOf(result), repository.loadTransactions())
+    }
+
+    @Test
+    fun rejectCompetingAllocationsAfterResplittingRecombinedTransaction(): Unit =
+        runTest {
+            withSplitBackupFixture { fixture ->
+                val database: AppDatabase = fixture.remote
+                val repository: RoomTransactionRepository = RoomTransactionRepository(database)
+                val parts: List<FinanceTransaction> = repository.loadTransactions()
+                val opened: FinanceTransaction = parts.first { it.note == "Second" }
+                val result: FinanceTransaction = repository.unsplit(createUnsplitDraft(opened, parts)).single()
+                repository.createSplit(createDraft(result))
+                val resplit: FinanceBackup = exportSnapshot(database)
+                assertTrue(importBackup(database, fixture.ordinary, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                repository.createSplit(createDraft(repository.loadTransactions().single()))
+                val competing: FinanceBackup = exportSnapshot(database)
+                val legacyResplit: FinanceBackup = emulateLegacyReallocation(resplit, result.id)
+                listOf(resplit, legacyResplit).forEach { snapshot ->
+                    assertTrue(importBackup(database, competing, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                    assertTrue(importBackup(database, snapshot) is BackupImportOutcome.Failure)
+                    assertEquals(competing, exportSnapshot(database))
+                    assertTrue(importBackup(database, snapshot, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                    assertTrue(importBackup(database, competing) is BackupImportOutcome.Failure)
+                    assertTrue(importBackup(database, snapshot) is BackupImportOutcome.Success)
+                    assertEquals(snapshot, exportSnapshot(database))
+                    assertEquals(6000L, repository.loadTransactions().sumOf(FinanceTransaction::amountMinor))
+                }
+            }
+        }
+
+    @Test
+    fun rejectAmbiguousLegacyReallocationsOfDifferentSurvivors(): Unit =
+        runTest {
+            withSplitBackupFixture { fixture ->
+                val database: AppDatabase = fixture.remote
+                val repository: RoomTransactionRepository = RoomTransactionRepository(database)
+                assertTrue(importBackup(database, fixture.ordinary, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                val original: FinanceTransaction = repository.loadTransactions().single()
+                repository.createSplit(
+                    TransactionSplitDraft(
+                        original.id,
+                        original.updatedAt,
+                        listOf(TransactionSplitPartDraft(3000), TransactionSplitPartDraft(2000), TransactionSplitPartDraft(1000)),
+                    ),
+                )
+                val shared: FinanceBackup = exportSnapshot(database)
+                val branches: List<FinanceBackup> =
+                    listOf(1000L, 2000L).map { amount ->
+                        createLegacyBranch(database, repository, shared, amount)
+                    }
+                branches.forEach { local ->
+                    val competing: FinanceBackup = branches.first { it != local }
+                    assertTrue(importBackup(database, local, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                    assertTrue(importBackup(database, local) is BackupImportOutcome.Success)
+                    assertTrue(importBackup(database, competing) is BackupImportOutcome.Failure)
+                    assertEquals(local, exportSnapshot(database))
+                }
+                verifyUnrelatedAllocationsMerge(database, repository)
+                verifyNewSplitPaymentsMerge(database, repository, branches.last())
+            }
+        }
+
+    private suspend fun verifyUnrelatedAllocationsMerge(
+        database: AppDatabase,
+        repository: RoomTransactionRepository,
+    ): Unit {
+        val part: FinanceTransaction = repository.loadTransactions().first()
+        val additions: List<String> = listOf("Different payment", "Another payment")
+        additions.forEach { note ->
+            repository.save(
+                TransactionDraft(accountId = part.accountId, amountMinor = 6000, direction = part.direction, date = part.date, note = note),
+            )
+        }
+        val shared: FinanceBackup = exportSnapshot(database)
+        val independent: List<FinanceBackup> =
+            additions.map { note ->
+                assertTrue(importBackup(database, shared, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                repository.createSplit(createDraft(repository.loadTransactions().first { it.note == note }))
+                exportSnapshot(database)
+            }
+        assertTrue(importBackup(database, independent.first()) is BackupImportOutcome.Success)
+        assertEquals(14000L, repository.loadTransactions().sumOf(FinanceTransaction::amountMinor))
+    }
+
+    private suspend fun verifyNewSplitPaymentsMerge(
+        database: AppDatabase,
+        repository: RoomTransactionRepository,
+        shared: FinanceBackup,
+    ): Unit {
+        val nextTime: Long = shared.transactions.maxOf { it.updatedAt } + 1000
+        val laterRepository: RoomTransactionRepository = RoomTransactionRepository(database, currentTime = { nextTime })
+        val independent: List<FinanceBackup> =
+            listOf("New payment A", "New payment B").map { note ->
+                assertTrue(importBackup(database, shared, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                val part: FinanceTransaction = repository.loadTransactions().first()
+                val transaction: FinanceTransaction =
+                    laterRepository
+                        .save(
+                            TransactionDraft(
+                                accountId = part.accountId,
+                                amountMinor = 6000,
+                                direction = part.direction,
+                                date = part.date,
+                                note = note,
+                            ),
+                        ).first { it.note == note }
+                laterRepository.createSplit(createDraft(transaction))
+                exportSnapshot(database)
+            }
+        assertTrue(importBackup(database, independent.first()) is BackupImportOutcome.Success)
+        assertEquals(14000L, repository.loadTransactions().sumOf(FinanceTransaction::amountMinor))
+    }
+
+    private suspend fun createLegacyBranch(
+        database: AppDatabase,
+        repository: RoomTransactionRepository,
+        shared: FinanceBackup,
+        keptAmount: Long,
+    ): FinanceBackup {
+        assertTrue(importBackup(database, shared, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+        repository.loadTransactions().filter { it.amountMinor != keptAmount }.forEach { repository.deleteSplitPart(it.id, it.updatedAt) }
+        val survivor: FinanceTransaction = repository.loadTransactions().single()
+        repository.createSplit(
+            TransactionSplitDraft(
+                survivor.id,
+                survivor.updatedAt,
+                listOf(TransactionSplitPartDraft(500), TransactionSplitPartDraft(keptAmount - 500)),
+            ),
+        )
+        return emulateLegacyReallocation(exportSnapshot(database), survivor.id)
+    }
+
+    private fun emulateLegacyReallocation(
+        snapshot: FinanceBackup,
+        successorId: String,
+    ): FinanceBackup =
+        snapshot.copy(
+            transactionSplits =
+                snapshot.transactionSplits.map { group ->
+                    if (group.memberIds.isEmpty()) group else group.copy(originalTransactionId = successorId)
+                },
+        )
 
     private suspend fun expectRejectedEdit(
         repository: RoomTransactionRepository,
@@ -921,6 +1180,17 @@ class TransactionSplitRepositoryTest {
             remote.close()
         }
     }
+
+    private fun createUnsplitDraft(
+        opened: FinanceTransaction,
+        parts: List<FinanceTransaction>,
+    ): TransactionUnsplitDraft =
+        TransactionUnsplitDraft(
+            opened.id,
+            requireNotNull(opened.splitGroupId),
+            parts.associate { it.id to it.updatedAt },
+            TransactionUnsplitContext(opened.accountId, opened.date, opened.direction, parts.sumOf(FinanceTransaction::amountMinor)),
+        )
 
     private fun createDraft(original: FinanceTransaction): TransactionSplitDraft =
         TransactionSplitDraft(

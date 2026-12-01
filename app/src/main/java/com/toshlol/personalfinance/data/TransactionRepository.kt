@@ -42,6 +42,8 @@ interface TransactionRepository {
 
     suspend fun loadRelatedParts(id: String): List<FinanceTransaction>
 
+    suspend fun unsplit(draft: TransactionUnsplitDraft): List<FinanceTransaction>
+
     suspend fun editSplitPart(
         draft: TransactionDraft,
         expectedUpdatedAt: Long,
@@ -244,6 +246,64 @@ class RoomTransactionRepository(
         return transactions.filter { it.splitGroupId == groupId }
     }
 
+    override suspend fun unsplit(draft: TransactionUnsplitDraft): List<FinanceTransaction> =
+        executeStorageOperation {
+            database.withTransaction {
+                val transactions: List<TransactionEntity> = database.transactionDao().loadAll()
+                val opened: TransactionEntity =
+                    transactions.firstOrNull { it.id == draft.partId } ?: throw StaleTransactionSplitException()
+                val lineage: BackupTransactionSplit =
+                    loadLineage(opened)?.takeIf { it.id == draft.expectedGroupId && it.memberIds.size >= 2 }
+                        ?: throw StaleTransactionSplitException()
+                val parts: List<TransactionEntity> = transactions.filter { it.id in lineage.memberIds }
+                val total: Long = sumSplitAmounts(parts, TransactionEntity::amountMinor)
+                val context: TransactionUnsplitContext =
+                    TransactionUnsplitContext(opened.accountId, opened.date, TransactionDirection.valueOf(opened.direction), total)
+                if (parts.associate { it.id to it.updatedAt } != draft.expectedPartVersions || context != draft.expectedContext) {
+                    throw StaleTransactionSplitException()
+                }
+                requireActiveSource(opened)
+                commitUnsplit(draft, opened, parts, lineage)
+                beforeSplitCommit()
+                loadInsideTransaction()
+            }
+        }
+
+    private suspend fun commitUnsplit(
+        draft: TransactionUnsplitDraft,
+        opened: TransactionEntity,
+        parts: List<TransactionEntity>,
+        lineage: BackupTransactionSplit,
+    ) {
+        val context: TransactionUnsplitContext = draft.expectedContext
+        val replacement: TransactionDraft =
+            TransactionDraft(
+                opened.id,
+                context.accountId,
+                context.amountMinor,
+                context.direction,
+                context.date,
+                draft.note,
+                draft.categoryId,
+                draft.tagIds,
+            )
+        val tagIds: Set<String> = loadCompatibleTags(replacement, existing = null)
+        require(tagIds == draft.tagIds) { "Choose Tags that match the selected Category." }
+        val timestamp: Long = nextTimestamp(maxOf(lineage.updatedAt, parts.maxOf(TransactionEntity::updatedAt)))
+        saveWithTags(
+            opened.copy(
+                amountMinor = context.amountMinor,
+                categoryId = draft.categoryId,
+                note = draft.note?.trim()?.takeIf(String::isNotEmpty),
+                updatedAt = timestamp,
+            ),
+            tagIds,
+        )
+        (lineage.memberIds - opened.id).forEach { database.transactionDao().delete(it) }
+        // Keep the sole member's lineage so a Backup cannot silently restore the consumed parts.
+        database.transactionSplitDao().save(lineage.copy(memberIds = listOf(opened.id), updatedAt = timestamp).toEntity())
+    }
+
     override suspend fun createSplit(draft: TransactionSplitDraft): List<FinanceTransaction> =
         executeStorageOperation {
             database.withTransaction {
@@ -259,7 +319,7 @@ class RoomTransactionRepository(
                 require(original.updatedAt == draft.expectedUpdatedAt) { "Transaction changed. Reopen it before splitting." }
                 require(draft.parts.size >= 2) { "Add at least two positive parts." }
                 require(draft.parts.all { (it.amountMinor ?: 0) > 0 }) { "Enter a positive amount for every part." }
-                val total: Long = draft.parts.fold(0L) { sum, part -> Math.addExact(sum, requireNotNull(part.amountMinor)) }
+                val total: Long = sumSplitAmounts(draft.parts) { requireNotNull(it.amountMinor) }
                 require(total == original.amountMinor) { "Parts must total the original amount exactly." }
                 val groupId: String = nextIdentifier()
                 val timestamp: Long = nextTimestamp(original.updatedAt)
@@ -269,8 +329,10 @@ class RoomTransactionRepository(
                         previousLineage.copy(memberIds = emptyList(), updatedAt = nextTimestamp(previousLineage.updatedAt)).toEntity(),
                     )
                 }
+                // The next allocation represents the same payment even if a different member now carries its amount.
+                val originalId: String = previousLineage?.originalTransactionId ?: original.id
                 database.transactionSplitDao().save(
-                    BackupTransactionSplit(groupId, original.id, original.direction, members, timestamp, timestamp).toEntity(),
+                    BackupTransactionSplit(groupId, originalId, original.direction, members, timestamp, timestamp).toEntity(),
                 )
                 database.transactionDao().loadAll().filter { it.id in members }.forEach { part ->
                     database.transactionDao().save(part.copy(splitGroupId = groupId))

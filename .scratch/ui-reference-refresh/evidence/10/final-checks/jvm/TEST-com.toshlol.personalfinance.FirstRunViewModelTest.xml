@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.toshlol.personalfinance.FirstRunViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T13:45:52.095Z" hostname="PC" time="0.151">
+  <properties/>
+  <testcase name="storage failure preserves form and allows retry" classname="com.toshlol.personalfinance.FirstRunViewModelTest" time="0.061"/>
+  <testcase name="load failure offers retry without exposing setup" classname="com.toshlol.personalfinance.FirstRunViewModelTest" time="0.042"/>
+  <testcase name="setup stays unavailable until saved data has loaded" classname="com.toshlol.personalfinance.FirstRunViewModelTest" time="0.006"/>
+  <testcase name="saving blocks duplicate submissions and edits then shows persisted overview" classname="com.toshlol.personalfinance.FirstRunViewModelTest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,56 @@
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitMutationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.TransactionSplitMutationTest:
+INSTRUMENTATION_STATUS: test=unsplitDraftCommitsOnlyOnSave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitMutationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.showInContainer(FinanceUiDriver.kt:206)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:181)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.exerciseUnsplitJourney(transaction_split_mutation_test.kt:133)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.unsplitDraftCommitsOnlyOnSave(transaction_split_mutation_test.kt:78)
+
+INSTRUMENTATION_STATUS: stream=
+Error in unsplitDraftCommitsOnlyOnSave(com.toshlol.personalfinance.TransactionSplitMutationTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.showInContainer(FinanceUiDriver.kt:206)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:181)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.exerciseUnsplitJourney(transaction_split_mutation_test.kt:133)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.unsplitDraftCommitsOnlyOnSave(transaction_split_mutation_test.kt:78)
+
+INSTRUMENTATION_STATUS: test=unsplitDraftCommitsOnlyOnSave
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 56.383
+There was 1 failure:
+1) unsplitDraftCommitsOnlyOnSave(com.toshlol.personalfinance.TransactionSplitMutationTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.showInContainer(FinanceUiDriver.kt:206)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:181)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.exerciseUnsplitJourney(transaction_split_mutation_test.kt:133)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.unsplitDraftCommitsOnlyOnSave(transaction_split_mutation_test.kt:78)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

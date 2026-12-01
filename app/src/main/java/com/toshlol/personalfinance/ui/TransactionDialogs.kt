@@ -157,6 +157,8 @@ private fun TransactionEntryDialog(
     val accent: Color = if (state.direction == TransactionDirection.EXPENSE) Color(0xFFB72F50) else Color(0xFF23824F)
     val surfaceColor: Color = Color(0xFFFFFCFA)
     val isSplitPart: Boolean = state.editingSplitPart != null
+    val isUnsplit: Boolean = state.unsplitDraft != null
+    val usesReferenceRows: Boolean = isSplitPart || isUnsplit
     BackHandler(
         state.isFormVisible && state.transactionPicker == null && !state.isNoteEditorVisible && !state.isDiscardConfirmationVisible,
     ) {
@@ -172,15 +174,17 @@ private fun TransactionEntryDialog(
                 ) {
                     TextButton(
                         onClick = actions.close,
+                        enabled = !state.isSaving,
                         modifier = Modifier.testTag("transaction-cancel").semantics { contentDescription = "Cancel" },
-                    ) { Text(if (isSplitPart) "×" else "‹", color = accent, fontSize = 28.sp) }
+                    ) { Text(if (usesReferenceRows) "×" else "‹", color = accent, fontSize = 28.sp) }
                     val directionName: String =
                         state.direction.name
                             .lowercase()
                             .replaceFirstChar(Char::uppercase)
                     Text(
                         when {
-                            state.editingSplitPart != null -> "Edit ${directionName.lowercase()} part"
+                            isUnsplit -> "Unsplit ${directionName.lowercase()}"
+                            isSplitPart -> "Edit ${directionName.lowercase()} part"
                             state.editingId != null -> "Edit $directionName"
                             else -> "New $directionName"
                         },
@@ -196,18 +200,19 @@ private fun TransactionEntryDialog(
                         Text("✓", color = accent, fontSize = 25.sp)
                     }
                 }
-                if (isSplitPart && state.splitEditErrorField == null) ShowTransactionValidationError(state.error)
+                if (usesReferenceRows && state.splitEditErrorField == null) ShowTransactionValidationError(state.error)
                 Column(
                     Modifier
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = if (isSplitPart) 0.dp else 18.dp, vertical = 12.dp),
+                        .padding(horizontal = if (usesReferenceRows) 0.dp else 18.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    if (isSplitPart) {
+                    if (usesReferenceRows) {
                         if (LocalDensity.current.fontScale < 1.2f) Spacer(Modifier.height(84.dp))
-                        ShowPartEditorAmount(state, accent) { actions.openPicker("Amount") }
+                        val onAmountClick: (() -> Unit)? = if (isSplitPart && !state.isSaving) ({ actions.openPicker("Amount") }) else null
+                        ShowReferenceEditorAmount(state, accent, onAmountClick)
                         if (state.splitEditErrorField == SplitEditField.AMOUNT) ShowTransactionValidationError(state.error)
                     } else {
                         Text(
@@ -247,13 +252,14 @@ private fun TransactionEntryDialog(
                     ShowTransactionFields(state, accent, actions.openPicker)
                     TextButton(
                         onClick = { actions.openPicker("Note") },
-                        modifier = Modifier.testTag("transaction-open-note").padding(horizontal = if (isSplitPart) 18.dp else 0.dp),
+                        enabled = !state.isSaving,
+                        modifier = Modifier.testTag("transaction-open-note").padding(horizontal = if (usesReferenceRows) 18.dp else 0.dp),
                     ) {
                         Text("Aa  ${state.note.ifBlank { "Add a note" }}", color = Color(0xFF696A6E))
                     }
-                    if (!isSplitPart) ShowTransactionValidationError(state.error)
+                    if (!usesReferenceRows) ShowTransactionValidationError(state.error)
                 }
-                if (!isSplitPart) AmountKeypad(state.amount, state.currency, actions.amountChanged)
+                if (!usesReferenceRows) AmountKeypad(state.amount, state.currency, actions.amountChanged)
             }
         }
         when (val picker: String? = state.transactionPicker) {
@@ -296,16 +302,16 @@ private fun TransactionEntryDialog(
 }
 
 @Composable
-private fun ShowPartEditorAmount(
+private fun ShowReferenceEditorAmount(
     state: TransactionsUiState,
     accent: Color,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
 ) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = "Amount" }
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .semantics(mergeDescendants = true) { contentDescription = "Amount" }
             .testTag("transaction-amount")
             .padding(horizontal = 18.dp, vertical = 32.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
@@ -349,14 +355,16 @@ private fun ShowTransactionFields(
     accent: Color,
     openPicker: (String) -> Unit,
 ) {
-    val splitDirection: TransactionDirection? = state.direction.takeIf { state.editingSplitPart != null }
+    val isUnsplit: Boolean = state.unsplitDraft != null
+    val referenceDirection: TransactionDirection? = state.direction.takeIf { state.editingSplitPart != null || isUnsplit }
     val category: String = state.categories.firstOrNull { it.id == state.categoryId }?.name ?: "None"
     val tags: String =
         state.tags
             .filter { it.id in state.tagIds }
             .joinToString { it.name }
             .ifEmpty { "None" }
-    val account: String = state.accounts.firstOrNull { it.id == state.transactionAccountId }?.name ?: "Choose an Account"
+    val accountId: String? = state.unsplitDraft?.expectedContext?.accountId ?: state.transactionAccountId
+    val account: String = state.accounts.firstOrNull { it.id == accountId }?.name ?: "Choose an Account"
     val fields: List<Pair<TransactionField, String>> =
         listOf(
             TransactionField.Category to category,
@@ -366,12 +374,14 @@ private fun ShowTransactionFields(
         )
     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
         fields.forEach { (field, value) ->
-            TransactionFieldRow(field, value, accent, splitDirection) { openPicker(field.name) }
-            if (splitDirection != null && field.errorField != null && field.errorField == state.splitEditErrorField) {
+            val canOpen: Boolean = !state.isSaving && (!isUnsplit || field.canEditInUnsplit)
+            val onClick: (() -> Unit)? = if (canOpen) ({ openPicker(field.name) }) else null
+            TransactionFieldRow(field, value, accent, referenceDirection, onClick)
+            if (referenceDirection != null && field.errorField != null && field.errorField == state.splitEditErrorField) {
                 ShowTransactionValidationError(state.error)
             }
         }
-        if (splitDirection != null) {
+        if (state.editingSplitPart != null) {
             Text(
                 "Account and date changes apply to all parts of this split.",
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
@@ -399,9 +409,10 @@ private enum class TransactionField(
     val expenseColor: Color,
     val incomeColor: Color,
     val errorField: SplitEditField? = null,
+    val canEditInUnsplit: Boolean = false,
 ) {
-    Category(R.drawable.ic_transaction_category, Color(0xFFAA514D), Color(0xFF487B56)),
-    Tags(R.drawable.ic_transaction_tag, Color(0xFFA53E49), Color(0xFF36734C)),
+    Category(R.drawable.ic_transaction_category, Color(0xFFAA514D), Color(0xFF487B56), canEditInUnsplit = true),
+    Tags(R.drawable.ic_transaction_tag, Color(0xFFA53E49), Color(0xFF36734C), canEditInUnsplit = true),
     Account(R.drawable.ic_transaction_account, Color(0xFF9C2E50), Color(0xFF246542), SplitEditField.ACCOUNT),
     Date(R.drawable.ic_transaction_date, Color(0xFF851945), Color(0xFF195538), SplitEditField.DATE),
 }
@@ -411,27 +422,27 @@ private fun TransactionFieldRow(
     field: TransactionField,
     value: String,
     accent: Color,
-    splitDirection: TransactionDirection?,
-    onClick: () -> Unit,
+    referenceDirection: TransactionDirection?,
+    onClick: (() -> Unit)?,
 ) {
     val background: Color =
-        when (splitDirection) {
+        when (referenceDirection) {
             TransactionDirection.EXPENSE -> field.expenseColor
             TransactionDirection.INCOME -> field.incomeColor
             null -> Color(0xFFFFFCFA)
         }
-    val isSplitPart: Boolean = splitDirection != null
+    val usesColoredRows: Boolean = referenceDirection != null
     Row(
         Modifier
             .fillMaxWidth()
             .background(
                 background,
-            ).clickable(onClick = onClick)
+            ).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .heightIn(min = 58.dp)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (isSplitPart) {
+        if (usesColoredRows) {
             Icon(painterResource(field.icon), contentDescription = null, modifier = Modifier.padding(end = 16.dp), tint = Color.White)
         } else {
             Text("•", color = accent, modifier = Modifier.width(28.dp), style = MaterialTheme.typography.titleLarge)
@@ -439,13 +450,13 @@ private fun TransactionFieldRow(
         Text(
             field.name,
             Modifier.weight(1f),
-            color = if (isSplitPart) Color.White else Color(0xFF44454A),
+            color = if (usesColoredRows) Color.White else Color(0xFF44454A),
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
             value,
-            modifier = if (isSplitPart) Modifier.weight(1f, fill = false) else Modifier,
-            color = if (isSplitPart) Color.White else Color(0xFF77787C),
+            modifier = if (usesColoredRows) Modifier.weight(1f, fill = false) else Modifier,
+            color = if (usesColoredRows) Color.White else Color(0xFF77787C),
             style = MaterialTheme.typography.bodyMedium,
         )
     }

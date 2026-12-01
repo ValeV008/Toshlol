@@ -3,13 +3,16 @@
 package com.toshlol.personalfinance
 
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
@@ -31,6 +34,7 @@ import com.toshlol.personalfinance.data.AppPreferences
 import com.toshlol.personalfinance.data.CategoryDraft
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.RecurringBudgetDraft
+import com.toshlol.personalfinance.data.RecurringBudgetProgress
 import com.toshlol.personalfinance.data.RoomRecurringBudgetRepository
 import com.toshlol.personalfinance.data.RoomTransactionRepository
 import com.toshlol.personalfinance.data.TagDraft
@@ -62,7 +66,7 @@ class TransactionSplitMutationTest {
         RuleChain
             .outerRule(
                 TestRule { base, description ->
-                    if (description.methodName == "showMutationControlsAtLargeFont") {
+                    if (description.methodName in setOf("showMutationControlsAtLargeFont", "showUnsplitDraftAtLargeFont")) {
                         LargeSplitFontRule().apply(base, description)
                     } else {
                         base
@@ -72,6 +76,167 @@ class TransactionSplitMutationTest {
             .around(seed)
             .around(composeRule)
             .around(UiFailureArtifactsRule(composeRule))
+
+    @Test
+    fun unsplitDraftCommitsOnlyOnSave(): Unit = exerciseUnsplitJourney("")
+
+    @Test
+    fun showUnsplitDraftAtLargeFont(): Unit {
+        awaitLargeSplitFont(composeRule)
+        exerciseUnsplitJourney("-large-font")
+    }
+
+    private fun exerciseUnsplitJourney(suffix: String): Unit {
+        openFirstPart()
+        val before: List<FinanceTransaction> = loadTransactions()
+        val opened: FinanceTransaction = before.first { it.note == "First part" }
+        assertUnsplitAction("expense")
+        captureUnsplit("unsplit-entry$suffix")
+        composeRule.onNodeWithTag("transaction-unsplit").performClick()
+        checkUnsplitDraft("expense")
+        verifyAccountAfterRecreation()
+        selectUnsplitMetadata(suffix)
+        discardUnsplitDraft(before, suffix)
+        commitUnsplitDraft(opened, suffix)
+        verifyRecombinedExpenseProjections()
+        verifyStaleUnsplitDraft(suffix)
+    }
+
+    private fun discardUnsplitDraft(
+        before: List<FinanceTransaction>,
+        suffix: String,
+    ): Unit {
+        assertEquals(before, loadTransactions())
+        composeRule.onNodeWithTag("transaction-cancel").performClick()
+        ui.clickText("Keep editing")
+        ui.showText("Dining", "transaction-form")
+        composeRule.onNodeWithTag("transaction-cancel").performClick()
+        ui.showText("Discard changes?")
+        val dialog: SemanticsNodeInteraction =
+            composeRule.onNode(isDialog() and hasAnyDescendant(hasText("Discard changes?")), useUnmergedTree = true)
+        saveTestScreenshot(
+            TestScreenshotEvidence("ui-reference-refresh-10", "unsplit-discard$suffix.png", dialog.captureToImage().asAndroidBitmap()),
+        )
+        ui.clickText("Discard")
+        assertEquals(before, loadTransactions())
+    }
+
+    private fun commitUnsplitDraft(
+        opened: FinanceTransaction,
+        suffix: String,
+    ): Unit {
+        composeRule.onNodeWithTag("transaction-unsplit").performScrollTo().performClick()
+        checkUnsplitDraft("expense")
+        selectUnsplitMetadata(suffix)
+        saveTransactionEditor()
+        val result: FinanceTransaction = loadTransactions().single()
+        assertEquals(opened.id, result.id)
+        assertEquals(6000L, result.amountMinor)
+        assertEquals(opened.accountId, result.accountId)
+        assertEquals(opened.date, result.date)
+        assertNull(result.splitGroupId)
+        composeRule.onNodeWithTag("transaction-detail-amount").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("transaction-detail-amount").assertTextContains("EUR 60.00")
+        captureUnsplit("unsplit-result-amount$suffix")
+        composeRule.onNodeWithTag("transaction-detail-Category").performScrollTo().assertTextContains("Dining")
+        composeRule.onNodeWithTag("transaction-detail-Tags").performScrollTo().assertTextContains("Lunch")
+        composeRule.onNodeWithTag("transaction-detail-Note").performScrollTo().assertTextContains("Recombined lunch")
+        composeRule.onAllNodesWithTag("transaction-unsplit").assertCountEquals(0)
+        composeRule.onNodeWithTag("transaction-split").performScrollTo().assertIsDisplayed()
+        captureUnsplit("unsplit-result$suffix")
+    }
+
+    private fun verifyRecombinedExpenseProjections(): Unit {
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onAllNodesWithContentDescription("Transaction split part", useUnmergedTree = true).assertCountEquals(0)
+        composeRule.onNodeWithTag("ledger-day-subtotal-${seed.date}").assertTextContains("EUR 60.00")
+        composeRule.onNodeWithTag("ledger-filter-Tag").performScrollTo().performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-Lunch").performClick()
+        composeRule.onNodeWithTag("ledger-day-subtotal-${seed.date}").assertTextContains("EUR 60.00")
+        composeRule.onNodeWithTag("ledger-filter-Tag").performScrollTo().performClick()
+        composeRule.onNodeWithTag("ledger-filter-option-Tag-all").performClick()
+        composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
+        composeRule.onNodeWithTag("ledger-category-dining").assertTextContains("EUR 60.00")
+        openArea("Budgets")
+        ui.showText("Work lunches", "budgets-screen")
+        val spending: RoomRecurringBudgetRepository =
+            RoomRecurringBudgetRepository(AppDatabase.getInstance(ApplicationProvider.getApplicationContext()))
+        val budget: RecurringBudgetProgress = runBlocking { spending.load(seed.month) }.first { it.name == "Work lunches" }
+        assertEquals(6000L, budget.totals.spentMinor)
+        composeRule.onNodeWithTag("budget-card-${budget.id}").assertTextContains("Spent  EUR 60.00")
+    }
+
+    private fun assertUnsplitAction(direction: String): Unit {
+        ui.showText("${direction.replaceFirstChar(Char::uppercase)} details")
+        composeRule.onAllNodesWithTag("transaction-split").assertCountEquals(0)
+        composeRule.onNodeWithTag("transaction-unsplit").performScrollTo().assertIsDisplayed()
+    }
+
+    private fun checkUnsplitDraft(
+        direction: String,
+        amount: String = "60.00",
+    ): Unit {
+        ui.showText("Unsplit $direction", "transaction-form")
+        composeRule.onNodeWithTag("transaction-amount").assertHasNoClickAction()
+        composeRule.onNodeWithTag("transaction-amount").assertTextContains(amount)
+        ui.showText("Account", "transaction-form").assertHasNoClickAction()
+        ui.showText("Date", "transaction-form").assertHasNoClickAction()
+        ui.showText("Add a note", "transaction-form", substring = true)
+        composeRule.onAllNodesWithTag("transaction-direction-INCOME").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("transaction-direction-EXPENSE").assertCountEquals(0)
+    }
+
+    private fun verifyAccountAfterRecreation(): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        runBlocking {
+            val accounts: List<Account> = FinanceTestFixtures(AppDatabase.getInstance(context)).accounts.loadSetup().accounts
+            AppPreferences(context).saveLastTransactionAccountId(accounts.first { it.name == "Savings" }.id)
+        }
+        composeRule.activityRule.scenario.recreate()
+        ui.showText("Unsplit expense", "transaction-form")
+        ui.showText("Cash", "transaction-form")
+    }
+
+    private fun selectUnsplitMetadata(suffix: String): Unit {
+        ui.clickText("Category", "transaction-form")
+        ui.clickText("Dining", "transaction-category-picker")
+        ui.clickText("Tags", "transaction-form")
+        ui.clickText("Lunch", "transaction-tags-picker")
+        ui.clickText("Done", "transaction-tags-picker")
+        composeRule.onNodeWithTag("transaction-open-note").performScrollTo().performClick()
+        ui.enterText("Note (optional)", "Recombined lunch")
+        ui.clickText("Done")
+        captureUnsplit("unsplit-final-metadata$suffix", "transaction-form")
+    }
+
+    private fun verifyStaleUnsplitDraft(suffix: String): Unit {
+        openArea("Incomes")
+        ui.clickText("First part")
+        assertUnsplitAction("income")
+        composeRule.onNodeWithTag("transaction-unsplit").performClick()
+        checkUnsplitDraft("income")
+        val current: List<FinanceTransaction> =
+            runBlocking {
+                val repository: RoomTransactionRepository =
+                    RoomTransactionRepository(AppDatabase.getInstance(ApplicationProvider.getApplicationContext()))
+                val sibling: FinanceTransaction = repository.loadTransactions().first { it.note == "Second part" }
+                val edit: TransactionDraft =
+                    TransactionDraft(sibling.id, sibling.accountId, 2100, sibling.direction, sibling.date, "Concurrent edit")
+                repository.editSplitPart(edit, sibling.updatedAt).filter { it.direction == TransactionDirection.INCOME }
+            }
+        composeRule.onNodeWithTag("transaction-save").performClick()
+        ui.showText("Split changed. Reopen it before continuing.", "transaction-form")
+        captureUnsplit("unsplit-validation$suffix", "transaction-form")
+        assertEquals(current, loadTransactions(TransactionDirection.INCOME))
+        composeRule.onNodeWithTag("transaction-cancel").performClick()
+        composeRule.onNodeWithTag("transaction-unsplit").performScrollTo().performClick()
+        checkUnsplitDraft("income", amount = "61.00")
+        saveTransactionEditor()
+        composeRule.onNodeWithTag("transaction-detail-amount").assertTextContains("EUR 61.00")
+        val recombined: FinanceTransaction = loadTransactions(TransactionDirection.INCOME).single()
+        assertEquals(TransactionDirection.INCOME, recombined.direction)
+        assertNull(recombined.note)
+    }
 
     @Test
     fun editPartAndRecalculateCurrentTotal(): Unit {
@@ -97,7 +262,7 @@ class TransactionSplitMutationTest {
         ui.enterText("Note (optional)", "Work lunch")
         ui.clickText("Done")
         captureEditor("edited-expense-part")
-        savePart()
+        saveTransactionEditor()
         composeRule.onNodeWithTag("transaction-detail-amount").assertTextContains("EUR 45.00")
         composeRule.onNodeWithTag("transaction-detail-Category").performScrollTo().assertTextContains("Dining")
         composeRule.onNodeWithTag("transaction-detail-Tags").performScrollTo().assertTextContains("Lunch")
@@ -135,7 +300,7 @@ class TransactionSplitMutationTest {
         ui.clickText(dateLabel, "transaction-calendar")
         composeRule.onNodeWithTag("transaction-calendar-done").performClick()
         captureEditor("shared-account-and-date")
-        savePart()
+        saveTransactionEditor()
         composeRule.onNodeWithTag("transaction-detail-Account").performScrollTo().assertTextContains("Savings")
         composeRule.onNodeWithTag("transaction-detail-Date").performScrollTo().assertTextContains(nextMonth.atDay(1).toString())
         val saved: List<FinanceTransaction> = loadTransactions()
@@ -189,7 +354,7 @@ class TransactionSplitMutationTest {
         captureEditor("shared-fields-large-font")
         enterCorrectedAmount()
         captureEditor("edited-expense-part-large-font")
-        savePart()
+        saveTransactionEditor()
         composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("EUR 65.00", substring = true)
         capture("edited-split-total-large-font")
         composeRule.onNodeWithTag("transaction-details-delete").assertIsDisplayed().performClick()
@@ -226,7 +391,7 @@ class TransactionSplitMutationTest {
         composeRule.onAllNodesWithTag("transaction-direction-EXPENSE").assertCountEquals(0)
         enterCorrectedAmount()
         captureEditor("edited-income-part")
-        savePart()
+        saveTransactionEditor()
         composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("EUR 65.00", substring = true)
         composeRule.onNodeWithContentDescription("Back").performClick()
         composeRule.onNodeWithTag("ledger-day-subtotal-${seed.date}").assertTextContains("EUR 65.00")
@@ -253,7 +418,7 @@ class TransactionSplitMutationTest {
         composeRule.onNodeWithTag("drawer-$area").performClick()
     }
 
-    private fun savePart(): Unit {
+    private fun saveTransactionEditor(): Unit {
         composeRule.onNodeWithTag("transaction-save").performClick()
         composeRule.waitUntil(15000) { composeRule.onAllNodesWithTag("transaction-form").fetchSemanticsNodes().isEmpty() }
     }
@@ -273,6 +438,15 @@ class TransactionSplitMutationTest {
                 composeRule.onNodeWithTag("transaction-form").captureToImage().asAndroidBitmap(),
             ),
         )
+
+    private fun captureUnsplit(
+        name: String,
+        targetTag: String = "transaction-details-screen",
+    ): Unit {
+        composeRule.waitForIdle()
+        val bitmap: Bitmap = composeRule.onNodeWithTag(targetTag).captureToImage().asAndroidBitmap()
+        saveTestScreenshot(TestScreenshotEvidence("ui-reference-refresh-10", "$name.png", bitmap))
+    }
 
     private fun loadTransactions(direction: TransactionDirection = TransactionDirection.EXPENSE): List<FinanceTransaction> =
         runBlocking {

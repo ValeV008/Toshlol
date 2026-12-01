@@ -46,7 +46,55 @@ internal class BackupReconciler {
                 throw BackupImportRejected("split_conflict", "Different Transaction split memberships require Overwrite.")
             }
         }
+        rejectRetiredSplitOrigins(local, imported)
     }
+
+    private fun rejectRetiredSplitOrigins(
+        local: FinanceBackup,
+        imported: FinanceBackup,
+    ): Unit {
+        val localActive: Set<String> = collectActiveSplitOrigins(local.transactionSplits)
+        val importedActive: Set<String> = collectActiveSplitOrigins(imported.transactionSplits)
+        val localRetired: Set<String> = local.transactionSplits.map(BackupTransactionSplit::originalTransactionId).toSet() - localActive
+        val importedRetired: Set<String> =
+            imported.transactionSplits.map(BackupTransactionSplit::originalTransactionId).toSet() - importedActive
+        // Earlier backups could lose the link between a retired split and a reallocation of a different member.
+        if (localRetired.any { it in importedActive } || importedRetired.any { it in localActive }) {
+            throw BackupImportRejected("split_conflict", "A competing allocation of a retired Transaction split requires Overwrite.")
+        }
+        val sharedRetired: Set<String> = localRetired.intersect(importedRetired)
+        if (sharedRetired.isEmpty()) return
+        val localPossible: Set<String> = findPossibleLegacyOrigins(local, localActive, imported, importedActive, sharedRetired)
+        val importedPossible: Set<String> = findPossibleLegacyOrigins(imported, importedActive, local, localActive, sharedRetired)
+        if (localPossible.any { it in importedPossible }) {
+            throw BackupImportRejected("split_conflict", "Ambiguous older Transaction split allocations require Overwrite.")
+        }
+    }
+
+    private fun findPossibleLegacyOrigins(
+        backup: FinanceBackup,
+        origins: Set<String>,
+        other: FinanceBackup,
+        otherOrigins: Set<String>,
+        sharedRetired: Set<String>,
+    ): Set<String> {
+        val knownOrigins: Set<String> = otherOrigins + other.transactions.map(BackupTransaction::id)
+        val transactions: Map<String, BackupTransaction> = backup.transactions.associateBy(BackupTransaction::id)
+        // A nonoriginal member was created at the time of its allocation, and re-splitting kept that timestamp.
+        val unmatchedCreationTimes: Set<Long?> = (origins - knownOrigins).map { transactions[it]?.createdAt }.toSet()
+        return backup.transactionSplits
+            .filter {
+                it.originalTransactionId in sharedRetired &&
+                    (null in unmatchedCreationTimes || it.createdAt in unmatchedCreationTimes)
+            }.map(BackupTransactionSplit::originalTransactionId)
+            .toSet()
+    }
+
+    private fun collectActiveSplitOrigins(splits: List<BackupTransactionSplit>): Set<String> =
+        splits
+            .filter { it.memberIds.isNotEmpty() }
+            .map(BackupTransactionSplit::originalTransactionId)
+            .toSet()
 
     fun createReport(
         current: FinanceBackup?,

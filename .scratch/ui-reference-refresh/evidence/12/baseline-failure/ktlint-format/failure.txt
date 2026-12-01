@@ -1,0 +1,8 @@
+Command: .\gradlew.bat :app:ktlintFormat --console=plain
+Result: failed; runKtlintFormatOverAndroidTestSourceSet and runKtlintFormatOverMainSourceSet workers exited before formatting.
+Diagnosis: Windows paging file error 1455; JVM could not reserve 266338304 bytes for G1 virtual space. Gradle launched Worker Daemons 82 and 83 concurrently.
+Evidence: C:\Users\Valentin\.gradle\workers\hs_err_pid25540.log and C:\Users\Valentin\.gradle\workers\hs_err_pid24496.log
+Planned retry: stop idle Gradle daemons and run the same format task with --max-workers=1.
+Second attempt: .\gradlew.bat --stop; .\gradlew.bat :app:ktlintFormat --max-workers=1 --console=plain
+Result: daemon startup failed before formatting. Gradle default -Xmx2048m could not reserve 266338304 bytes; Windows paging-file error 1455.
+Evidence: C:\Users\Valentin\.gradle\daemon\9.3.1\hs_err_pid25116.log

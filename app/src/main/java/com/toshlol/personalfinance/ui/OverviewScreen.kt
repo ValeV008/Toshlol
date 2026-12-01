@@ -405,9 +405,12 @@ private fun AccountCard(
     currency: String,
     openHistory: (String) -> Unit,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp), onClick = {
-        openHistory(account.id)
-    }) {
+    Card(
+        modifier = Modifier.testTag("overview-account-${account.name}"),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        shape = RoundedCornerShape(18.dp),
+        onClick = { openHistory(account.id) },
+    ) {
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Column {
                 Text(account.name, style = MaterialTheme.typography.titleMedium)

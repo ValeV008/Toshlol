@@ -19,14 +19,14 @@ Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 tick
 | [09: Edit and delete Transaction split parts safely](issues/09-edit-and-delete-transaction-split-parts-safely.md) | 08 | resolved |
 | [10: Unsplit with a cancellable recombination draft](issues/10-unsplit-with-a-cancellable-recombination-draft.md) | 08 | resolved |
 | [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md) | 01 | resolved |
-| [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md) | 01 | ready-for-agent |
+| [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md) | 01 | resolved |
 | [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md) | 01 | ready-for-agent |
 | [14: Integrated screenshot fidelity and Android 10 journeys](issues/14-integrated-screenshot-fidelity-and-android-10-journeys.md) | 06, 07, 09, 10, 11, 12, 13 | ready-for-agent |
 
 ## Work frontier
 
-- Tickets 01–11 are resolved after their acceptance criteria and completion checklists passed.
-- Dependency-eligible: [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md) and [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
+- Tickets 01–12 are resolved after their acceptance criteria and completion checklists passed.
+- Dependency-eligible: [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
 - Ticket 14 remains blocked until every listed prerequisite is resolved. A ready-for-agent triage label does not bypass blocking edges.
 
 ## Dependency graph

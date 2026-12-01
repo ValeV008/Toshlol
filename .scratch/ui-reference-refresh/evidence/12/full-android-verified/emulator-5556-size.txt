@@ -1,0 +1,2 @@
+adb -s emulator-5556 shell wm size
+Physical size: 1080x2160

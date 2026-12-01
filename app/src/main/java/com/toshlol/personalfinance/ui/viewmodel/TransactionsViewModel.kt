@@ -82,6 +82,7 @@ data class TransactionsUiState(
     val editingTransferId: String? = null,
     val transferSourceAccountId: String? = null,
     val transferDestinationAccountId: String? = null,
+    val transferPicker: TransferPicker? = null,
     val pendingTransferDeleteId: String? = null,
     val categories: List<FinanceCategory> = emptyList(),
     val tags: List<FinanceTag> = emptyList(),
@@ -143,6 +144,22 @@ data class TransactionsUiState(
                 transfers,
                 selectedOverviewAccountIds,
             )
+}
+
+enum class TransferPicker {
+    FROM_ACCOUNT,
+    TO_ACCOUNT,
+    DATE,
+}
+
+enum class TransferAccountEndpoint(
+    val label: String,
+    val fieldTag: String,
+    val pickerTag: String,
+    val accountTagPrefix: String,
+) {
+    FROM("From", "transfer-from-account", "transfer-from-picker", "transfer-source"),
+    TO("To", "transfer-to-account", "transfer-to-picker", "transfer-destination"),
 }
 
 class TransactionsViewModel(
@@ -346,6 +363,7 @@ class TransactionsViewModel(
                 date = LocalDate.now().toString(),
                 transferSourceAccountId = null,
                 transferDestinationAccountId = null,
+                transferPicker = null,
                 error = null,
             )
     }
@@ -368,23 +386,34 @@ class TransactionsViewModel(
                 date = LocalDate.ofEpochDay(transfer.date).toString(),
                 transferSourceAccountId = transfer.sourceAccountId,
                 transferDestinationAccountId = transfer.destinationAccountId,
+                transferPicker = null,
                 error = null,
             )
     }
 
     @Suppress("ktlint:standard:no-unit-return")
     fun closeTransferForm(): Unit {
-        mutableUiState.value = uiState.value.copy(isTransferFormVisible = false, error = null)
+        mutableUiState.value = uiState.value.copy(isTransferFormVisible = false, transferPicker = null, error = null)
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    fun openTransferPicker(picker: TransferPicker): Unit {
+        mutableUiState.value = uiState.value.copy(transferPicker = picker)
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    fun closeTransferPicker(): Unit {
+        mutableUiState.value = uiState.value.copy(transferPicker = null)
     }
 
     @Suppress("ktlint:standard:no-unit-return")
     fun selectTransferSource(id: String): Unit {
-        mutableUiState.value = uiState.value.copy(transferSourceAccountId = id, error = null)
+        mutableUiState.value = uiState.value.copy(transferSourceAccountId = id, transferPicker = null, error = null)
     }
 
     @Suppress("ktlint:standard:no-unit-return")
     fun selectTransferDestination(id: String): Unit {
-        mutableUiState.value = uiState.value.copy(transferDestinationAccountId = id, error = null)
+        mutableUiState.value = uiState.value.copy(transferDestinationAccountId = id, transferPicker = null, error = null)
     }
 
     @Suppress("ktlint:standard:no-unit-return")

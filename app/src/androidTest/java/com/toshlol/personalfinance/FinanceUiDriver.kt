@@ -113,6 +113,15 @@ class FinanceUiDriver(
             rule.onNodeWithTag("transaction-cancel").performClick()
             return
         }
+        val transferFormVisible: Boolean = rule.onAllNodesWithTag("transfer-form").fetchSemanticsNodes().isNotEmpty()
+        if (transferFormVisible && containerTag == null && text == "Save") {
+            rule.onNodeWithTag("transfer-save").performClick()
+            return
+        }
+        if (transferFormVisible && containerTag == null && text == "Cancel") {
+            rule.onNodeWithTag("transfer-cancel").performClick()
+            return
+        }
         click(hasText(text), containerTag)
     }
 
@@ -126,50 +135,94 @@ class FinanceUiDriver(
         node.assertHasClickAction().performClick()
     }
 
+    @Suppress("ktlint:standard:no-unit-return")
     fun enterText(
         label: String,
         value: String,
         containerTag: String? = null,
-    ) {
+    ): Unit {
         if (label == "Amount" && (containerTag == "transaction-form" || containerTag == "transfer-form")) {
-            rule.onNodeWithTag("amount-key-C").performClick()
-            value.filter(Char::isDigit).forEach { digit ->
-                rule.onNodeWithTag("amount-key-$digit").performClick()
-            }
+            enterAmount(value)
+            return
+        }
+        if (label == "Date (YYYY-MM-DD)" && containerTag == "transfer-form") {
+            enterTransferDate(value)
             return
         }
         if (label == "Note (optional)" && containerTag == "transaction-form") {
-            rule.onNodeWithTag("transaction-open-note").performScrollTo().performClick()
-            showText(label).performTextReplacement(value)
-            dismissKeyboard()
-            clickText("Done")
+            enterTransactionNote(value)
             return
         }
         if (label == "Date (YYYY-MM-DD)" && containerTag == "transaction-form") {
-            rule.onNode(hasText("Date") and hasAnyAncestor(hasTestTag("transaction-form"))).performScrollTo().performClick()
-            val targetDate: LocalDate = LocalDate.parse(value)
-            rule.onNodeWithContentDescription("Switch to text input mode").performClick()
-            val locale: Locale = Locale.getDefault()
-            val localizedDatePattern: String =
-                DateTimeFormatterBuilder
-                    .getLocalizedDateTimePattern(FormatStyle.SHORT, null, IsoChronology.INSTANCE, locale)
-                    .replace(Regex("y+"), "yyyy")
-            val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern(localizedDatePattern, locale)
-            val formattedDate: String = targetDate.format(formatter)
-            val inputDate: String = formattedDate.filter(Char::isDigit)
-            val dateInput: SemanticsNodeInteraction =
-                rule.onNode(hasText("Date") and hasAnyAncestor(hasTestTag("transaction-calendar")))
-            rule.waitUntil(TIMEOUT_MILLIS) { dateInput.isDisplayed() }
-            dateInput.performTextReplacement("")
-            dateInput.performTextInput(inputDate)
-            dateInput.performImeAction()
-            rule.waitUntil(TIMEOUT_MILLIS) {
-                rule.onAllNodes(hasText(formattedDate)).fetchSemanticsNodes().isNotEmpty()
-            }
-            dateInput.assert(hasText(formattedDate))
-            clickText("Done")
+            enterTransactionDate(value)
             return
         }
+        enterTextInField(label, value, containerTag)
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    private fun enterAmount(value: String): Unit {
+        rule.onNodeWithTag("amount-key-C").performClick()
+        value.filter(Char::isDigit).forEach { digit -> rule.onNodeWithTag("amount-key-$digit").performClick() }
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    private fun enterTransferDate(value: String): Unit {
+        rule.onNodeWithTag("transfer-date").performScrollTo().performClick()
+        val targetDate: LocalDate = LocalDate.parse(value)
+        rule.onNodeWithContentDescription("Switch to text input mode").performClick()
+        val formattedDate: String = targetDate.format(DateTimeFormatter.ofPattern("MM/dd/yyyy", Locale.US))
+        val inputDate: String = targetDate.format(DateTimeFormatter.ofPattern("MMddyyyy", Locale.US))
+        val dateInput: SemanticsNodeInteraction = rule.onNode(hasText("Date") and hasAnyAncestor(hasTestTag("transfer-calendar")))
+        rule.waitUntil(TIMEOUT_MILLIS) { dateInput.isDisplayed() }
+        enterDateText(dateInput, inputDate, formattedDate)
+        rule.onNodeWithTag("transfer-calendar-done").performClick()
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    private fun enterTransactionNote(value: String): Unit {
+        rule.onNodeWithTag("transaction-open-note").performScrollTo().performClick()
+        showText("Note (optional)").performTextReplacement(value)
+        dismissKeyboard()
+        clickText("Done")
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    private fun enterTransactionDate(value: String): Unit {
+        rule.onNode(hasText("Date") and hasAnyAncestor(hasTestTag("transaction-form"))).performScrollTo().performClick()
+        val targetDate: LocalDate = LocalDate.parse(value)
+        rule.onNodeWithContentDescription("Switch to text input mode").performClick()
+        val locale: Locale = Locale.getDefault()
+        val localizedPattern: String =
+            DateTimeFormatterBuilder
+                .getLocalizedDateTimePattern(FormatStyle.SHORT, null, IsoChronology.INSTANCE, locale)
+                .replace(Regex("y+"), "yyyy")
+        val formattedDate: String = targetDate.format(DateTimeFormatter.ofPattern(localizedPattern, locale))
+        val dateInput: SemanticsNodeInteraction = rule.onNode(hasText("Date") and hasAnyAncestor(hasTestTag("transaction-calendar")))
+        rule.waitUntil(TIMEOUT_MILLIS) { dateInput.isDisplayed() }
+        enterDateText(dateInput, formattedDate.filter(Char::isDigit), formattedDate)
+        clickText("Done")
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    private fun enterDateText(
+        dateInput: SemanticsNodeInteraction,
+        inputDate: String,
+        formattedDate: String,
+    ): Unit {
+        dateInput.performTextReplacement("")
+        dateInput.performTextInput(inputDate)
+        dateInput.performImeAction()
+        rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodes(hasText(formattedDate)).fetchSemanticsNodes().isNotEmpty() }
+        dateInput.assert(hasText(formattedDate))
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    private fun enterTextInField(
+        label: String,
+        value: String,
+        containerTag: String?,
+    ): Unit {
         val editorTag: String? =
             when (label) {
                 "Category name" -> "category-editor"
@@ -199,7 +252,17 @@ class FinanceUiDriver(
         val scopedMatcher: SemanticsMatcher = scopeToContainer(matcher, containerTag)
         rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodes(scopedMatcher).fetchSemanticsNodes().size == 1 }
         val node: SemanticsNodeInteraction = rule.onNode(scopedMatcher)
-        if (!node.isDisplayed()) node.performScrollTo()
+        if (!node.isDisplayed()) {
+            if (containerTag != null) {
+                try {
+                    rule.onNodeWithTag(containerTag).performScrollToNode(matcher)
+                } catch (notScrollable: AssertionError) {
+                    node.performScrollTo()
+                }
+            } else {
+                node.performScrollTo()
+            }
+        }
         rule.waitUntil(TIMEOUT_MILLIS) { node.isDisplayed() }
         return node.assertIsDisplayed()
     }

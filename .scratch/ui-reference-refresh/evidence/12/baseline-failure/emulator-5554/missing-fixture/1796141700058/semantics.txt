@@ -1,0 +1,419 @@
+Root 0
+Printing with useUnmergedTree = 'true'
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2160.0)px
+ |-Node #4 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ | IsTraversalGroup = 'true'
+ |  |-Node #47 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px, Tag: 'overview-root'
+ |     |-Node #49 at (l=0.0, t=72.0, r=1080.0, b=1800.0)px
+ |     | CustomActions = '[CustomAccessibilityAction(label=Open Account selection, action=com.toshlol.personalfinance.ui.OverviewScreenKt$$ExternalSyntheticLambda1@ab7f5a8)]'
+ |     | IsTraversalGroup = 'true'
+ |     | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=30.0, reverseScrolling=false)'
+ |     | Actions = [ScrollBy]
+ |     |  |-Node #52 at (l=48.0, t=102.0, r=168.0, b=246.0)px, Tag: 'open-navigation-drawer'
+ |     |  | Role = 'Button'
+ |     |  | Focused = 'false'
+ |     |  | ContentDescription = '[Open navigation drawer]'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #53 at (l=81.0, t=129.0, r=136.0, b=219.0)px
+ |     |  |    Text = '[☰]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #54 at (l=180.0, t=120.0, r=852.0, b=228.0)px
+ |     |  | Text = '[Overview]'
+ |     |  | [Heading]
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #55 at (l=852.0, t=102.0, r=1026.0, b=246.0)px, Tag: 'open-account-drawer'
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | ContentDescription = '[Open account selection]'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #57 at (l=919.0, t=129.0, r=959.0, b=219.0)px
+ |     |  |    Text = '[◷]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #59 at (l=36.0, t=246.0, r=210.0, b=402.0)px, Tag: 'previous-month'
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | ContentDescription = '[Previous month]'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #61 at (l=111.0, t=270.0, r=136.0, b=378.0)px
+ |     |  |    Text = '[‹]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #62 at (l=299.0, t=282.0, r=763.0, b=366.0)px, Tag: 'overview-selected-month'
+ |     |  | Text = '[December 2026]'
+ |     |  | StateDescription = 'Selected month'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #63 at (l=852.0, t=246.0, r=1026.0, b=402.0)px, Tag: 'next-month'
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | ContentDescription = '[Next month]'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #65 at (l=927.0, t=270.0, r=952.0, b=378.0)px
+ |     |  |    Text = '[›]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #67 at (l=54.0, t=486.0, r=1026.0, b=978.0)px, Tag: 'overview-summary'
+ |     |  | IsTraversalGroup = 'true'
+ |     |  |  |-Node #70 at (l=114.0, t=546.0, r=486.0, b=606.0)px
+ |     |  |  | Text = '[CLOSING BALANCE]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #71 at (l=114.0, t=642.0, r=501.0, b=762.0)px
+ |     |  |  | Text = '[EUR 0.00]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #74 at (l=114.0, t=798.0, r=247.0, b=846.0)px
+ |     |  |  | Text = '[Income]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #75 at (l=114.0, t=846.0, r=213.0, b=918.0)px
+ |     |  |  | Text = '[0.00]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #77 at (l=406.0, t=798.0, r=577.0, b=846.0)px
+ |     |  |  | Text = '[Expenses]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #78 at (l=406.0, t=846.0, r=505.0, b=918.0)px
+ |     |  |  | Text = '[0.00]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #80 at (l=698.0, t=798.0, r=762.0, b=846.0)px
+ |     |  |  | Text = '[Net]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #81 at (l=698.0, t=846.0, r=797.0, b=918.0)px
+ |     |  |    Text = '[0.00]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #82 at (l=54.0, t=1020.0, r=333.0, b=1104.0)px, Tag: 'overview-accounts-heading'
+ |     |  | Text = '[Accounts]'
+ |     |  | [Heading]
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #124 at (l=54.0, t=1146.0, r=1026.0, b=1362.0)px
+ |     |  | Focused = 'false'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #128 at (l=102.0, t=1194.0, r=216.0, b=1266.0)px
+ |     |  |  | Text = '[Cash]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #129 at (l=102.0, t=1266.0, r=189.0, b=1314.0)px
+ |     |  |  | Text = '[Cash]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #130 at (l=775.0, t=1194.0, r=978.0, b=1266.0)px
+ |     |  |    Text = '[EUR 0.00]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #83 at (l=54.0, t=1404.0, r=484.0, b=1488.0)px, Tag: 'overview-recent-activity-heading'
+ |     |  | Text = '[Recent activity]'
+ |     |  | [Heading]
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #84 at (l=54.0, t=1530.0, r=1026.0, b=1782.0)px
+ |     |    IsTraversalGroup = 'true'
+ |     |     |-Node #86 at (l=108.0, t=1584.0, r=972.0, b=1728.0)px
+ |     |       Text = '[No activity for this month and Account selection.]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #88 at (l=30.0, t=1824.0, r=358.0, b=1992.0)px
+ |     | Focused = 'false'
+ |     | Role = 'Button'
+ |     | Actions = [OnClick, RequestFocus]
+ |     | MergeDescendants = 'true'
+ |     |  |-Node #90 at (l=102.0, t=1848.0, r=286.0, b=1968.0)px
+ |     |    Text = '[Add expense]'
+ |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #91 at (l=376.0, t=1824.0, r=704.0, b=1992.0)px
+ |     | Focused = 'false'
+ |     | Role = 'Button'
+ |     | Actions = [OnClick, RequestFocus]
+ |     | MergeDescendants = 'true'
+ |     |  |-Node #93 at (l=448.0, t=1848.0, r=632.0, b=1968.0)px
+ |     |    Text = '[Add income]'
+ |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #94 at (l=722.0, t=1824.0, r=1050.0, b=1992.0)px
+ |       Focused = 'false'
+ |       Role = 'Button'
+ |       Actions = [OnClick, RequestFocus]
+ |       MergeDescendants = 'true'
+ |        |-Node #96 at (l=794.0, t=1848.0, r=978.0, b=1968.0)px
+ |          Text = '[Transfer money]'
+ |          Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |-Node #14 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+   PaneTitle = 'Navigation menu'
+    |-Node #15 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+      IsTraversalGroup = 'true'
+       |-Node #24 at (l=-1020.0, t=132.0, r=-759.0, b=216.0)px
+       | Text = '[Navigate]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #25 at (l=-1080.0, t=288.0, r=0.0, b=408.0)px, Tag: 'drawer-Overview'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Current section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #27 at (l=-1008.0, t=318.0, r=-72.0, b=378.0)px
+       |    Text = '[Overview]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #28 at (l=-1080.0, t=432.0, r=0.0, b=552.0)px, Tag: 'drawer-Expenses'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #30 at (l=-1008.0, t=462.0, r=-72.0, b=522.0)px
+       |    Text = '[Expenses]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #31 at (l=-1080.0, t=576.0, r=0.0, b=696.0)px, Tag: 'drawer-Incomes'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #33 at (l=-1008.0, t=606.0, r=-72.0, b=666.0)px
+       |    Text = '[Incomes]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #34 at (l=-1080.0, t=720.0, r=0.0, b=840.0)px, Tag: 'drawer-Budgets'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #36 at (l=-1008.0, t=750.0, r=-72.0, b=810.0)px
+       |    Text = '[Budgets]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #37 at (l=-1080.0, t=864.0, r=0.0, b=984.0)px, Tag: 'drawer-Categories & Tags'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #39 at (l=-1008.0, t=894.0, r=-72.0, b=954.0)px
+       |    Text = '[Categories & Tags]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #40 at (l=-1080.0, t=1008.0, r=0.0, b=1128.0)px, Tag: 'drawer-Accounts'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #42 at (l=-1008.0, t=1038.0, r=-72.0, b=1098.0)px
+       |    Text = '[Accounts]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #44 at (l=-1080.0, t=1884.0, r=0.0, b=2004.0)px, Tag: 'drawer-Settings'
+         Focused = 'false'
+         Role = 'Button'
+         StateDescription = 'Section'
+         Actions = [OnClick, RequestFocus]
+         MergeDescendants = 'true'
+          |-Node #46 at (l=-1008.0, t=1914.0, r=-72.0, b=1974.0)px
+            Text = '[Settings]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+
+Root 1
+Printing with useUnmergedTree = 'true'
+Node #131 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+ |-Node #132 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+   [IsDialog]
+    |-Node #133 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+      IsTraversalGroup = 'true'
+       |-Node #134 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px, Tag: 'transfer-form'
+          |-Node #136 at (l=54.0, t=30.0, r=228.0, b=184.0)px, Tag: 'transfer-cancel'
+          | Focused = 'false'
+          | Role = 'Button'
+          | ContentDescription = '[Cancel]'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #138 at (l=127.0, t=54.0, r=156.0, b=160.0)px
+          |    Text = '[‹]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #139 at (l=390.0, t=71.0, r=691.0, b=143.0)px
+          | Text = '[New Transfer]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #141 at (l=852.0, t=32.0, r=1026.0, b=182.0)px, Tag: 'transfer-save'
+          | Focused = 'false'
+          | Role = 'Button'
+          | ContentDescription = '[Save]'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #143 at (l=908.0, t=56.0, r=971.0, b=158.0)px
+          |    Text = '[✓]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #144 at (l=0.0, t=214.0, r=1080.0, b=1170.0)px, Tag: 'transfer-form-content'
+          | IsTraversalGroup = 'true'
+          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+          | Actions = [ScrollBy]
+          |  |-Node #146 at (l=60.0, t=304.0, r=844.0, b=474.0)px, Tag: 'transfer-amount'
+          |  | Text = '[0.00]'
+          |  | ContentDescription = '[Amount]'
+          |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #147 at (l=886.0, t=353.0, r=978.0, b=425.0)px
+          |  | Text = '[EUR]'
+          |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #148 at (l=0.0, t=564.0, r=1080.0, b=756.0)px, Tag: 'transfer-from-account'
+          |  | Focused = 'false'
+          |  | Actions = [OnClick, RequestFocus]
+          |  | MergeDescendants = 'true'
+          |  |  |-Node #149 at (l=54.0, t=617.0, r=81.0, b=703.0)px
+          |  |  | Text = '[•]'
+          |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |  |-Node #150 at (l=129.0, t=624.0, r=926.0, b=696.0)px
+          |  |  | Text = '[From Account]'
+          |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |  |-Node #151 at (l=926.0, t=630.0, r=1026.0, b=690.0)px
+          |  |    Text = '[Cash]'
+          |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #152 at (l=0.0, t=759.0, r=1080.0, b=951.0)px, Tag: 'transfer-to-account'
+          |  | Focused = 'false'
+          |  | Actions = [OnClick, RequestFocus]
+          |  | MergeDescendants = 'true'
+          |  |  |-Node #153 at (l=54.0, t=812.0, r=81.0, b=898.0)px
+          |  |  | Text = '[•]'
+          |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |  |-Node #154 at (l=129.0, t=819.0, r=704.0, b=891.0)px
+          |  |  | Text = '[To Account]'
+          |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |  |-Node #155 at (l=704.0, t=825.0, r=1026.0, b=885.0)px
+          |  |    Text = '[Choose Account]'
+          |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #156 at (l=0.0, t=954.0, r=1080.0, b=1146.0)px, Tag: 'transfer-date'
+          |    Focused = 'false'
+          |    Actions = [OnClick, RequestFocus]
+          |    MergeDescendants = 'true'
+          |     |-Node #157 at (l=54.0, t=1007.0, r=81.0, b=1093.0)px
+          |     | Text = '[•]'
+          |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #158 at (l=129.0, t=1014.0, r=799.0, b=1086.0)px
+          |     | Text = '[Date]'
+          |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #159 at (l=799.0, t=1020.0, r=1026.0, b=1080.0)px
+          |       Text = '[2026-12-01]'
+          |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #162 at (l=54.0, t=1194.0, r=362.0, b=1362.0)px, Tag: 'amount-key-1'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #165 at (l=190.0, t=1242.0, r=227.0, b=1314.0)px
+          |    Text = '[1]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #166 at (l=386.0, t=1194.0, r=694.0, b=1362.0)px, Tag: 'amount-key-2'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #169 at (l=522.0, t=1242.0, r=559.0, b=1314.0)px
+          |    Text = '[2]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #170 at (l=718.0, t=1194.0, r=1026.0, b=1362.0)px, Tag: 'amount-key-3'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #173 at (l=854.0, t=1242.0, r=891.0, b=1314.0)px
+          |    Text = '[3]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #175 at (l=54.0, t=1380.0, r=362.0, b=1548.0)px, Tag: 'amount-key-4'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #178 at (l=190.0, t=1428.0, r=227.0, b=1500.0)px
+          |    Text = '[4]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #179 at (l=386.0, t=1380.0, r=694.0, b=1548.0)px, Tag: 'amount-key-5'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #182 at (l=522.0, t=1428.0, r=559.0, b=1500.0)px
+          |    Text = '[5]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #183 at (l=718.0, t=1380.0, r=1026.0, b=1548.0)px, Tag: 'amount-key-6'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #186 at (l=854.0, t=1428.0, r=891.0, b=1500.0)px
+          |    Text = '[6]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #188 at (l=54.0, t=1566.0, r=362.0, b=1734.0)px, Tag: 'amount-key-7'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #191 at (l=190.0, t=1614.0, r=227.0, b=1686.0)px
+          |    Text = '[7]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #192 at (l=386.0, t=1566.0, r=694.0, b=1734.0)px, Tag: 'amount-key-8'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #195 at (l=522.0, t=1614.0, r=559.0, b=1686.0)px
+          |    Text = '[8]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #196 at (l=718.0, t=1566.0, r=1026.0, b=1734.0)px, Tag: 'amount-key-9'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #199 at (l=854.0, t=1614.0, r=891.0, b=1686.0)px
+          |    Text = '[9]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #201 at (l=54.0, t=1752.0, r=362.0, b=1920.0)px, Tag: 'amount-key-⌫'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #204 at (l=174.0, t=1795.0, r=243.0, b=1877.0)px
+          |    Text = '[⌫]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #205 at (l=386.0, t=1752.0, r=694.0, b=1920.0)px, Tag: 'amount-key-0'
+          | IsTraversalGroup = 'true'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #208 at (l=522.0, t=1800.0, r=559.0, b=1872.0)px
+          |    Text = '[0]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #209 at (l=718.0, t=1752.0, r=1026.0, b=1920.0)px, Tag: 'amount-key-C'
+            IsTraversalGroup = 'true'
+            Focused = 'false'
+            Actions = [OnClick, RequestFocus]
+            MergeDescendants = 'true'
+             |-Node #212 at (l=851.0, t=1800.0, r=893.0, b=1872.0)px
+               Text = '[C]'
+               Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+
+Root 2
+Printing with useUnmergedTree = 'true'
+Node #231 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+ |-Node #232 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+   [IsPopup]
+    |-Node #235 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+    | ClearAndSetSemantics = 'true'
+    |-Node #236 at (l=0.0, t=0.0, r=1080.0, b=516.0)px
+      IsTraversalGroup = 'true'
+      PaneTitle = 'Bottom Sheet'
+       |-Node #238 at (l=492.0, t=1428.0, r=588.0, b=1572.0)px
+       | Actions = [Dismiss]
+       | MergeDescendants = 'true'
+       |  |-Node #239 at (l=492.0, t=1494.0, r=588.0, b=1506.0)px
+       |    IsTraversalGroup = 'true'
+       |    ContentDescription = '[Drag handle]'
+       |-Node #241 at (l=0.0, t=1572.0, r=1080.0, b=1944.0)px, Tag: 'transfer-to-picker'
+         IsTraversalGroup = 'true'
+         VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+         Actions = [ScrollBy]
+          |-Node #242 at (l=60.0, t=1572.0, r=395.0, b=1656.0)px
+          | Text = '[To Account]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #243 at (l=60.0, t=1656.0, r=1020.0, b=1800.0)px, Tag: 'transfer-destination-00000000-0000-0000-0000-000000000001'
+          | ContentDescription = '[To Account Account Cash]'
+          | Selected = 'false'
+          | Role = 'RadioButton'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #245 at (l=132.0, t=1692.0, r=249.0, b=1764.0)px
+          |    Text = '[Cash]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #246 at (l=60.0, t=1812.0, r=1020.0, b=1932.0)px, Tag: 'transfer-picker-done'
+            Focused = 'false'
+            Role = 'Button'
+            Actions = [OnClick, RequestFocus]
+            MergeDescendants = 'true'
+             |-Node #248 at (l=491.0, t=1842.0, r=589.0, b=1902.0)px
+               Text = '[Done]'
+               Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

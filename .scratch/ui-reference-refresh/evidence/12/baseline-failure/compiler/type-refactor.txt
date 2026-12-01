@@ -1,0 +1,7 @@
+﻿Command: .\gradlew.bat --no-daemon '-Dorg.gradle.jvmargs=-Xmx1024m -Dfile.encoding=UTF-8' '-Pkotlin.compiler.execution.strategy=in-process' :app:ktlintFormat :app:assembleDebug :app:assembleDebugAndroidTest --max-workers=1 --console=plain
+Result: BUILD FAILED during :app:compileDebugKotlin.
+Compiler diagnostics before correction:
+- MainActivity.kt:210: openTransferPicker function reference parameter type mismatch.
+- TransactionDialogs.kt:855,865,867: TransferPicker passed where TransferFormActions.openPicker still expected String.
+- TransactionsViewModel.kt:391: stale string membership check could not infer enum type.
+Cause: picker enum refactor had incomplete call-site/type updates.

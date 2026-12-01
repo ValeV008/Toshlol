@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -32,11 +33,11 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DatePickerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
@@ -75,6 +76,9 @@ import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.ui.viewmodel.SplitEditField
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
+import com.toshlol.personalfinance.ui.viewmodel.TransferAccountEndpoint
+import com.toshlol.personalfinance.ui.viewmodel.TransferPicker
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
@@ -106,6 +110,8 @@ data class TransactionDialogActions(
 
 data class TransferFormActions(
     val close: () -> Unit,
+    val openPicker: (TransferPicker) -> Unit,
+    val closePicker: () -> Unit,
     val save: () -> Unit,
     val amountChanged: (String) -> Unit,
     val dateChanged: (String) -> Unit,
@@ -778,79 +784,270 @@ private fun TransferEntryDialog(
     state: TransactionsUiState,
     actions: TransferFormActions,
 ): Unit {
-    val charcoal: Color = Color(0xFF292B2F)
+    BackHandler(state.isTransferFormVisible && state.transferPicker == null) { actions.close() }
     Dialog(onDismissRequest = actions.close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
-            color = charcoal,
+            color = Color(0xFFF6F4F1),
         ) {
-            Column(Modifier.fillMaxSize()) {
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 24.dp, vertical = 10.dp)
-                        .testTag("transfer-form"),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (state.editingTransferId == null) "New Transfer" else "Edit Transfer",
-                            Modifier.weight(1f),
-                            color = Color.White,
-                        )
-                        state.editingTransferId?.let { id ->
-                            TextButton(onClick = { actions.delete(id) }, modifier = Modifier.testTag("transfer-delete")) {
-                                Text("Delete", color = Color.White)
-                            }
-                        }
-                    }
-                    Text("Amount", color = Color.White, style = MaterialTheme.typography.titleSmall)
-                    Text(
-                        "${state.currency} ${state.amount.ifBlank { "0.00" }}",
-                        Modifier.fillMaxWidth().semantics { contentDescription = "Amount" }.testTag("transfer-amount"),
-                        color = Color.White,
-                        fontSize = 40.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    TransactionDateField(state.date, actions.dateChanged)
-                    Text("Source Account", color = Color.White, style = MaterialTheme.typography.titleSmall)
-                    state.accounts.filterNot { it.isArchived }.forEach { account ->
-                        TransferAccountChoice(
-                            accountName = account.name,
-                            accountRole = "Source",
-                            isSelected = state.transferSourceAccountId == account.id,
-                            testTag = "transfer-source-${account.id}",
-                            onSelected = { actions.sourceChanged(account.id) },
-                        )
-                    }
-                    Text("Destination Account", color = Color.White, style = MaterialTheme.typography.titleSmall)
-                    state.accounts.filterNot { it.isArchived }.forEach { account ->
-                        TransferAccountChoice(
-                            accountName = account.name,
-                            accountRole = "Destination",
-                            isSelected = state.transferDestinationAccountId == account.id,
-                            testTag = "transfer-destination-${account.id}",
-                            onSelected = { actions.destinationChanged(account.id) },
-                        )
-                    }
-                    state.error?.let { Text(it, color = Color(0xFFFF8A80)) }
-                }
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    OutlinedButton(onClick = actions.close, modifier = Modifier.weight(1f).testTag("transfer-cancel")) {
-                        Text("Cancel")
-                    }
-                    Button(onClick = actions.save, modifier = Modifier.weight(1f).testTag("transfer-save")) {
-                        Text("Save")
-                    }
-                }
+            Column(Modifier.fillMaxSize().testTag("transfer-form")) {
+                RenderTransferFormHeader(state, actions)
+                RenderTransferFormContent(state, actions)
                 AmountKeypad(state.amount, state.currency, actions.amountChanged)
             }
         }
+        ShowTransferPickerDialog(state, actions)
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun RenderTransferFormHeader(
+    state: TransactionsUiState,
+    actions: TransferFormActions,
+): Unit {
+    val accent: Color = Color(0xFF2D66B1)
+    Row(
+        Modifier.fillMaxWidth().background(Color(0xFFFFFCFA)).padding(horizontal = 18.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        TextButton(onClick = actions.close, modifier = Modifier.testTag("transfer-cancel").semantics { contentDescription = "Cancel" }) {
+            Text("‹", color = accent, fontSize = 30.sp)
+        }
+        Text(
+            if (state.editingTransferId == null) "New Transfer" else "Edit Transfer",
+            Modifier.weight(1f, fill = false),
+            color = Color(0xFF33343A),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            state.editingTransferId?.let { id ->
+                TextButton(onClick = { actions.delete(id) }, modifier = Modifier.testTag("transfer-delete")) {
+                    Text("Delete", color = Color(0xFF62666D))
+                }
+            }
+            TextButton(onClick = actions.save, modifier = Modifier.testTag("transfer-save").semantics { contentDescription = "Save" }) {
+                Text("✓", color = accent, fontSize = 25.sp)
+            }
+        }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun ColumnScope.RenderTransferFormContent(
+    state: TransactionsUiState,
+    actions: TransferFormActions,
+): Unit {
+    Column(
+        Modifier
+            .weight(1f)
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .testTag("transfer-form-content"),
+    ) {
+        RenderTransferAmountHeader(state)
+        RenderTransferFieldRow(
+            TransferFieldRowState(
+                label = "From Account",
+                value = state.accounts.firstOrNull { it.id == state.transferSourceAccountId }?.name ?: "Choose Account",
+                testTag = "transfer-from-account",
+                onClick = { actions.openPicker(TransferPicker.FROM_ACCOUNT) },
+            ),
+        )
+        RenderTransferFieldRow(
+            TransferFieldRowState(
+                label = "To Account",
+                value = state.accounts.firstOrNull { it.id == state.transferDestinationAccountId }?.name ?: "Choose Account",
+                testTag = "transfer-to-account",
+                onClick = { actions.openPicker(TransferPicker.TO_ACCOUNT) },
+            ),
+        )
+        RenderTransferFieldRow(TransferFieldRowState("Date", state.date, "transfer-date") { actions.openPicker(TransferPicker.DATE) })
+        state.error?.let { Text(it, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp), color = Color(0xFFB3261E)) }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun RenderTransferAmountHeader(state: TransactionsUiState): Unit {
+    val accent: Color = Color(0xFF2D66B1)
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 30.dp),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            state.amount.ifBlank { "0.00" },
+            Modifier
+                .weight(1f)
+                .semantics { contentDescription = "Amount ${state.amount.ifBlank { "0.00" }} ${state.currency}" }
+                .testTag("transfer-amount"),
+            color = Color(0xFF171717),
+            fontSize = 48.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        Text(
+            state.currency,
+            Modifier.border(2.dp, accent, CircleShape).padding(14.dp),
+            color = accent,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun ShowTransferPickerDialog(
+    state: TransactionsUiState,
+    actions: TransferFormActions,
+): Unit {
+    when (state.transferPicker) {
+        TransferPicker.FROM_ACCOUNT ->
+            ShowTransferAccountPicker(
+                state,
+                TransferAccountEndpoint.FROM,
+                TransferAccountPickerActions(actions.sourceChanged, actions.closePicker),
+            )
+        TransferPicker.TO_ACCOUNT ->
+            ShowTransferAccountPicker(
+                state,
+                TransferAccountEndpoint.TO,
+                TransferAccountPickerActions(actions.destinationChanged, actions.closePicker),
+            )
+        TransferPicker.DATE -> ShowTransferCalendarDialog(state, actions.dateChanged, actions.closePicker)
+        null -> Unit
+    }
+}
+
+private data class TransferFieldRowState(
+    val label: String,
+    val value: String,
+    val testTag: String,
+    val onClick: () -> Unit,
+)
+
+private data class TransferAccountPickerActions(
+    val select: (String) -> Unit,
+    val close: () -> Unit,
+)
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun RenderTransferFieldRow(state: TransferFieldRowState): Unit {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = 1.dp)
+            .background(Color.White)
+            .clickable(onClick = state.onClick)
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 18.dp)
+            .testTag(state.testTag),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("•", Modifier.padding(end = 16.dp), color = Color(0xFF416EA9), fontSize = 24.sp)
+        Text(state.label, Modifier.weight(1f), color = Color(0xFF44454A), style = MaterialTheme.typography.bodyLarge)
+        Text(state.value, color = Color(0xFF77787C), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+@Suppress("ktlint:standard:no-unit-return")
+private fun ShowTransferAccountPicker(
+    state: TransactionsUiState,
+    endpoint: TransferAccountEndpoint,
+    actions: TransferAccountPickerActions,
+): Unit {
+    val selectedAccountId: String? =
+        when (endpoint) {
+            TransferAccountEndpoint.FROM -> state.transferSourceAccountId
+            TransferAccountEndpoint.TO -> state.transferDestinationAccountId
+        }
+    ModalBottomSheet(onDismissRequest = actions.close) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .testTag(endpoint.pickerTag),
+        ) {
+            Text("${endpoint.label} Account", color = Color(0xFF2D66B1), style = MaterialTheme.typography.titleLarge)
+            state.accounts.filterNot { it.isArchived }.forEach { account ->
+                TransferAccountChoice(
+                    accountName = account.name,
+                    accountRole = endpoint.label,
+                    isSelected = selectedAccountId == account.id,
+                    testTag = "${endpoint.accountTagPrefix}-${account.id}",
+                    onSelected = { actions.select(account.id) },
+                )
+            }
+            TextButton(onClick = actions.close, modifier = Modifier.fillMaxWidth().testTag("transfer-picker-done")) { Text("Done") }
+        }
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+@Suppress("ktlint:standard:no-unit-return")
+private fun ShowTransferCalendarDialog(
+    state: TransactionsUiState,
+    onDateChanged: (String) -> Unit,
+    onClose: () -> Unit,
+): Unit {
+    val accent: Color = Color(0xFF2D66B1)
+    val selectedDate: LocalDate? =
+        remember(state.date) { runCatching { LocalDate.parse(state.date) }.getOrNull()?.takeIf { it.year in CalendarDisplayYears } }
+    val defaultYears: IntRange = DatePickerDefaults.YearRange
+    val calendarYears: IntRange =
+        selectedDate?.let { minOf(it.year, defaultYears.first)..maxOf(it.year, defaultYears.last) } ?: defaultYears
+    val pickerState: DatePickerState =
+        rememberDatePickerState(
+            initialSelectedDateMillis = selectedDate?.atStartOfDay(ZoneOffset.UTC)?.toInstant()?.toEpochMilli(),
+            yearRange = calendarYears,
+        )
+    DatePickerDialog(
+        onDismissRequest = onClose,
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    pickerState.selectedDateMillis?.let { millis ->
+                        onDateChanged(
+                            Instant
+                                .ofEpochMilli(millis)
+                                .atZone(ZoneOffset.UTC)
+                                .toLocalDate()
+                                .toString(),
+                        )
+                    }
+                    onClose()
+                },
+                modifier = Modifier.testTag("transfer-calendar-done"),
+            ) { Text("Done", color = Color(0xFF2D66B1)) }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onClose,
+                modifier = Modifier.testTag("transfer-calendar-cancel"),
+            ) { Text("Cancel", color = Color(0xFF2D66B1)) }
+        },
+    ) {
+        DatePicker(
+            pickerState,
+            modifier = Modifier.testTag("transfer-calendar"),
+            colors =
+                DatePickerDefaults.colors(
+                    containerColor = Color.White,
+                    selectedDayContainerColor = accent,
+                    selectedDayContentColor = Color.White,
+                    selectedYearContainerColor = accent,
+                    selectedYearContentColor = Color.White,
+                    todayDateBorderColor = accent,
+                    todayContentColor = accent,
+                ),
+        )
     }
 }
 
@@ -873,6 +1070,6 @@ private fun TransferAccountChoice(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = isSelected, onClick = null)
-        Text(accountName, color = Color.White)
+        Text(accountName, color = Color(0xFF44454A))
     }
 }

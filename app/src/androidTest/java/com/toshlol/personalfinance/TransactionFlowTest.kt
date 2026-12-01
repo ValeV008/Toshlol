@@ -4,6 +4,7 @@ package com.toshlol.personalfinance
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsMatcher
@@ -46,8 +47,11 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import com.toshlol.personalfinance.data.Account
+import com.toshlol.personalfinance.data.AccountType
 import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.AppPreferences
 import com.toshlol.personalfinance.data.CategoryDraft
@@ -56,6 +60,7 @@ import com.toshlol.personalfinance.data.FinanceTag
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.RecurringBudgetDraft
 import com.toshlol.personalfinance.data.RecurringBudgetProgress
+import com.toshlol.personalfinance.data.RoomAccountRepository
 import com.toshlol.personalfinance.data.RoomRecurringBudgetRepository
 import com.toshlol.personalfinance.data.RoomTransactionRepository
 import com.toshlol.personalfinance.data.RoomTransferRepository
@@ -64,6 +69,7 @@ import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import com.toshlol.personalfinance.data.TransferDraft
 import com.toshlol.personalfinance.data.projectMonthlyOverview
+import com.toshlol.personalfinance.ui.viewmodel.TransferAccountEndpoint
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -87,6 +93,9 @@ import java.util.Locale
 private const val ACCOUNT_SELECTION_SWIPE_EDGE_INSET_PX: Float = 1f
 private const val ACCOUNT_SELECTION_SWIPE_END_RATIO: Float = 0.8f
 private const val ACCOUNT_SELECTION_SWIPE_DURATION_MILLIS: Long = 450L
+private const val TRANSFER_LARGE_FONT_SCALE: Float = 1.3f
+private const val TRANSFER_CALENDAR_SEMANTICS_TIMEOUT_MILLIS: Long = 15_000L
+private const val TRANSFER_CALENDAR_WINDOW_TIMEOUT_MILLIS: Long = 5_000L
 
 @RunWith(AndroidJUnit4::class)
 class TransactionFlowTest {
@@ -317,7 +326,7 @@ class TransactionFlowTest {
                 ?.toString() ?: "1.0"
         try {
             device.executeShellCommand("settings put system font_scale 1.3")
-            ui.awaitFontScale(1.3f) { composeRule.activity.resources.configuration.fontScale }
+            ui.awaitFontScale(TRANSFER_LARGE_FONT_SCALE) { composeRule.activity.resources.configuration.fontScale }
             ui.showText("EUR 30.00 this month")
             composeRule.onNodeWithTag("open-account-drawer").performClick()
             composeRule.onNodeWithContentDescription("All accounts selection").assertIsOn().assertHasClickAction()
@@ -1055,10 +1064,8 @@ class TransactionFlowTest {
         composeRule.onNodeWithText("Expense \u00b7 EUR 1.00").assertDoesNotExist()
         ui.clickText("Transfer money")
         ui.showText("New Transfer")
-        composeRule.onNodeWithTag("transfer-source-${accountId("Cash")}").assertIsNotSelected()
-        composeRule.onNodeWithTag("transfer-source-${accountId("Savings")}").assertIsNotSelected()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Cash")}").assertIsNotSelected()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Savings")}").assertIsNotSelected()
+        composeRule.onNodeWithTag("transfer-from-account").assertIsDisplayed()
+        composeRule.onNodeWithTag("transfer-to-account").assertIsDisplayed()
         ui.showText(LocalDate.now().toString(), "transfer-form")
         composeRule.onNodeWithTag("transfer-amount").assertIsDisplayed()
         composeRule.onNodeWithTag("amount-key-1").assertIsDisplayed()
@@ -1074,19 +1081,17 @@ class TransactionFlowTest {
         saveTransferEvidenceScreenshot("transfer-validation")
         assertTrue(isTransferLedgerEmpty())
         ui.enterText("Amount", "10.00", "transfer-form")
-        ui.enterText("Date (YYYY-MM-DD)", "2026-99-99", "transfer-form")
-        ui.clickText("Save")
-        ui.showText("Enter a positive amount and a valid date.", "transfer-form")
-        assertTrue(isTransferLedgerEmpty())
-        ui.enterText("Date (YYYY-MM-DD)", LocalDate.now().toString(), "transfer-form")
         ui.clickText("Save")
         ui.showText("Choose two different Accounts.", "transfer-form")
+        saveTransferEvidenceScreenshot("transfer-invalid-endpoints")
         assertTrue(isTransferLedgerEmpty())
-        composeRule.onNodeWithTag("transfer-source-${accountId("Cash")}").performScrollTo().performClick()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Cash")}").performScrollTo().performClick()
+        selectTransferAccount(TransferAccountEndpoint.FROM, "Cash")
         ui.clickText("Save")
         ui.showText("Choose two different Accounts.", "transfer-form")
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Savings")}").performScrollTo().performClick()
+        selectTransferAccount(TransferAccountEndpoint.TO, "Cash")
+        ui.clickText("Save")
+        ui.showText("Choose two different Accounts.", "transfer-form")
+        selectTransferAccount(TransferAccountEndpoint.TO, "Savings")
         ui.clickText("Save")
         ui.showText("Transfer \u00b7 EUR 10.00")
         showOverviewAccount("Cash", "-10.00")
@@ -1113,9 +1118,9 @@ class TransactionFlowTest {
         ui.showText("No Income activity for this month and Account selection.")
         toggleLedgerAccount("Reserve")
         ui.clickText("+EUR 10.00 \u00b7 Transfer in")
-        composeRule.onNodeWithTag("transfer-amount").assert(hasText("EUR 10.00"))
-        composeRule.onNodeWithTag("transfer-source-${accountId("Cash")}").assertIsSelected()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Reserve")}").assertIsSelected()
+        composeRule.onNodeWithTag("transfer-amount").assert(hasText("10.00"))
+        assertTransferAccountSelected(TransferAccountEndpoint.FROM, "Cash")
+        assertTransferAccountSelected(TransferAccountEndpoint.TO, "Reserve")
         ui.clickText("Cancel")
         navigateTo("Expenses")
         ui.showText("-EUR 10.00 \u00b7 Transfer out")
@@ -1138,8 +1143,8 @@ class TransactionFlowTest {
         ui.enterText("Amount", "4.00", "transfer-form")
         val previousMonthTransferDate: LocalDate = previousMonth.atDay(15)
         ui.enterText("Date (YYYY-MM-DD)", previousMonthTransferDate.toString(), "transfer-form")
-        composeRule.onNodeWithTag("transfer-source-${accountId("Reserve")}").performScrollTo().performClick()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Cash")}").performScrollTo().performClick()
+        selectTransferAccount(TransferAccountEndpoint.FROM, "Reserve")
+        selectTransferAccount(TransferAccountEndpoint.TO, "Cash")
         ui.clickText("Save")
         ui.showText("No Expenses activity for this month and Account selection.")
         ui.showText("EUR 0.00 this month")
@@ -1150,8 +1155,8 @@ class TransactionFlowTest {
         navigateTo("Expenses")
         ui.showText("-EUR 4.00 \u00b7 Transfer out")
         ui.clickText("-EUR 4.00 \u00b7 Transfer out")
-        composeRule.onNodeWithTag("transfer-source-${accountId("Reserve")}").assertIsSelected()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Cash")}").assertIsSelected()
+        assertTransferAccountSelected(TransferAccountEndpoint.FROM, "Reserve")
+        assertTransferAccountSelected(TransferAccountEndpoint.TO, "Cash")
         ui.showText(previousMonthTransferDate.toString(), "transfer-form")
         ui.clickText("Cancel")
         navigateTo("Income")
@@ -1190,23 +1195,116 @@ class TransactionFlowTest {
     }
 
     @Test
-    fun transferEntryRemainsUsableAtLargeFontScale() {
+    fun transferEntryRemainsUsableAtLargeFontScale(): Unit {
+        val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val originalFontScale: String =
+            device
+                .executeShellCommand("settings get system font_scale")
+                .trim()
+                .toFloatOrNull()
+                ?.toString() ?: "1.0"
+        try {
+            device.executeShellCommand("settings put system font_scale $TRANSFER_LARGE_FONT_SCALE")
+            composeRule.activityRule.scenario.recreate()
+            ui.awaitFontScale(TRANSFER_LARGE_FONT_SCALE) { composeRule.activity.resources.configuration.fontScale }
+            composeRule.waitForIdle()
+            ui.clickText("Transfer money")
+            assertLargeFontTransferLayout()
+            saveTransferEvidenceScreenshot("transfer-large-font")
+            ui.enterText("Amount", "0", "transfer-form")
+            ui.clickText("Save")
+            ui.showText("Enter a positive amount", "transfer-form", substring = true)
+            ui.clickText("Cancel")
+            assertTrue(isTransferLedgerEmpty())
+        } finally {
+            device.executeShellCommand("settings put system font_scale $originalFontScale")
+        }
+    }
+
+    private fun selectTransferAccount(
+        endpoint: TransferAccountEndpoint,
+        accountName: String,
+    ): Unit {
+        composeRule.onNodeWithTag(endpoint.fieldTag).performScrollTo().performClick()
+        val accountTag: String = "${endpoint.accountTagPrefix}-${accountId(accountName)}"
+        composeRule.onNodeWithTag(accountTag).performScrollTo().performClick()
+    }
+
+    private fun assertTransferAccountSelected(
+        endpoint: TransferAccountEndpoint,
+        accountName: String,
+    ): Unit {
+        composeRule.onNodeWithTag(endpoint.fieldTag).performClick()
+        val accountTag: String = "${endpoint.accountTagPrefix}-${accountId(accountName)}"
+        composeRule.onNodeWithTag(accountTag).assertIsSelected()
+        composeRule.onNodeWithTag("transfer-picker-done").performClick()
+    }
+
+    @Test
+    fun transferEntryUsesReferenceAccountAndDatePickers(): Unit {
+        prepareTransferAccounts()
         ui.clickText("Transfer money")
+        verifyTransferAccountPickers()
+        verifyTransferCalendarPicker()
+        assertTransferEntryHasNoClassificationFields()
+        saveTransferEvidenceScreenshot("transfer-reference-entry")
+        composeRule.onNodeWithTag("transfer-cancel").performClick()
+    }
+
+    private fun verifyTransferAccountPickers(): Unit {
+        composeRule.onNodeWithTag("transfer-form").assertIsDisplayed()
+        composeRule.onNodeWithTag("transfer-amount").assertIsDisplayed()
+        composeRule.onNodeWithTag("transfer-save").assertHasClickAction()
+        composeRule.onNodeWithTag("transfer-cancel").assertHasClickAction()
+        composeRule.onNodeWithTag("transfer-from-account").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("transfer-from-picker").assertIsDisplayed()
+        composeRule.onNodeWithTag("transfer-source-${accountId("Cash")}").assertIsNotSelected().performClick()
+        composeRule.onNodeWithTag("transfer-from-picker").assertDoesNotExist()
+        composeRule.onNodeWithTag("transfer-to-account").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("transfer-to-picker").assertIsDisplayed()
+        composeRule.onNodeWithTag("transfer-destination-${accountId("Savings")}").assertIsNotSelected().performClick()
+        composeRule.onNodeWithTag("transfer-to-picker").assertDoesNotExist()
+    }
+
+    private fun verifyTransferCalendarPicker(): Unit {
+        composeRule.onNodeWithTag("transfer-date").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("transfer-calendar").assertIsDisplayed()
+        composeRule.onNodeWithTag("transfer-calendar-cancel").performClick()
+        composeRule.waitUntil(TRANSFER_CALENDAR_SEMANTICS_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithTag("transfer-calendar").fetchSemanticsNodes().isEmpty()
+        }
+        val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        assertTrue(
+            "Date picker dialog remained open",
+            device.wait(Until.gone(By.text("Select date")), TRANSFER_CALENDAR_WINDOW_TIMEOUT_MILLIS),
+        )
+        composeRule.onNodeWithTag("transfer-form").assertIsDisplayed()
+    }
+
+    private fun assertTransferEntryHasNoClassificationFields(): Unit {
+        composeRule.onAllNodesWithText("Category").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Tags").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Note").assertCountEquals(0)
+    }
+
+    private fun assertLargeFontTransferLayout(): Unit {
         ui.showText("New Transfer")
-        composeRule.onNodeWithTag("transfer-source-${accountId("Cash")}").assertIsNotSelected()
-        composeRule.onNodeWithTag("transfer-source-${accountId("Savings")}").assertIsNotSelected()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Cash")}").assertIsNotSelected()
-        composeRule.onNodeWithTag("transfer-destination-${accountId("Savings")}").assertIsNotSelected()
-        ui.showText("Date (YYYY-MM-DD)", "transfer-form")
+        val fromAccount: SemanticsNodeInteraction = composeRule.onNodeWithTag("transfer-from-account")
+        val toAccount: SemanticsNodeInteraction = composeRule.onNodeWithTag("transfer-to-account")
+        val date: SemanticsNodeInteraction = composeRule.onNodeWithTag("transfer-date")
+        fromAccount.performScrollTo().assertIsDisplayed().assert(hasText("From Account"))
+        toAccount.performScrollTo().assertIsDisplayed().assert(hasText("To Account"))
+        date.performScrollTo().assertIsDisplayed().assert(hasText("Date"))
+        val fromBounds: Rect = fromAccount.fetchSemanticsNode().boundsInRoot
+        val toBounds: Rect = toAccount.fetchSemanticsNode().boundsInRoot
+        val dateBounds: Rect = date.fetchSemanticsNode().boundsInRoot
+        assertTrue("From and To controls overlap", fromBounds.bottom <= toBounds.top)
+        assertTrue("To and Date controls overlap", toBounds.bottom <= dateBounds.top)
+        composeRule.onNodeWithTag("transfer-amount").assertIsDisplayed().assert(hasText("0.00"))
+        ui.showText("EUR", "transfer-form-content")
         composeRule.onNodeWithTag("amount-key-1").assertIsDisplayed()
         composeRule.onNodeWithTag("transfer-cancel").assertHasClickAction()
         composeRule.onNodeWithTag("transfer-save").assertHasClickAction()
-        saveTransferEvidenceScreenshot("transfer-large-font")
-        ui.enterText("Amount", "0", "transfer-form")
-        ui.clickText("Save")
-        ui.showText("Enter a positive amount", "transfer-form", substring = true)
-        ui.clickText("Cancel")
-        assertTrue(isTransferLedgerEmpty())
     }
 
     @Test
@@ -1293,6 +1391,77 @@ class TransactionFlowTest {
         assertArchivedJourneyReferences(fixture)
         assertArchivedClassificationsUnavailableForNewEntries(fixture)
         verifyReopenedArchivedClassifications(fixture)
+        verifyTransferEntryFromSecondaryFlows()
+    }
+
+    private fun verifyTransferEntryFromSecondaryFlows(): Unit {
+        createTransferReserveAccount()
+        prepareTransferOverview()
+        validateAndSaveSecondaryFlowTransfer()
+        verifySecondaryFlowTransferActivityAndBalances()
+        verifySecondaryFlowTransferHistories()
+    }
+
+    private fun createTransferReserveAccount(): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val accounts: RoomAccountRepository =
+            RoomAccountRepository(
+                AppDatabase.getInstance(context),
+                { "transfer-secondary-account" },
+                { FinanceTestFixtures.FIXED_TIME_MILLIS },
+            )
+        runBlocking {
+            accounts.createAccount("Transfer reserve", AccountType.BANK, 0L, LocalDate.now().toEpochDay())
+        }
+    }
+
+    private fun prepareTransferOverview(): Unit {
+        composeRule.activityRule.scenario.recreate()
+        navigateTo("Overview")
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+        composeRule.onNodeWithContentDescription("Transfer reserve Account selection").performClick().assertIsOn()
+        composeRule.onNodeWithTag("account-drawer-next-month").performClick()
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        ui.showOverview()
+        ui.clickText("Transfer money")
+    }
+
+    private fun validateAndSaveSecondaryFlowTransfer(): Unit {
+        ui.enterText("Amount", "0", "transfer-form")
+        ui.clickText("Save")
+        ui.showText("Enter a positive amount", "transfer-form", substring = true)
+        assertTrue(isTransferLedgerEmpty())
+        ui.enterText("Amount", "17.50", "transfer-form")
+        selectTransferAccount(TransferAccountEndpoint.FROM, "Cash")
+        selectTransferAccount(TransferAccountEndpoint.TO, "Cash")
+        ui.clickText("Save")
+        ui.showText("Choose two different Accounts.", "transfer-form")
+        assertTrue(isTransferLedgerEmpty())
+        selectTransferAccount(TransferAccountEndpoint.TO, "Transfer reserve")
+        ui.clickText("Save")
+    }
+
+    private fun verifySecondaryFlowTransferActivityAndBalances(): Unit {
+        ui.showText("Transfer \u00b7 EUR 17.50")
+        saveTransferEvidenceScreenshot("transfer-paired-activity")
+        showOverviewAccount("Cash", "-17.50")
+        showOverviewAccount("Transfer reserve", "17.50")
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Accounts").performClick()
+    }
+
+    private fun verifySecondaryFlowTransferHistories(): Unit {
+        ui.clickText("View Cash history")
+        ui.showText("-EUR 17.50 \u00b7 Transfer out")
+        ui.showText("To Transfer reserve", substring = true)
+        saveTransferEvidenceScreenshot("transfer-cash-history")
+        ui.clickText("Back")
+        ui.clickText("View Transfer reserve history")
+        ui.showText("+EUR 17.50 \u00b7 Transfer in")
+        ui.showText("From Cash", substring = true)
+        saveTransferEvidenceScreenshot("transfer-reserve-history")
+        ui.clickText("Back")
+        ui.clickText("Back to overview")
     }
 
     private fun verifyEmptyClassificationTabs(): Unit {
@@ -2139,7 +2308,12 @@ class TransactionFlowTest {
     private fun showOverviewAccount(
         name: String,
         amount: String,
-    ): androidx.compose.ui.test.SemanticsNodeInteraction = ui.show(hasText(name) and hasText("EUR $amount"))
+    ): androidx.compose.ui.test.SemanticsNodeInteraction =
+        composeRule
+            .onNodeWithTag("overview-account-$name")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assert(hasText(name) and hasText("EUR $amount"))
 
     private fun showTransactionRow(
         text: String,
@@ -2182,6 +2356,9 @@ class TransactionFlowTest {
     }
 
     private fun saveTransferEvidenceScreenshot(name: String) {
+        composeRule.mainClock.advanceTimeBy(1_000L)
+        composeRule.waitForIdle()
+        UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).waitForIdle()
         val context: Context = ApplicationProvider.getApplicationContext()
         val outputDirectory: File = File(context.getExternalFilesDir(null), "transfer-entry-evidence")
         check(outputDirectory.mkdirs() || outputDirectory.isDirectory)

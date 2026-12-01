@@ -207,6 +207,8 @@ class MainActivity : ComponentActivity() {
                                     form =
                                         TransferFormActions(
                                             close = transactionsViewModel::closeTransferForm,
+                                            openPicker = transactionsViewModel::openTransferPicker,
+                                            closePicker = transactionsViewModel::closeTransferPicker,
                                             save = transactionsViewModel::saveTransfer,
                                             amountChanged = transactionsViewModel::updateAmount,
                                             dateChanged = transactionsViewModel::updateDate,

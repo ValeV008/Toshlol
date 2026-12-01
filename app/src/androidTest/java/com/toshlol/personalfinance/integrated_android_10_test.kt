@@ -173,16 +173,18 @@ class IntegratedAndroid10Test {
     }
 
     private fun selectTransferAccounts(): Unit {
+        composeRule.onNodeWithTag("transfer-from-account").performClick()
         composeRule
-            .onNodeWithContentDescription("Source Account Cash")
+            .onNodeWithContentDescription("From Account Cash")
             .performScrollTo()
             .performClick()
-            .assertIsSelected()
+        ui.showText("Cash", "transfer-form")
+        composeRule.onNodeWithTag("transfer-to-account").performClick()
         composeRule
-            .onNodeWithContentDescription("Destination Account Reserve")
+            .onNodeWithContentDescription("To Account Reserve")
             .performScrollTo()
             .performClick()
-            .assertIsSelected()
+        ui.showText("Reserve", "transfer-form")
     }
 
     private fun createFilteredBudget(): Unit {

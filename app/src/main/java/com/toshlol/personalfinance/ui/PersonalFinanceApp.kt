@@ -60,7 +60,7 @@ import com.toshlol.personalfinance.ui.viewmodel.FirstRunUiState
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
 import kotlinx.coroutines.launch
 
-private val NavigationBlue: Color = Color(0xFF2878B8)
+internal val NavigationBlue: Color = Color(0xFF2878B8)
 
 data class LedgerNavigationActions(
     val selectArea: (String) -> Unit = {},
@@ -117,7 +117,6 @@ data class TagActions(
 
 data class AccountEditorActions(
     val nameChanged: (String) -> Unit,
-    val select: (String) -> Unit,
     val openEditor: (String) -> Unit,
     val beginCreate: () -> Unit,
     val closeEditor: () -> Unit,
@@ -138,6 +137,7 @@ data class OrganizerActions(
     val categories: CategoryActions,
     val tags: TagActions,
     val accounts: AccountEditorActions,
+    val clearError: () -> Unit = {},
 )
 
 data class BudgetScopeActions(
@@ -196,11 +196,17 @@ fun PersonalFinanceApp(
     val coroutineScope = rememberCoroutineScope()
     ModalNavigationDrawer(
         drawerState = drawerState,
-        gesturesEnabled = uiState.isSetupComplete,
+        gesturesEnabled = uiState.isSetupComplete && !(transactionsState.isOrganizerVisible && transactionsState.isSaving),
         drawerContent = {
             ModalDrawerSheet {
                 if (uiState.isSetupComplete) {
                     Column(Modifier.fillMaxSize()) {
+                        val selectedArea: String =
+                            when {
+                                transactionsState.isOrganizerVisible -> "Categories & Tags"
+                                transactionsState.selectedArea == "Income" -> "Incomes"
+                                else -> transactionsState.selectedArea
+                            }
                         Text("Navigate", Modifier.padding(20.dp), style = MaterialTheme.typography.titleLarge)
                         listOf("Overview", "Expenses", "Incomes", "Budgets", "Categories & Tags", "Accounts").forEach { destination ->
                             TextButton(
@@ -214,23 +220,7 @@ fun PersonalFinanceApp(
                                 },
                                 modifier =
                                     Modifier.fillMaxWidth().testTag("drawer-$destination").semantics {
-                                        val selectedArea: String =
-                                            if (transactionsState.selectedArea ==
-                                                "Income"
-                                            ) {
-                                                "Incomes"
-                                            } else {
-                                                transactionsState.selectedArea
-                                            }
-                                        val isSelected: Boolean =
-                                            if (destination ==
-                                                "Categories & Tags"
-                                            ) {
-                                                transactionsState.isOrganizerVisible
-                                            } else {
-                                                selectedArea == destination
-                                            }
-                                        stateDescription = if (isSelected) "Current section" else "Section"
+                                        stateDescription = if (selectedArea == destination) "Current section" else "Section"
                                     },
                             ) { Text(destination, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) }
                         }
@@ -242,7 +232,7 @@ fun PersonalFinanceApp(
                             },
                             modifier =
                                 Modifier.fillMaxWidth().testTag("drawer-Settings").semantics {
-                                    stateDescription = if (transactionsState.selectedArea == "Settings") "Current section" else "Section"
+                                    stateDescription = if (selectedArea == "Settings") "Current section" else "Section"
                                 },
                         ) { Text("Settings", modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) }
                     }
@@ -315,6 +305,7 @@ fun PersonalFinanceApp(
                             CategoryTagScreen(
                                 state = transactionsState,
                                 actions = actions.organizer,
+                                onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Budgets" ->
                             BudgetsScreen(
@@ -509,6 +500,8 @@ internal data class SettingsActions(
 internal fun ShowPersonalFinanceTopNavigation(
     selectedArea: String,
     onOpenDrawer: () -> Unit,
+    onBack: (() -> Unit)? = null,
+    enabled: Boolean = true,
 ): Unit {
     val areaLabel: String = if (selectedArea == "Income") "Incomes" else selectedArea
     Row(
@@ -518,6 +511,7 @@ internal fun ShowPersonalFinanceTopNavigation(
     ) {
         TextButton(
             onClick = onOpenDrawer,
+            enabled = enabled,
             modifier =
                 Modifier.heightIn(min = 48.dp).testTag("open-navigation-drawer").semantics {
                     contentDescription = "Open navigation drawer"
@@ -527,8 +521,18 @@ internal fun ShowPersonalFinanceTopNavigation(
             areaLabel,
             color = Color.White,
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.testTag("current-area").semantics { stateDescription = "Current section" },
+            modifier = Modifier.weight(1f).testTag("current-area").semantics { stateDescription = "Current section" },
         )
+        if (onBack != null) {
+            TextButton(
+                onClick = onBack,
+                enabled = enabled,
+                modifier =
+                    Modifier.heightIn(min = 48.dp).testTag("section-back").semantics {
+                        contentDescription = "Back to previous screen"
+                    },
+            ) { Text("‹", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+        }
     }
 }
 

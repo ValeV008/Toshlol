@@ -1,0 +1,145 @@
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.IntegratedAndroid10Test
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.IntegratedAndroid10Test:
+INSTRUMENTATION_STATUS: test=operateRedesignedAppOnAndroid10
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.IntegratedAndroid10Test
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=operateRedesignedAppOnAndroid10
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.CategoryTagAccessibilityTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.CategoryTagAccessibilityTest:
+INSTRUMENTATION_STATUS: test=operateClassificationManagementAtLargeFont
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.CategoryTagAccessibilityTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=operateClassificationManagementAtLargeFont
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.CategoryTagAccessibilityTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=showEmptyAndErrorStatesAtLargeFont
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.CategoryTagAccessibilityTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=showEmptyAndErrorStatesAtLargeFont
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.TransactionFlowTest:
+INSTRUMENTATION_STATUS: test=recordAndEditTransferThroughFullScreenEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:183)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateTo(TransactionFlowTest.kt:2094)
+	at com.toshlol.personalfinance.TransactionFlowTest.renameAccountAndVerifyBalance(TransactionFlowTest.kt:2427)
+	at com.toshlol.personalfinance.TransactionFlowTest.recordAndEditTransferThroughFullScreenEntry(TransactionFlowTest.kt:1083)
+
+INSTRUMENTATION_STATUS: stream=
+Error in recordAndEditTransferThroughFullScreenEntry(com.toshlol.personalfinance.TransactionFlowTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:183)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateTo(TransactionFlowTest.kt:2094)
+	at com.toshlol.personalfinance.TransactionFlowTest.renameAccountAndVerifyBalance(TransactionFlowTest.kt:2427)
+	at com.toshlol.personalfinance.TransactionFlowTest.recordAndEditTransferThroughFullScreenEntry(TransactionFlowTest.kt:1083)
+
+INSTRUMENTATION_STATUS: test=recordAndEditTransferThroughFullScreenEntry
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=createCategoryAndTagThenAssignThemToAnExpense
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:183)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateTo(TransactionFlowTest.kt:2094)
+	at com.toshlol.personalfinance.TransactionFlowTest.renameAccountAndVerifyBalance(TransactionFlowTest.kt:2427)
+	at com.toshlol.personalfinance.TransactionFlowTest.createCategoryAndTagThenAssignThemToAnExpense(TransactionFlowTest.kt:1243)
+
+INSTRUMENTATION_STATUS: stream=
+Error in createCategoryAndTagThenAssignThemToAnExpense(com.toshlol.personalfinance.TransactionFlowTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:183)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateTo(TransactionFlowTest.kt:2094)
+	at com.toshlol.personalfinance.TransactionFlowTest.renameAccountAndVerifyBalance(TransactionFlowTest.kt:2427)
+	at com.toshlol.personalfinance.TransactionFlowTest.createCategoryAndTagThenAssignThemToAnExpense(TransactionFlowTest.kt:1243)
+
+INSTRUMENTATION_STATUS: test=createCategoryAndTagThenAssignThemToAnExpense
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 242.29
+There were 2 failures:
+1) recordAndEditTransferThroughFullScreenEntry(com.toshlol.personalfinance.TransactionFlowTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:183)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateTo(TransactionFlowTest.kt:2094)
+	at com.toshlol.personalfinance.TransactionFlowTest.renameAccountAndVerifyBalance(TransactionFlowTest.kt:2427)
+	at com.toshlol.personalfinance.TransactionFlowTest.recordAndEditTransferThroughFullScreenEntry(TransactionFlowTest.kt:1083)
+2) createCategoryAndTagThenAssignThemToAnExpense(com.toshlol.personalfinance.TransactionFlowTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:183)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText(FinanceUiDriver.kt:69)
+	at com.toshlol.personalfinance.FinanceUiDriver.showText$default(FinanceUiDriver.kt:65)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateTo(TransactionFlowTest.kt:2094)
+	at com.toshlol.personalfinance.TransactionFlowTest.renameAccountAndVerifyBalance(TransactionFlowTest.kt:2427)
+	at com.toshlol.personalfinance.TransactionFlowTest.createCategoryAndTagThenAssignThemToAnExpense(TransactionFlowTest.kt:1243)
+
+FAILURES!!!
+Tests run: 5,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

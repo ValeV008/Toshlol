@@ -44,6 +44,22 @@ import java.util.Locale
 class FinanceUiDriver(
     private val rule: ComposeTestRule,
 ) {
+    @Suppress("ktlint:standard:no-unit-return")
+    fun closeClassificationManagement(): Unit {
+        click(hasTestTag("section-back"))
+        rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodesWithTag("classification-screen").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Suppress("ktlint:standard:no-unit-return")
+    fun awaitFontScale(
+        expected: Float,
+        readActivityFontScale: () -> Float,
+    ): Unit {
+        rule.waitUntil(TIMEOUT_MILLIS) {
+            runCatching { kotlin.math.abs(readActivityFontScale() - expected) < 0.01f }.getOrDefault(false)
+        }
+    }
+
     fun showOverview() {
         rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodesWithTag("overview-root").fetchSemanticsNodes().size == 1 }
         showText("CLOSING BALANCE")
@@ -160,13 +176,14 @@ class FinanceUiDriver(
                 "Tag name" -> "tag-editor"
                 else -> null
             }
-        val field: SemanticsNodeInteraction =
-            if (editorTag != null && rule.onAllNodesWithTag(editorTag).fetchSemanticsNodes().isNotEmpty()) {
-                showText(label, editorTag)
-            } else {
-                showText(label, containerTag)
-            }
-        if (editorTag != null) field.performSemanticsAction(SemanticsActions.RequestFocus).assertIsFocused()
+        val fieldContainer: String? =
+            editorTag?.takeIf { rule.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty() } ?: containerTag
+        val field: SemanticsNodeInteraction = showText(label, fieldContainer)
+        if (editorTag != null) {
+            val enabledField: SemanticsMatcher = scopeToContainer(hasText(label) and isEnabled(), fieldContainer)
+            rule.waitUntil(TIMEOUT_MILLIS) { rule.onAllNodes(enabledField).fetchSemanticsNodes().size == 1 }
+            field.performSemanticsAction(SemanticsActions.RequestFocus).assertIsFocused()
+        }
         field.performTextReplacement(value)
         if (editorTag != null) field.assert(hasText(value))
         dismissKeyboard()

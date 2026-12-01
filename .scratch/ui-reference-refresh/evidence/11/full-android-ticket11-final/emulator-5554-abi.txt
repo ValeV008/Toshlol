@@ -1,0 +1,2 @@
+adb -s emulator-5554 shell getprop ro.product.cpu.abi
+x86_64

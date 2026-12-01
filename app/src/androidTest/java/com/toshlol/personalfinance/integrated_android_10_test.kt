@@ -89,10 +89,11 @@ class IntegratedAndroid10Test {
         ui.enterText("Category name", "Food", "category-tag-list")
         ui.clickText("Add category", "category-tag-list")
         ui.showText("Food · expense", "category-tag-list")
+        composeRule.onNodeWithTag("classification-tab-Tags").performClick()
         ui.enterText("Tag name", "Weekend", "category-tag-list")
         ui.clickText("Add tag", "category-tag-list")
         capture("categories-tags-integrated.png")
-        composeRule.onNodeWithTag("classification-back").performClick()
+        ui.closeClassificationManagement()
         ui.showOverview()
     }
 
@@ -333,12 +334,14 @@ class IntegratedAndroid10Test {
         assertTrue("Android document picker did not show storage locations", rootsButton != null)
         rootsButton!!.click()
         val downloadsLocation: androidx.test.uiautomator.UiObject2? =
-            device.wait(Until.findObject(By.text("Downloads")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
+            device.wait(Until.findObject(By.res("android:id/title").text("Downloads")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Downloads was not available in Android Documents", downloadsLocation != null)
         downloadsLocation!!.click()
-        device.pressBack()
         val saveButton: androidx.test.uiautomator.UiObject2? =
-            device.wait(Until.findObject(By.text(Pattern.compile("(?i)^save$"))), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
+            device.wait(
+                Until.findObject(By.pkg("com.android.documentsui").text(Pattern.compile("(?i)^save$"))),
+                DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS,
+            )
         assertTrue("Android document picker did not show Save", saveButton != null)
         val backupNameField: androidx.test.uiautomator.UiObject2? =
             device.wait(Until.findObject(By.clazz("android.widget.EditText")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)

@@ -32,7 +32,6 @@ import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import com.toshlol.personalfinance.data.TransferDraft
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExternalResource
@@ -110,13 +109,11 @@ class MonthlyLedgerTest {
         composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
         ui.showText("Salary source")
         val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-        val originalFontScale: String = device.executeShellCommand("settings get system font_scale").trim().ifEmpty { "1.0" }
+        val originalFontSetting: Float? = device.executeShellCommand("settings get system font_scale").trim().toFloatOrNull()
+        val originalFontScale: Float = composeRule.activity.resources.configuration.fontScale
         try {
             device.executeShellCommand("settings put system font_scale 1.3")
-            composeRule.activityRule.scenario.recreate()
-            composeRule.activityRule.scenario.onActivity { activity ->
-                assertTrue(activity.resources.configuration.fontScale >= 1.2f)
-            }
+            ui.awaitFontScale(1.3f) { composeRule.activity.resources.configuration.fontScale }
             composeRule.waitUntil(15_000L) {
                 composeRule.onAllNodesWithTag("ledger-heading-Income").fetchSemanticsNodes().size == 1
             }
@@ -128,8 +125,16 @@ class MonthlyLedgerTest {
             composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
             saveEvidenceScreenshot("category-drill-down-large-font")
         } finally {
-            device.executeShellCommand("settings put system font_scale $originalFontScale")
-            composeRule.activityRule.scenario.recreate()
+            val restoreFontSetting: String =
+                if (originalFontSetting ==
+                    null
+                ) {
+                    "settings delete system font_scale"
+                } else {
+                    "settings put system font_scale $originalFontSetting"
+                }
+            device.executeShellCommand(restoreFontSetting)
+            ui.awaitFontScale(originalFontScale) { composeRule.activity.resources.configuration.fontScale }
         }
     }
 

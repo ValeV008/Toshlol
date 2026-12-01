@@ -1,0 +1,140 @@
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.CategoryTagPersistenceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.CategoryTagPersistenceTest:
+INSTRUMENTATION_STATUS: test=classificationNamesArchivesAndBudgetReferencesPersistAfterDatabaseReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.CategoryTagPersistenceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=classificationNamesArchivesAndBudgetReferencesPersistAfterDatabaseReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.TransactionFlowTest:
+INSTRUMENTATION_STATUS: test=manageTextOnlyDirectionScopedCategories
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=manageTextOnlyDirectionScopedCategories
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=operateAdaptedSecondaryFlows
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to assert the following: (Selected = 'true')
+Semantics of the node:
+Node #1654 at (l=0.0, t=252.0, r=540.0, b=396.0)px, Tag: 'classification-tab-Categories'
+Selected = 'false'
+Role = 'Tab'
+Text = '[Categories]'
+[Disabled]
+Actions = [OnClick, SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+MergeDescendants = 'true'
+Has 1 sibling
+Selector used: (TestTag = 'classification-tab-Categories')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:265)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+	at androidx.compose.ui.test.AssertionsKt.assertIsSelected(Assertions.kt:84)
+	at com.toshlol.personalfinance.TransactionFlowTest.selectClassificationTab(TransactionFlowTest.kt:2397)
+	at com.toshlol.personalfinance.TransactionFlowTest.archiveJourneyClassifications(TransactionFlowTest.kt:1600)
+	at com.toshlol.personalfinance.TransactionFlowTest.operateAdaptedSecondaryFlows(TransactionFlowTest.kt:1278)
+
+INSTRUMENTATION_STATUS: stream=
+Error in operateAdaptedSecondaryFlows(com.toshlol.personalfinance.TransactionFlowTest):
+java.lang.AssertionError: Failed to assert the following: (Selected = 'true')
+Semantics of the node:
+Node #1654 at (l=0.0, t=252.0, r=540.0, b=396.0)px, Tag: 'classification-tab-Categories'
+Selected = 'false'
+Role = 'Tab'
+Text = '[Categories]'
+[Disabled]
+Actions = [OnClick, SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+MergeDescendants = 'true'
+Has 1 sibling
+Selector used: (TestTag = 'classification-tab-Categories')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:265)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+	at androidx.compose.ui.test.AssertionsKt.assertIsSelected(Assertions.kt:84)
+	at com.toshlol.personalfinance.TransactionFlowTest.selectClassificationTab(TransactionFlowTest.kt:2397)
+	at com.toshlol.personalfinance.TransactionFlowTest.archiveJourneyClassifications(TransactionFlowTest.kt:1600)
+	at com.toshlol.personalfinance.TransactionFlowTest.operateAdaptedSecondaryFlows(TransactionFlowTest.kt:1278)
+
+INSTRUMENTATION_STATUS: test=operateAdaptedSecondaryFlows
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=manageIndependentAndAssociatedTags
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=manageIndependentAndAssociatedTags
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=refreshClassificationChoicesWithoutResettingMonth
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=refreshClassificationChoicesWithoutResettingMonth
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 143.162
+There was 1 failure:
+1) operateAdaptedSecondaryFlows(com.toshlol.personalfinance.TransactionFlowTest)
+java.lang.AssertionError: Failed to assert the following: (Selected = 'true')
+Semantics of the node:
+Node #1654 at (l=0.0, t=252.0, r=540.0, b=396.0)px, Tag: 'classification-tab-Categories'
+Selected = 'false'
+Role = 'Tab'
+Text = '[Categories]'
+[Disabled]
+Actions = [OnClick, SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+MergeDescendants = 'true'
+Has 1 sibling
+Selector used: (TestTag = 'classification-tab-Categories')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:265)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+	at androidx.compose.ui.test.AssertionsKt.assertIsSelected(Assertions.kt:84)
+	at com.toshlol.personalfinance.TransactionFlowTest.selectClassificationTab(TransactionFlowTest.kt:2397)
+	at com.toshlol.personalfinance.TransactionFlowTest.archiveJourneyClassifications(TransactionFlowTest.kt:1600)
+	at com.toshlol.personalfinance.TransactionFlowTest.operateAdaptedSecondaryFlows(TransactionFlowTest.kt:1278)
+
+FAILURES!!!
+Tests run: 5,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

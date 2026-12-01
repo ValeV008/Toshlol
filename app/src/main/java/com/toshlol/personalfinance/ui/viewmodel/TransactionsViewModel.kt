@@ -217,6 +217,8 @@ class TransactionsViewModel(
                 selectedArea = area,
                 accountHistoryAccountId = null,
                 isAccountEditorVisible = false,
+                isOrganizerVisible = false,
+                error = uiState.value.error.takeUnless { uiState.value.isOrganizerVisible },
             )
     }
 
@@ -682,6 +684,10 @@ class TransactionsViewModel(
         mutableUiState.value = uiState.value.copy(isOrganizerVisible = true, error = null)
     }
 
+    fun clearClassificationError(): Unit {
+        mutableUiState.value = uiState.value.copy(error = null)
+    }
+
     fun updateAccountName(value: String) {
         mutableUiState.value = uiState.value.copy(accountNameDraft = value, error = null)
     }
@@ -847,6 +853,7 @@ class TransactionsViewModel(
 
     @Suppress("ktlint:standard:no-unit-return")
     fun closeOrganizer(): Unit {
+        if (uiState.value.isSaving) return
         mutableUiState.value = uiState.value.copy(isSaving = true, error = null)
         viewModelScope.launch {
             try {
@@ -1100,6 +1107,7 @@ class TransactionsViewModel(
     @Suppress("ktlint:standard:no-unit-return")
     fun saveCategory(): Unit {
         val state: TransactionsUiState = uiState.value
+        if (state.isSaving) return
         mutableUiState.value = state.copy(isSaving = true, error = null)
         viewModelScope.launch {
             try {
@@ -1138,6 +1146,7 @@ class TransactionsViewModel(
     @Suppress("ktlint:standard:no-unit-return")
     fun saveTag(): Unit {
         val state: TransactionsUiState = uiState.value
+        if (state.isSaving) return
         mutableUiState.value = state.copy(isSaving = true, error = null)
         viewModelScope.launch {
             try {
@@ -1162,6 +1171,7 @@ class TransactionsViewModel(
         errorMessage: String,
         archive: suspend () -> CategoryTagSnapshot,
     ): Unit {
+        if (uiState.value.isSaving) return
         mutableUiState.value = uiState.value.copy(isSaving = true, error = null)
         viewModelScope.launch {
             try {

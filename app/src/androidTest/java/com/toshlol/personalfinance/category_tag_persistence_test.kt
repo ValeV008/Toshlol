@@ -21,6 +21,8 @@ import com.toshlol.personalfinance.data.RoomTransactionRepository
 import com.toshlol.personalfinance.data.TagDraft
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
+import com.toshlol.personalfinance.data.TransactionSplitDraft
+import com.toshlol.personalfinance.data.TransactionSplitPartDraft
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -81,11 +83,20 @@ class CategoryTagPersistenceTest {
         database: AppDatabase,
         expected: PersistentClassificationState,
     ): Unit {
-        val transaction: FinanceTransaction = RoomTransactionRepository(database).loadTransactions().single()
-        assertEquals(expected.transactionId, transaction.id)
+        val repository: RoomTransactionRepository = RoomTransactionRepository(database)
+        val transactions: List<FinanceTransaction> = repository.loadTransactions()
+        val transaction: FinanceTransaction = transactions.single { entry: FinanceTransaction -> entry.id == expected.transactionId }
         assertEquals(1_250L, transaction.amountMinor)
         assertEquals(expected.categoryId, transaction.categoryId)
         assertEquals(listOf(expected.tagId), transaction.tagIds)
+        val classifiedPart: FinanceTransaction = transactions.single { entry: FinanceTransaction -> entry.id == expected.classifiedPartId }
+        assertEquals("Groceries", classifiedPart.categoryName)
+        assertEquals(listOf("Dinner"), classifiedPart.tagNames)
+        assertEquals(expected.categoryId, classifiedPart.categoryId)
+        assertEquals(listOf(expected.tagId), classifiedPart.tagIds)
+        val related: List<FinanceTransaction> = repository.loadRelatedParts(classifiedPart.id)
+        assertEquals(2, related.size)
+        assertEquals(800L, related.sumOf(FinanceTransaction::amountMinor))
     }
 
     private suspend fun assertPersistedBudgetReferences(
@@ -95,7 +106,7 @@ class CategoryTagPersistenceTest {
         val budget: RecurringBudgetProgress = RoomRecurringBudgetRepository(database).load(expected.month).single()
         assertEquals(setOf(expected.categoryId), budget.restrictions.categoryIds)
         assertEquals(setOf(expected.tagId), budget.restrictions.tagIds)
-        assertEquals(1_250L, budget.totals.spentMinor)
+        assertEquals(1_750L, budget.totals.spentMinor)
     }
 
     private suspend fun createClassificationsAndReferences(databaseName: String): PersistentClassificationState {
@@ -134,7 +145,29 @@ class CategoryTagPersistenceTest {
                         tagIds = setOf(tag.id),
                     ),
                 ).single()
-        return PersistentClassificationState(category.id, tag.id, transaction.id, YearMonth.from(LocalDate.now()))
+        val partId: String = createClassifiedSplit(fixtures, transaction, category.id, tag.id)
+        return PersistentClassificationState(category.id, tag.id, transaction.id, partId, YearMonth.from(LocalDate.now()))
+    }
+
+    private suspend fun createClassifiedSplit(
+        fixtures: FinanceTestFixtures,
+        transaction: FinanceTransaction,
+        categoryId: String,
+        tagId: String,
+    ): String {
+        val original: FinanceTransaction =
+            fixtures.transactions
+                .save(TransactionDraft(null, transaction.accountId, 800, transaction.direction, transaction.date, null))
+                .single { entry: FinanceTransaction -> entry.id != transaction.id }
+        val parts: List<FinanceTransaction> =
+            fixtures.transactions.createSplit(
+                TransactionSplitDraft(
+                    original.id,
+                    original.updatedAt,
+                    listOf(TransactionSplitPartDraft(500, categoryId, setOf(tagId)), TransactionSplitPartDraft(300)),
+                ),
+            )
+        return parts.single { entry: FinanceTransaction -> entry.splitGroupId != null && entry.categoryId == categoryId }.id
     }
 
     private suspend fun saveClassificationBudget(
@@ -165,6 +198,7 @@ class CategoryTagPersistenceTest {
         val categoryId: String,
         val tagId: String,
         val transactionId: String,
+        val classifiedPartId: String,
         val month: YearMonth,
     )
 }

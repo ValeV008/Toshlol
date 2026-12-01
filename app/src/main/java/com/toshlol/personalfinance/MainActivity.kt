@@ -221,6 +221,7 @@ class MainActivity : ComponentActivity() {
                                 OrganizerActions(
                                     open = transactionsViewModel::showOrganizer,
                                     close = transactionsViewModel::closeOrganizer,
+                                    clearError = transactionsViewModel::clearClassificationError,
                                     categories =
                                         CategoryActions(
                                             nameChanged = transactionsViewModel::updateCategoryName,
@@ -242,7 +243,6 @@ class MainActivity : ComponentActivity() {
                                     accounts =
                                         AccountEditorActions(
                                             nameChanged = transactionsViewModel::updateAccountName,
-                                            select = transactionsViewModel::selectAccountForEditing,
                                             openEditor = transactionsViewModel::showAccountEditor,
                                             beginCreate = transactionsViewModel::beginCreateAccount,
                                             closeEditor = transactionsViewModel::closeAccountEditor,

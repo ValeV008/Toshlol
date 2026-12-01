@@ -5,6 +5,7 @@ package com.toshlol.personalfinance
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
@@ -21,6 +22,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnySibling
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -47,6 +49,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.AppDatabase
+import com.toshlol.personalfinance.data.AppPreferences
 import com.toshlol.personalfinance.data.CategoryDraft
 import com.toshlol.personalfinance.data.FinanceCategory
 import com.toshlol.personalfinance.data.FinanceTag
@@ -163,7 +166,7 @@ class TransactionFlowTest {
         }
         navigateTo("Categories & Tags")
         ui.showText("Category name", "category-tag-list")
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         navigateTo("Budgets")
         ui.showText("All budgets")
         navigateTo("Accounts")
@@ -304,6 +307,7 @@ class TransactionFlowTest {
         navigateTo("Incomes")
         ui.showText("No Income activity for this month and Account selection.")
         saveEvidenceScreenshot("ui-reference-refresh-05", "incomes-empty.png")
+        selectAndPersistBothLedgerAccounts()
         val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         val originalFontScale: String =
             device
@@ -313,10 +317,10 @@ class TransactionFlowTest {
                 ?.toString() ?: "1.0"
         try {
             device.executeShellCommand("settings put system font_scale 1.3")
-            composeRule.activityRule.scenario.recreate()
-            composeRule.activityRule.scenario.onActivity { activity -> assertTrue(activity.resources.configuration.fontScale >= 1.2f) }
+            ui.awaitFontScale(1.3f) { composeRule.activity.resources.configuration.fontScale }
+            ui.showText("EUR 30.00 this month")
             composeRule.onNodeWithTag("open-account-drawer").performClick()
-            composeRule.onNodeWithContentDescription("All accounts selection").performClick().assertIsOn()
+            composeRule.onNodeWithContentDescription("All accounts selection").assertIsOn().assertHasClickAction()
             composeRule.onNodeWithTag("account-drawer-close").performClick()
             navigateTo("Expenses")
             composeRule.onNodeWithText("Transfer money").assertIsDisplayed()
@@ -326,8 +330,20 @@ class TransactionFlowTest {
             saveEvidenceScreenshot("ui-reference-refresh-05", "incomes-large-font.png")
         } finally {
             device.executeShellCommand("settings put system font_scale $originalFontScale")
-            composeRule.activityRule.scenario.recreate()
+            ui.awaitFontScale(originalFontScale.toFloat()) { composeRule.activity.resources.configuration.fontScale }
         }
+    }
+
+    private fun selectAndPersistBothLedgerAccounts(): Unit {
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+        val bulkSelection: SemanticsMatcher = hasContentDescription("All accounts selection")
+        composeRule.onNode(bulkSelection).assertIsOff()
+        ui.click(bulkSelection)
+        ui.show(bulkSelection and SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.On))
+        val preferences: AppPreferences = AppPreferences(getApplicationContext())
+        val expectedIds: Set<String> = setOf(accountId("Cash"), accountId("Savings"))
+        composeRule.waitUntil(15_000L) { runBlocking { preferences.loadOverviewAccountIds() } == expectedIds }
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
     }
 
     private fun seedOverviewTransferFixture(): Unit {
@@ -1023,24 +1039,7 @@ class TransactionFlowTest {
     @Suppress("ktlint:standard:no-unit-return")
     fun recordAndEditTransferThroughFullScreenEntry(): Unit {
         val previousMonth: YearMonth = YearMonth.now().minusMonths(1)
-        openOrganizer()
-        ui.clickText("Manage accounts", "category-tag-list")
-        ui.enterText("New account name", "Savings", "category-tag-list")
-        ui.enterText("New account opening balance", "3.00", "category-tag-list")
-        ui.clickText("Create account", "category-tag-list")
-        ui.showText("Savings \u00b7 Bank \u00b7 EUR 3.00", "category-tag-list")
-        ui.click(hasText("Edit Cash", substring = true), "category-tag-list")
-        ui.click(hasText("Edit Savings", substring = true), "category-tag-list")
-        ui.enterText("Account opening balance", "5.00", "category-tag-list")
-        ui.enterText("Account opening date (YYYY-MM-DD)", "2026-01-01", "category-tag-list")
-        ui.clickText("Save account details", "category-tag-list")
-        ui.showText("Savings \u00b7 Bank \u00b7 EUR 5.00", "category-tag-list")
-        ui.click(hasText("Edit Cash", substring = true), "category-tag-list")
-        ui.enterText("Account opening date (YYYY-MM-DD)", LocalDate.now().toString(), "category-tag-list")
-        ui.clickText("Save account details", "category-tag-list")
-        ui.click(hasText("Edit Savings", substring = true), "category-tag-list")
-        ui.showText("2026-01-01", "category-tag-list")
-        closeClassificationManagement()
+        prepareTransferAccounts()
         ui.clickText("Add expense")
         ui.enterText("Amount", "1.00", "transaction-form")
         ui.enterText("Date (YYYY-MM-DD)", previousMonth.atEndOfMonth().toString(), "transaction-form")
@@ -1095,13 +1094,7 @@ class TransactionFlowTest {
         ui.showOverview()
         composeRule.onAllNodesWithText("0.00").assertCountEquals(3)
         composeRule.onNodeWithText("Expense \u00b7 EUR 1.00").assertDoesNotExist()
-        openOrganizer()
-        ui.clickText("Manage accounts", "category-tag-list")
-        ui.click(hasText("Editing Savings", substring = true), "category-tag-list")
-        ui.enterText("Account name", "Reserve", "category-tag-list")
-        ui.clickText("Save account details", "category-tag-list")
-        ui.showText("Reserve \u00b7 Bank \u00b7 EUR 15.00", "category-tag-list")
-        closeClassificationManagement()
+        renameAccountAndVerifyBalance("Savings", "Reserve", "15.00")
         showOverviewAccount("Cash", "-10.00").performClick()
         ui.showText("Cash history")
         ui.showText("-EUR 10.00 \u00b7 Transfer out")
@@ -1236,14 +1229,16 @@ class TransactionFlowTest {
     @Test
     fun createCategoryAndTagThenAssignThemToAnExpense() {
         createFoodCategory()
+        selectClassificationTab("Tags")
         ui.enterText("Tag name", "Lunch", "category-tag-list")
         composeRule.onNode(hasText("Lunch") and hasSetTextAction()).performImeAction()
         ui.clickText("Add tag", "category-tag-list")
         ui.show(hasText("Lunch") and !hasSetTextAction(), "category-tag-list")
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         openOrganizer()
+        selectClassificationTab("Tags")
         ui.show(hasText("Lunch") and !hasSetTextAction(), "category-tag-list")
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         ui.clickText("Add expense")
         ui.enterText("Amount", "8.25", "transaction-form")
         ui.clickText("Food", "transaction-form")
@@ -1259,14 +1254,7 @@ class TransactionFlowTest {
         ui.showText("Expense \u00b7 EUR 8.25")
         ui.showText("Food", substring = true)
         ui.showText("Lunch", substring = true)
-        openOrganizer()
-        ui.clickText("Manage accounts", "category-tag-list")
-        val accountNameField: SemanticsNodeInteraction = ui.showText("Account name", "category-tag-list")
-        accountNameField.performTextReplacement("Wallet")
-        accountNameField.assert(hasText("Wallet"))
-        ui.clickText("Save account details", "category-tag-list")
-        ui.showText("Wallet \u00b7 Cash \u00b7 EUR -8.25", "category-tag-list", substring = true)
-        closeClassificationManagement()
+        renameAccountAndVerifyBalance("Cash", "Wallet", "-8.25")
         showOverviewAccount("Wallet", "-8.25")
     }
 
@@ -1275,6 +1263,10 @@ class TransactionFlowTest {
         openOrganizer()
         composeRule.onNodeWithText("Choose Category icon").assertDoesNotExist()
         val categories: DirectionScopedCategories = createDirectionScopedCategories()
+        selectClassificationTab("Tags")
+        ui.showText("Utilities Category \u00b7 expense", "tag-editor")
+        ui.showText("Utilities Category \u00b7 income", "tag-editor")
+        selectClassificationTab("Categories")
         assertDuplicateCategoryRejected()
         renameExpenseCategory(categories.expense)
         renameIncomeCategory(categories.income)
@@ -1289,15 +1281,40 @@ class TransactionFlowTest {
     }
 
     @Test
-    fun renameAndArchiveClassificationsWithoutChangingTransactions(): Unit {
+    fun operateAdaptedSecondaryFlows(): Unit {
+        openOrganizer()
+        verifyEmptyClassificationTabs()
+        ui.closeClassificationManagement()
         val fixture: ClassificationJourneyFixture = createClassificationJourneyFixture()
         showPreviousMonthBudget(fixture)
         renameJourneyClassifications(fixture)
         assertRenamedJourneyHistory(fixture)
         archiveJourneyClassifications(fixture)
         assertArchivedJourneyReferences(fixture)
-        assertArchivedClassificationsUnavailableForNewEntries()
+        assertArchivedClassificationsUnavailableForNewEntries(fixture)
+        verifyReopenedArchivedClassifications(fixture)
     }
+
+    private fun verifyEmptyClassificationTabs(): Unit {
+        composeRule.onNodeWithTag("classification-tab-Categories").assertIsSelected()
+        composeRule.onNodeWithTag("tag-editor").assertDoesNotExist()
+        ui.showText("No Categories yet.", "category-tag-list")
+        captureClassification("categories-empty.png")
+        ui.clickText("Add category", "category-tag-list")
+        ui.showText("Enter a name.")
+        composeRule.onNodeWithTag("classification-error").assertIsDisplayed()
+        captureClassification("categories-validation.png")
+        selectClassificationTab("Tags")
+        composeRule.onNodeWithTag("category-editor").assertDoesNotExist()
+        composeRule.onNodeWithTag("classification-error").assertDoesNotExist()
+        ui.showText("No Tags yet.", "category-tag-list")
+        captureClassification("tags-empty.png")
+        composeRule.activityRule.scenario.recreate()
+        composeRule.onNodeWithTag("classification-tab-Tags").assertIsSelected()
+    }
+
+    private fun captureClassification(fileName: String): Unit =
+        saveTestScreenshot("ui-reference-refresh-11", fileName, composeRule.onNodeWithTag("classification-screen"))
 
     @Test
     fun refreshClassificationChoicesWithoutResettingMonth(): Unit {
@@ -1312,11 +1329,7 @@ class TransactionFlowTest {
         composeRule.onNodeWithTag("category-direction-EXPENSE").assertIsSelected()
         ui.clickText("Add category", "category-tag-list")
         val expenseCategory: FinanceCategory = findCategory("Utilities", TransactionDirection.EXPENSE)
-        composeRule
-            .onNodeWithTag("category-direction-INCOME")
-            .performScrollTo()
-            .performClick()
-            .assertIsSelected()
+        selectCategoryDirection(TransactionDirection.INCOME)
         ui.enterText("Category name", "Utilities", "category-tag-list")
         ui.clickText("Add category", "category-tag-list")
         val incomeCategory: FinanceCategory = findCategory("Utilities", TransactionDirection.INCOME)
@@ -1325,16 +1338,18 @@ class TransactionFlowTest {
     }
 
     private fun assertDuplicateCategoryRejected(): Unit {
-        composeRule
-            .onNodeWithTag("category-direction-EXPENSE")
-            .performScrollTo()
-            .performClick()
-            .assertIsSelected()
+        selectCategoryDirection(TransactionDirection.EXPENSE)
         ui.enterText("Category name", " utilities ", "category-tag-list")
         ui.clickText("Add category", "category-tag-list")
         ui.showText("An active category with this name already exists.")
         ui.showText("Utilities \u00b7 expense", "category-tag-list")
         saveEvidenceScreenshot("classification-evidence", "classification-validation.png")
+    }
+
+    private fun selectCategoryDirection(direction: TransactionDirection): Unit {
+        val directionTag: String = "category-direction-${direction.name}"
+        ui.click(hasTestTag(directionTag), "category-tag-list")
+        composeRule.onNodeWithTag(directionTag).assertIsSelected()
     }
 
     private fun renameExpenseCategory(expenseCategory: FinanceCategory): Unit {
@@ -1364,11 +1379,13 @@ class TransactionFlowTest {
     private fun createTagManagementFixture(): TagManagementFixture {
         createFoodCategory()
         val foodCategory: FinanceCategory = findCategory("Food", TransactionDirection.EXPENSE)
+        selectClassificationTab("Tags")
         ui.enterText("Tag name", "Everywhere", "category-tag-list")
         composeRule.onNodeWithTag("tag-association-independent").assertIsSelected()
         ui.clickText("Add tag", "category-tag-list")
         val independentTag: FinanceTag = findTag("Everywhere")
-        ui.show(hasTestTag("tag-category-${foodCategory.id}"), "category-tag-list").performClick().assertIsSelected()
+        ui.click(hasTestTag("tag-category-${foodCategory.id}"), "category-tag-list")
+        composeRule.onNodeWithTag("tag-category-${foodCategory.id}").assertIsSelected()
         ui.enterText("Tag name", "Lunch", "category-tag-list")
         ui.clickText("Add tag", "category-tag-list")
         val associatedTag: FinanceTag = findTag("Lunch")
@@ -1380,7 +1397,7 @@ class TransactionFlowTest {
         ui.showText("Everywhere", "category-tag-list")
         editTag(fixture.independentTag.id)
         ui.enterText("Tag name", "Any meal", "category-tag-list")
-        ui.show(hasTestTag("tag-category-${fixture.category.id}"), "category-tag-list").performClick()
+        ui.click(hasTestTag("tag-category-${fixture.category.id}"), "category-tag-list")
         ui.clickText("Save tag", "category-tag-list")
         ui.show(
             hasText("Any meal") and hasAnyAncestor(hasTestTag("tag-row-${fixture.independentTag.id}")),
@@ -1392,7 +1409,7 @@ class TransactionFlowTest {
         ui.showText("Any meal", "category-tag-list")
         editTag(fixture.associatedTag.id)
         ui.enterText("Tag name", "Flexible lunch", "category-tag-list")
-        ui.show(hasTestTag("tag-association-independent"), "category-tag-list").performClick()
+        ui.click(hasTestTag("tag-association-independent"), "category-tag-list")
         ui.clickText("Save tag", "category-tag-list")
         ui.show(
             hasText("Flexible lunch") and hasAnyAncestor(hasTestTag("tag-row-${fixture.associatedTag.id}")),
@@ -1406,7 +1423,7 @@ class TransactionFlowTest {
     }
 
     private fun assertTagsAssignedOnTransaction(fixture: TagManagementFixture): Unit {
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         ui.clickText("Add expense")
         ui.enterText("Amount", "2.00", "transaction-form")
         ui.clickText("Tags", "transaction-form")
@@ -1440,7 +1457,7 @@ class TransactionFlowTest {
         createFoodCategory()
         val foodCategory: FinanceCategory = findCategory("Food", TransactionDirection.EXPENSE)
         val lunchTag: FinanceTag = createAssociatedTag("Lunch", foodCategory.id)
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         val originalTransaction: FinanceTransaction = recordClassificationJourneyExpense(previousMonth, lunchTag.id)
         val budgetRepository: RoomRecurringBudgetRepository =
             RoomRecurringBudgetRepository(
@@ -1509,6 +1526,7 @@ class TransactionFlowTest {
     private fun renameJourneyClassifications(fixture: ClassificationJourneyFixture): Unit {
         openOrganizerFromCurrentArea()
         ui.showText("Food \u00b7 expense", "category-tag-list")
+        assertCategoryRenameCanBeCancelled(fixture.category)
         editCategory(fixture.category.id)
         ui.showText("Edit Category", "category-tag-list")
         ui.enterText("Category name", "Groceries", "category-tag-list")
@@ -1517,6 +1535,8 @@ class TransactionFlowTest {
             .assert(hasText("Groceries"))
         ui.clickText("Save category", "category-editor")
         ui.showText("Groceries \u00b7 expense", "category-tag-list")
+        captureClassification("categories-populated.png")
+        selectClassificationTab("Tags")
         ui.showText("Lunch", "category-tag-list")
         editTag(fixture.tag.id)
         ui.showText("Edit Tag", "category-tag-list")
@@ -1532,8 +1552,17 @@ class TransactionFlowTest {
             hasText("Dinner") and hasAnyAncestor(hasTestTag("tag-row-${fixture.tag.id}")),
             "category-tag-list",
         )
-        closeClassificationManagement()
+        captureClassification("tags-populated.png")
+        ui.closeClassificationManagement()
         ui.showText(fixture.monthLabel)
+    }
+
+    private fun assertCategoryRenameCanBeCancelled(category: FinanceCategory): Unit {
+        editCategory(category.id)
+        ui.enterText("Category name", "Discard this name", "category-tag-list")
+        ui.clickText("Cancel Category edit", "category-editor")
+        ui.showText("Food \u00b7 expense", "category-tag-list")
+        assertEquals(category, findCategory("Food", TransactionDirection.EXPENSE))
     }
 
     private fun assertRenamedJourneyHistory(fixture: ClassificationJourneyFixture): Unit {
@@ -1586,15 +1615,17 @@ class TransactionFlowTest {
         openOrganizerFromCurrentArea()
         val renamedCategory: FinanceCategory = findCategory("Groceries", TransactionDirection.EXPENSE)
         createAssociatedTag("Side dish", renamedCategory.id)
-        ui.show(hasTestTag("archive-category-${renamedCategory.id}"), "category-tag-list").performClick()
+        selectClassificationTab("Categories")
+        ui.click(hasTestTag("archive-category-${renamedCategory.id}"), "category-tag-list")
         ui.showText("Groceries \u00b7 expense \u00b7 Archived", "category-tag-list")
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         assertArchivedCategoryDoesNotOfferNewAssociatedTags(fixture)
         openOrganizerFromCurrentArea()
-        ui.show(hasTestTag("archive-tag-${fixture.tag.id}"), "category-tag-list").performClick()
+        selectClassificationTab("Tags")
+        ui.click(hasTestTag("archive-tag-${fixture.tag.id}"), "category-tag-list")
         ui.showText("Dinner", "category-tag-list")
-        ui.showText("Groceries Category (Archived) \u00b7 Archived", "category-tag-list")
-        closeClassificationManagement()
+        ui.showText("Groceries Category \u00b7 expense (Archived) \u00b7 Archived", "category-tag-list")
+        ui.closeClassificationManagement()
         navigateTo("Budgets")
         ui.showText("All budgets")
         ui.showText("Categories: Groceries (Archived)")
@@ -1643,19 +1674,40 @@ class TransactionFlowTest {
         ui.clickText("Back")
     }
 
-    private fun assertArchivedClassificationsUnavailableForNewEntries(): Unit {
+    private fun assertArchivedClassificationsUnavailableForNewEntries(fixture: ClassificationJourneyFixture): Unit {
         navigateTo("Expenses")
         ui.clickText("Add expense")
-        composeRule.onNode(hasText("Groceries (Archived)") and hasAnyAncestor(hasTestTag("transaction-form"))).assertDoesNotExist()
-        composeRule.onNode(hasText("Dinner (Archived)") and hasAnyAncestor(hasTestTag("transaction-form"))).assertDoesNotExist()
+        ui.clickText("Category", "transaction-form")
+        ui.showText("None", "transaction-category-picker")
+        composeRule.onNodeWithTag("transaction-category-${fixture.category.id}").assertDoesNotExist()
+        ui.clickText("None", "transaction-category-picker")
+        ui.clickText("Tags", "transaction-form")
+        ui.showText("Done", "transaction-tags-picker")
+        composeRule.onNodeWithTag("transaction-tag-${fixture.tag.id}").assertDoesNotExist()
+        ui.clickText("Done", "transaction-tags-picker")
         ui.clickText("Cancel")
+    }
+
+    private fun verifyReopenedArchivedClassifications(fixture: ClassificationJourneyFixture): Unit {
+        composeRule.activityRule.scenario.recreate()
+        openOrganizerFromCurrentArea()
+        ui.showText("Groceries \u00b7 expense \u00b7 Archived", "category-tag-list")
+        selectClassificationTab("Tags")
+        ui.showText("Dinner", "tag-row-${fixture.tag.id}")
+        ui.showText("Groceries Category \u00b7 expense (Archived) \u00b7 Archived", "tag-row-${fixture.tag.id}")
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        val current: SemanticsMatcher = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Current section")
+        composeRule.onNodeWithTag("drawer-Categories & Tags").assert(current)
+        composeRule.onNodeWithTag("drawer-Expenses").assert(!current)
+        composeRule.onNodeWithTag("drawer-Expenses").performClick()
+        composeRule.onNodeWithTag("classification-screen").assertDoesNotExist()
     }
 
     private fun createClassificationRefreshFixture(): ClassificationRefreshFixture {
         createFoodCategory()
         val foodCategory: FinanceCategory = findCategory("Food", TransactionDirection.EXPENSE)
         val lunchTag: FinanceTag = createAssociatedTag("Lunch", foodCategory.id)
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         val monthLabel: String = YearMonth.now().minusMonths(1).format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()))
         return ClassificationRefreshFixture(monthLabel, foodCategory, lunchTag)
     }
@@ -1686,7 +1738,7 @@ class TransactionFlowTest {
             hasText("Meals") and hasAnyAncestor(hasTestTag("tag-row-${fixture.tag.id}")),
             "category-tag-list",
         )
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         ui.showText(fixture.monthLabel)
     }
 
@@ -1756,10 +1808,11 @@ class TransactionFlowTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun createBudgetTestCategoryAndTag(): Unit {
         createFoodCategory()
+        selectClassificationTab("Tags")
         ui.enterText("Tag name", "Lunch", "category-tag-list")
         composeRule.onNode(hasText("Lunch") and hasSetTextAction()).performImeAction()
         ui.clickText("Add tag", "category-tag-list")
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -2025,7 +2078,7 @@ class TransactionFlowTest {
         ui.clickText("Cancel")
         ui.clickText("Manage categories and tags")
         ui.showText("Category name", "category-tag-list")
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
         navigateTo("Overview")
     }
 
@@ -2069,11 +2122,14 @@ class TransactionFlowTest {
             ui.showOverview()
             return
         }
+        if (area == "Accounts") {
+            ui.show(hasTestTag("accounts-view-Active"))
+            return
+        }
         val screenText: String =
             when (area) {
                 "Expenses" -> "Add expense"
                 "Income", "Incomes" -> "Add income"
-                "Accounts" -> "Balance \u00b7 EUR 0.00"
                 "Budgets" -> "All budgets"
                 else -> "Currency: EUR"
             }
@@ -2247,11 +2303,12 @@ class TransactionFlowTest {
         createFoodCategory()
         ui.enterText("Category name", "Dining", "category-tag-list")
         ui.clickText("Add category", "category-tag-list")
+        selectClassificationTab("Tags")
         ui.enterText("Tag name", "Lunch", "category-tag-list")
         ui.clickText("Add tag", "category-tag-list")
         ui.enterText("Tag name", "Weekend", "category-tag-list")
         ui.clickText("Add tag", "category-tag-list")
-        closeClassificationManagement()
+        ui.closeClassificationManagement()
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -2350,22 +2407,20 @@ class TransactionFlowTest {
         name: String,
         categoryId: String,
     ): FinanceTag {
-        ui.show(hasTestTag("tag-category-$categoryId"), "category-tag-list").performClick()
+        selectClassificationTab("Tags")
+        ui.click(hasTestTag("tag-category-$categoryId"), "category-tag-list")
         ui.enterText("Tag name", name, "category-tag-list")
         ui.clickText("Add tag", "category-tag-list")
         return findTag(name)
     }
 
     private fun editCategory(id: String): Unit {
+        selectClassificationTab("Categories")
         ui.click(hasTestTag("edit-category-$id"), "category-tag-list")
     }
 
-    private fun closeClassificationManagement(): Unit {
-        ui.click(hasTestTag("classification-back"))
-        ui.show(hasTestTag("open-navigation-drawer"))
-    }
-
     private fun editTag(id: String): Unit {
+        selectClassificationTab("Tags")
         ui.click(hasTestTag("edit-tag-$id"), "category-tag-list")
     }
 
@@ -2373,6 +2428,54 @@ class TransactionFlowTest {
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Categories & Tags").performClick()
         ui.showText("Category name", "category-tag-list")
+    }
+
+    private fun selectClassificationTab(tab: String): Unit {
+        val tabTag: String = "classification-tab-$tab"
+        ui.click(hasTestTag(tabTag))
+        composeRule.onNodeWithTag(tabTag).assertIsSelected()
+    }
+
+    private fun prepareTransferAccounts(): Unit {
+        navigateTo("Accounts")
+        val savingsId: String = createSavingsAccount()
+        ui.clickText("Edit Savings")
+        ui.enterText("Opening balance (EUR)", "5.00")
+        ui.enterText("Opening date (YYYY-MM-DD)", "2026-01-01")
+        ui.clickText("Save changes")
+        ui.showText("Balance \u00b7 EUR 5.00", "account-card-$savingsId")
+        ui.clickText("Edit Cash")
+        ui.enterText("Opening date (YYYY-MM-DD)", LocalDate.now().toString())
+        ui.clickText("Save changes")
+        ui.clickText("Edit Savings")
+        ui.showText("2026-01-01")
+        navigateTo("Overview")
+    }
+
+    private fun createSavingsAccount(): String {
+        ui.clickText("Add Account")
+        ui.enterText("Account name", "Savings")
+        ui.enterText("Opening balance (EUR)", "3.00")
+        ui.clickText("Create Account")
+        ui.showText("Savings")
+        val id: String = accountId("Savings")
+        ui.showText("Balance \u00b7 EUR 3.00", "account-card-$id")
+        return id
+    }
+
+    private fun renameAccountAndVerifyBalance(
+        name: String,
+        newName: String,
+        balance: String,
+    ): Unit {
+        val id: String = accountId(name)
+        navigateTo("Accounts")
+        ui.clickText("Edit $name")
+        ui.enterText("Account name", newName)
+        ui.clickText("Save changes")
+        ui.showText(newName, "account-card-$id")
+        ui.showText("Balance \u00b7 EUR $balance", "account-card-$id")
+        navigateTo("Overview")
     }
 
     private fun findCategory(

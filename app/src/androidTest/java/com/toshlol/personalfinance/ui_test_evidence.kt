@@ -4,6 +4,9 @@ package com.toshlol.personalfinance
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.captureToImage
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
@@ -14,6 +17,13 @@ internal data class TestScreenshotEvidence(
     val fileName: String,
     val screenshot: Bitmap? = null,
 )
+
+@Suppress("ktlint:standard:no-unit-return")
+internal fun saveTestScreenshot(
+    directoryName: String,
+    fileName: String,
+    node: SemanticsNodeInteraction,
+): Unit = saveTestScreenshot(TestScreenshotEvidence(directoryName, fileName, node.captureToImage().asAndroidBitmap()))
 
 @Suppress("ktlint:standard:no-unit-return")
 internal fun saveTestScreenshot(evidence: TestScreenshotEvidence): Unit {

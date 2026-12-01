@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.toshlol.personalfinance.MonthlyOverviewTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T15:02:36.226Z" hostname="PC" time="0.014">
+  <properties/>
+  <testcase name="respectOpeningDateAndCalendarBoundaries" classname="com.toshlol.personalfinance.MonthlyOverviewTest" time="0.011"/>
+  <testcase name="calculateClosingBalancesAtSelectedMonthEnd" classname="com.toshlol.personalfinance.MonthlyOverviewTest" time="0.001"/>
+  <testcase name="filterOverviewActivityByMonthAndSelectedAccounts" classname="com.toshlol.personalfinance.MonthlyOverviewTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

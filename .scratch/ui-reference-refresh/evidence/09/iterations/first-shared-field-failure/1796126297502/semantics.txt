@@ -1,0 +1,936 @@
+Root 0
+Printing with useUnmergedTree = 'true'
+Node #582 at (l=0.0, t=0.0, r=1080.0, b=2160.0)px
+ |-Node #585 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ | IsTraversalGroup = 'true'
+ |  |-Node #793 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ |    IsTraversalGroup = 'true'
+ |     |-Node #796 at (l=60.0, t=72.0, r=234.0, b=240.0)px
+ |     | Focused = 'false'
+ |     | Role = 'Button'
+ |     | Actions = [OnClick, RequestFocus]
+ |     | MergeDescendants = 'true'
+ |     |  |-Node #798 at (l=131.0, t=96.0, r=163.0, b=216.0)px
+ |     |    Text = '[‹]'
+ |     |    ContentDescription = '[Back]'
+ |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #799 at (l=234.0, t=72.0, r=652.0, b=240.0)px
+ |     | Text = '[Expense details]'
+ |     | [Heading]
+ |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #800 at (l=652.0, t=96.0, r=846.0, b=216.0)px, Tag: 'transaction-details-delete'
+ |     | Focused = 'false'
+ |     | Role = 'Button'
+ |     | Actions = [OnClick, RequestFocus]
+ |     | MergeDescendants = 'true'
+ |     |  |-Node #802 at (l=688.0, t=126.0, r=810.0, b=186.0)px
+ |     |    Text = '[Delete]'
+ |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #803 at (l=846.0, t=96.0, r=1020.0, b=216.0)px, Tag: 'transaction-details-edit'
+ |     | Focused = 'false'
+ |     | Role = 'Button'
+ |     | Actions = [OnClick, RequestFocus]
+ |     | MergeDescendants = 'true'
+ |     |  |-Node #805 at (l=896.0, t=126.0, r=970.0, b=186.0)px
+ |     |    Text = '[Edit]'
+ |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #806 at (l=60.0, t=240.0, r=1020.0, b=2016.0)px, Tag: 'transaction-details'
+ |       IsTraversalGroup = 'true'
+ |       VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+ |       Actions = [ScrollBy]
+ |        |-Node #808 at (l=60.0, t=276.0, r=1020.0, b=502.0)px, Tag: 'transaction-detail-amount'
+ |        | Text = '[EUR 40.00]'
+ |        | [Heading]
+ |        | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #810 at (l=60.0, t=646.0, r=1020.0, b=736.0)px
+ |        | ContentDescription = '[Account]'
+ |        |  |-Node #811 at (l=60.0, t=646.0, r=110.0, b=736.0)px
+ |        |  | Text = '[▤]'
+ |        |  | ContentDescription = '[Account]'
+ |        |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #812 at (l=194.0, t=649.0, r=343.0, b=733.0)px, Tag: 'transaction-detail-Account'
+ |        |    Text = '[Cash]'
+ |        |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #813 at (l=60.0, t=832.0, r=1020.0, b=922.0)px
+ |        | ContentDescription = '[Date]'
+ |        |  |-Node #814 at (l=60.0, t=832.0, r=110.0, b=922.0)px
+ |        |  | Text = '[▣]'
+ |        |  | ContentDescription = '[Date]'
+ |        |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #815 at (l=194.0, t=835.0, r=526.0, b=919.0)px, Tag: 'transaction-detail-Date'
+ |        |    Text = '[2026-12-10]'
+ |        |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #817 at (l=60.0, t=1054.0, r=1020.0, b=1138.0)px
+ |        | ContentDescription = '[Note]'
+ |        |  |-Node #818 at (l=60.0, t=1054.0, r=139.0, b=1138.0)px
+ |        |  | Text = '[Aa]'
+ |        |  | ContentDescription = '[Note]'
+ |        |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #819 at (l=223.0, t=1054.0, r=488.0, b=1138.0)px, Tag: 'transaction-detail-Note'
+ |        |    Text = '[First part]'
+ |        |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #820 at (l=60.0, t=1246.0, r=1020.0, b=1318.0)px, Tag: 'split-combined-total'
+ |        | Text = '[Part of split expense · total EUR 60.00]'
+ |        | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #821 at (l=60.0, t=1378.0, r=1020.0, b=1618.0)px, Tag: 'related-part-00000000-0000-0000-0000-000000000007'
+ |        | Focused = 'false'
+ |        | Role = 'Button'
+ |        | Actions = [OnClick, RequestFocus]
+ |        | MergeDescendants = 'true'
+ |        |  |-Node #823 at (l=96.0, t=1468.0, r=156.0, b=1528.0)px
+ |        |  | ContentDescription = '[Transaction split part]'
+ |        |  |-Node #825 at (l=192.0, t=1438.0, r=467.0, b=1498.0)px
+ |        |  | Text = '[Uncategorized]'
+ |        |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #826 at (l=192.0, t=1498.0, r=421.0, b=1558.0)px
+ |        |  | Text = '[Second part]'
+ |        |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #827 at (l=788.0, t=1468.0, r=984.0, b=1528.0)px
+ |        |    Text = '[EUR 20.00]'
+ |        |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #828 at (l=60.0, t=1618.0, r=1020.0, b=1858.0)px, Tag: 'related-part-00000000-0000-0000-0000-000000000005'
+ |          Focused = 'false'
+ |          Role = 'Button'
+ |          Actions = [OnClick, RequestFocus]
+ |          MergeDescendants = 'true'
+ |           |-Node #830 at (l=96.0, t=1708.0, r=156.0, b=1768.0)px
+ |           | ContentDescription = '[Transaction split part]'
+ |           |-Node #832 at (l=192.0, t=1678.0, r=467.0, b=1738.0)px
+ |           | Text = '[Uncategorized]'
+ |           | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |           |-Node #833 at (l=192.0, t=1738.0, r=365.0, b=1798.0)px
+ |           | Text = '[First part]'
+ |           | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |           |-Node #834 at (l=788.0, t=1708.0, r=984.0, b=1768.0)px
+ |             Text = '[EUR 40.00]'
+ |             Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |-Node #595 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+   PaneTitle = 'Navigation menu'
+    |-Node #596 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+      IsTraversalGroup = 'true'
+       |-Node #605 at (l=-1020.0, t=132.0, r=-759.0, b=216.0)px
+       | Text = '[Navigate]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #606 at (l=-1080.0, t=288.0, r=0.0, b=408.0)px, Tag: 'drawer-Overview'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #608 at (l=-1008.0, t=318.0, r=-72.0, b=378.0)px
+       |    Text = '[Overview]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #609 at (l=-1080.0, t=432.0, r=0.0, b=552.0)px, Tag: 'drawer-Expenses'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Current section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #611 at (l=-1008.0, t=462.0, r=-72.0, b=522.0)px
+       |    Text = '[Expenses]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #612 at (l=-1080.0, t=576.0, r=0.0, b=696.0)px, Tag: 'drawer-Incomes'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #614 at (l=-1008.0, t=606.0, r=-72.0, b=666.0)px
+       |    Text = '[Incomes]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #615 at (l=-1080.0, t=720.0, r=0.0, b=840.0)px, Tag: 'drawer-Budgets'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #617 at (l=-1008.0, t=750.0, r=-72.0, b=810.0)px
+       |    Text = '[Budgets]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #618 at (l=-1080.0, t=864.0, r=0.0, b=984.0)px, Tag: 'drawer-Categories & Tags'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #620 at (l=-1008.0, t=894.0, r=-72.0, b=954.0)px
+       |    Text = '[Categories & Tags]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #621 at (l=-1080.0, t=1008.0, r=0.0, b=1128.0)px, Tag: 'drawer-Accounts'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #623 at (l=-1008.0, t=1038.0, r=-72.0, b=1098.0)px
+       |    Text = '[Accounts]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #625 at (l=-1080.0, t=1884.0, r=0.0, b=2004.0)px, Tag: 'drawer-Settings'
+         Focused = 'false'
+         Role = 'Button'
+         StateDescription = 'Section'
+         Actions = [OnClick, RequestFocus]
+         MergeDescendants = 'true'
+          |-Node #627 at (l=-1008.0, t=1914.0, r=-72.0, b=1974.0)px
+            Text = '[Settings]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+
+Root 1
+Printing with useUnmergedTree = 'true'
+Node #835 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+ |-Node #836 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+   [IsDialog]
+    |-Node #837 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px
+      IsTraversalGroup = 'true'
+       |-Node #838 at (l=0.0, t=0.0, r=1080.0, b=1944.0)px, Tag: 'transaction-form'
+          |-Node #840 at (l=54.0, t=37.0, r=228.0, b=185.0)px, Tag: 'transaction-cancel'
+          | Focused = 'false'
+          | Role = 'Button'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #842 at (l=128.0, t=61.0, r=155.0, b=161.0)px
+          |    Text = '[‹]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #843 at (l=344.0, t=75.0, r=736.0, b=147.0)px
+          | Text = '[Edit expense part]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #844 at (l=852.0, t=36.0, r=1026.0, b=186.0)px, Tag: 'transaction-save'
+          | Focused = 'false'
+          | Role = 'Button'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #846 at (l=908.0, t=60.0, r=971.0, b=162.0)px
+          |    Text = '[✓]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #847 at (l=0.0, t=222.0, r=1080.0, b=1944.0)px
+            IsTraversalGroup = 'true'
+            VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+            Actions = [ScrollBy]
+             |-Node #848 at (l=54.0, t=258.0, r=1026.0, b=620.0)px, Tag: 'transaction-amount'
+             | ContentDescription = '[Amount]'
+             | Role = 'Button'
+             | Focused = 'false'
+             | Actions = [OnClick, RequestFocus]
+             | MergeDescendants = 'true'
+             |  |-Node #849 at (l=441.0, t=354.0, r=814.0, b=524.0)px
+             |  | Text = '[40.00]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #850 at (l=892.0, t=403.0, r=984.0, b=475.0)px
+             |    Text = '[EUR]'
+             |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |-Node #852 at (l=54.0, t=662.0, r=1026.0, b=836.0)px
+             | Focused = 'false'
+             | Actions = [OnClick, RequestFocus]
+             | MergeDescendants = 'true'
+             |  |-Node #853 at (l=102.0, t=707.0, r=186.0, b=791.0)px
+             |  | Text = '[•]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #854 at (l=186.0, t=713.0, r=582.0, b=785.0)px
+             |  | Text = '[Category]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #855 at (l=582.0, t=719.0, r=686.0, b=779.0)px
+             |    Text = '[None]'
+             |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |-Node #856 at (l=54.0, t=839.0, r=1026.0, b=1013.0)px
+             | Focused = 'false'
+             | Actions = [OnClick, RequestFocus]
+             | MergeDescendants = 'true'
+             |  |-Node #857 at (l=102.0, t=884.0, r=186.0, b=968.0)px
+             |  | Text = '[•]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #858 at (l=186.0, t=890.0, r=582.0, b=962.0)px
+             |  | Text = '[Tags]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #859 at (l=582.0, t=896.0, r=686.0, b=956.0)px
+             |    Text = '[None]'
+             |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |-Node #860 at (l=54.0, t=1016.0, r=1026.0, b=1190.0)px
+             | Focused = 'false'
+             | Actions = [OnClick, RequestFocus]
+             | MergeDescendants = 'true'
+             |  |-Node #861 at (l=102.0, t=1061.0, r=186.0, b=1145.0)px
+             |  | Text = '[•]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #862 at (l=186.0, t=1067.0, r=582.0, b=1139.0)px
+             |  | Text = '[Account]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #863 at (l=582.0, t=1073.0, r=737.0, b=1133.0)px
+             |    Text = '[Savings]'
+             |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |-Node #864 at (l=54.0, t=1193.0, r=1026.0, b=1367.0)px
+             | Focused = 'false'
+             | Actions = [OnClick, RequestFocus]
+             | MergeDescendants = 'true'
+             |  |-Node #865 at (l=102.0, t=1238.0, r=186.0, b=1322.0)px
+             |  | Text = '[•]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #866 at (l=186.0, t=1244.0, r=582.0, b=1316.0)px
+             |  | Text = '[Date]'
+             |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |  |-Node #867 at (l=582.0, t=1250.0, r=809.0, b=1310.0)px
+             |    Text = '[2026-12-10]'
+             |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |-Node #868 at (l=54.0, t=1394.0, r=1026.0, b=1514.0)px
+             | Text = '[Account and date changes apply to all parts of this split.]'
+             | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |-Node #869 at (l=54.0, t=1592.0, r=370.0, b=1712.0)px, Tag: 'transaction-open-note'
+               Focused = 'false'
+               Role = 'Button'
+               Actions = [OnClick, RequestFocus]
+               MergeDescendants = 'true'
+                |-Node #871 at (l=90.0, t=1622.0, r=334.0, b=1682.0)px
+                  Text = '[Aa  First part]'
+                  Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+
+Root 2
+Printing with useUnmergedTree = 'true'
+Node #890 at (l=0.0, t=0.0, r=1080.0, b=1704.0)px
+ |-Node #891 at (l=0.0, t=0.0, r=1080.0, b=1704.0)px
+   [IsDialog]
+    |-Node #892 at (l=0.0, t=0.0, r=1080.0, b=1704.0)px
+      PaneTitle = 'Dialog'
+       |-Node #893 at (l=0.0, t=0.0, r=1080.0, b=1704.0)px
+         IsTraversalGroup = 'true'
+          |-Node #895 at (l=0.0, t=0.0, r=1080.0, b=1536.0)px, Tag: 'transaction-calendar'
+          | IsTraversalGroup = 'true'
+          |  |-Node #898 at (l=72.0, t=48.0, r=285.0, b=108.0)px
+          |  | Text = '[Select date]'
+          |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #902 at (l=72.0, t=189.0, r=627.0, b=309.0)px
+          |  | Text = '[Dec 10, 2026]'
+          |  | LiveRegion = 'Polite'
+          |  | ContentDescription = '[Current selection: Thursday, December 10, 2026]'
+          |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #903 at (l=912.0, t=189.0, r=1032.0, b=309.0)px
+          |  | Role = 'Button'
+          |  | Focused = 'false'
+          |  | Actions = [OnClick, RequestFocus]
+          |  | MergeDescendants = 'true'
+          |  |  |-Node #904 at (l=936.0, t=213.0, r=1008.0, b=285.0)px
+          |  |    ContentDescription = '[Switch to text input mode]'
+          |  |    Role = 'Image'
+          |  |-Node #906 at (l=0.0, t=360.0, r=1080.0, b=1536.0)px
+          |    IsTraversalGroup = 'true'
+          |     |-Node #910 at (l=36.0, t=384.0, r=461.0, b=504.0)px
+          |     | Focused = 'false'
+          |     | Role = 'Button'
+          |     | Actions = [OnClick, RequestFocus]
+          |     | MergeDescendants = 'true'
+          |     |  |-Node #912 at (l=72.0, t=414.0, r=329.0, b=474.0)px
+          |     |  | Text = '[January 2027]'
+          |     |  | LiveRegion = 'Polite'
+          |     |  | ContentDescription = '[January 2027]'
+          |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |  |-Node #914 at (l=353.0, t=408.0, r=425.0, b=480.0)px
+          |     |    ContentDescription = '[Switch to selecting a year]'
+          |     |    Role = 'Image'
+          |     |-Node #916 at (l=768.0, t=384.0, r=888.0, b=504.0)px
+          |     | Role = 'Button'
+          |     | Focused = 'false'
+          |     | Actions = [OnClick, RequestFocus]
+          |     | MergeDescendants = 'true'
+          |     |  |-Node #917 at (l=792.0, t=408.0, r=864.0, b=480.0)px
+          |     |    ContentDescription = '[Change to previous month]'
+          |     |    Role = 'Image'
+          |     |-Node #918 at (l=912.0, t=384.0, r=1032.0, b=504.0)px
+          |     | Role = 'Button'
+          |     | Focused = 'false'
+          |     | Actions = [OnClick, RequestFocus]
+          |     | MergeDescendants = 'true'
+          |     |  |-Node #919 at (l=936.0, t=408.0, r=1008.0, b=480.0)px
+          |     |    ContentDescription = '[Change to next month]'
+          |     |    Role = 'Image'
+          |     |-Node #923 at (l=36.0, t=528.0, r=180.0, b=672.0)px
+          |     | ContentDescription = '[Sunday]'
+          |     | ClearAndSetSemantics = 'true'
+          |     |  |-Node #924 at (l=92.0, t=564.0, r=124.0, b=636.0)px
+          |     |    Text = '[S]'
+          |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #925 at (l=180.0, t=528.0, r=324.0, b=672.0)px
+          |     | ContentDescription = '[Monday]'
+          |     | ClearAndSetSemantics = 'true'
+          |     |  |-Node #926 at (l=230.0, t=564.0, r=275.0, b=636.0)px
+          |     |    Text = '[M]'
+          |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #927 at (l=324.0, t=528.0, r=468.0, b=672.0)px
+          |     | ContentDescription = '[Tuesday]'
+          |     | ClearAndSetSemantics = 'true'
+          |     |  |-Node #928 at (l=380.0, t=564.0, r=412.0, b=636.0)px
+          |     |    Text = '[T]'
+          |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #929 at (l=468.0, t=528.0, r=612.0, b=672.0)px
+          |     | ContentDescription = '[Wednesday]'
+          |     | ClearAndSetSemantics = 'true'
+          |     |  |-Node #930 at (l=517.0, t=564.0, r=563.0, b=636.0)px
+          |     |    Text = '[W]'
+          |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #931 at (l=612.0, t=528.0, r=756.0, b=672.0)px
+          |     | ContentDescription = '[Thursday]'
+          |     | ClearAndSetSemantics = 'true'
+          |     |  |-Node #932 at (l=668.0, t=564.0, r=700.0, b=636.0)px
+          |     |    Text = '[T]'
+          |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #933 at (l=756.0, t=528.0, r=900.0, b=672.0)px
+          |     | ContentDescription = '[Friday]'
+          |     | ClearAndSetSemantics = 'true'
+          |     |  |-Node #934 at (l=813.0, t=564.0, r=843.0, b=636.0)px
+          |     |    Text = '[F]'
+          |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #935 at (l=900.0, t=528.0, r=1044.0, b=672.0)px
+          |     | ContentDescription = '[Saturday]'
+          |     | ClearAndSetSemantics = 'true'
+          |     |  |-Node #936 at (l=956.0, t=564.0, r=988.0, b=636.0)px
+          |     |    Text = '[S]'
+          |     |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |     |-Node #937 at (l=36.0, t=672.0, r=1044.0, b=1536.0)px
+          |       IsTraversalGroup = 'true'
+          |       HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+          |       CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@9aa70a4'
+          |       Actions = [IndexForKey, ScrollBy, ScrollToIndex]
+          |        |-Node #1068 at (l=756.0, t=672.0, r=900.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, January 1, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1070 at (l=813.0, t=708.0, r=843.0, b=780.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1071 at (l=900.0, t=672.0, r=1044.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, January 2, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1073 at (l=957.0, t=708.0, r=987.0, b=780.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1075 at (l=36.0, t=816.0, r=180.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, January 3, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1077 at (l=93.0, t=852.0, r=123.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1078 at (l=180.0, t=816.0, r=324.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, January 4, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1080 at (l=237.0, t=852.0, r=267.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1081 at (l=324.0, t=816.0, r=468.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, January 5, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1083 at (l=381.0, t=852.0, r=411.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1084 at (l=468.0, t=816.0, r=612.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, January 6, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1086 at (l=525.0, t=852.0, r=555.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1087 at (l=612.0, t=816.0, r=756.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, January 7, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1089 at (l=669.0, t=852.0, r=699.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1090 at (l=756.0, t=816.0, r=900.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, January 8, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1092 at (l=813.0, t=852.0, r=843.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1093 at (l=900.0, t=816.0, r=1044.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, January 9, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1095 at (l=957.0, t=852.0, r=987.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1097 at (l=36.0, t=960.0, r=180.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, January 10, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1099 at (l=79.0, t=996.0, r=138.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1100 at (l=180.0, t=960.0, r=324.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, January 11, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1102 at (l=223.0, t=996.0, r=282.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1103 at (l=324.0, t=960.0, r=468.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, January 12, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1105 at (l=367.0, t=996.0, r=426.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1106 at (l=468.0, t=960.0, r=612.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, January 13, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1108 at (l=511.0, t=996.0, r=570.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1109 at (l=612.0, t=960.0, r=756.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, January 14, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1111 at (l=655.0, t=996.0, r=714.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1112 at (l=756.0, t=960.0, r=900.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, January 15, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1114 at (l=799.0, t=996.0, r=858.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1115 at (l=900.0, t=960.0, r=1044.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, January 16, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1117 at (l=943.0, t=996.0, r=1002.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1119 at (l=36.0, t=1104.0, r=180.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, January 17, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1121 at (l=79.0, t=1140.0, r=138.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1122 at (l=180.0, t=1104.0, r=324.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, January 18, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1124 at (l=223.0, t=1140.0, r=282.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1125 at (l=324.0, t=1104.0, r=468.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, January 19, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1127 at (l=367.0, t=1140.0, r=426.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1128 at (l=468.0, t=1104.0, r=612.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, January 20, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1130 at (l=511.0, t=1140.0, r=570.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1131 at (l=612.0, t=1104.0, r=756.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, January 21, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1133 at (l=655.0, t=1140.0, r=714.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1134 at (l=756.0, t=1104.0, r=900.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, January 22, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1136 at (l=799.0, t=1140.0, r=858.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1137 at (l=900.0, t=1104.0, r=1044.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, January 23, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1139 at (l=943.0, t=1140.0, r=1002.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1141 at (l=36.0, t=1248.0, r=180.0, b=1392.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, January 24, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1143 at (l=79.0, t=1284.0, r=138.0, b=1356.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1144 at (l=180.0, t=1248.0, r=324.0, b=1392.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, January 25, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1146 at (l=223.0, t=1284.0, r=282.0, b=1356.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1147 at (l=324.0, t=1248.0, r=468.0, b=1392.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, January 26, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1149 at (l=367.0, t=1284.0, r=426.0, b=1356.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1150 at (l=468.0, t=1248.0, r=612.0, b=1392.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, January 27, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1152 at (l=511.0, t=1284.0, r=570.0, b=1356.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1153 at (l=612.0, t=1248.0, r=756.0, b=1392.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, January 28, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1155 at (l=655.0, t=1284.0, r=714.0, b=1356.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1156 at (l=756.0, t=1248.0, r=900.0, b=1392.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, January 29, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1158 at (l=799.0, t=1284.0, r=858.0, b=1356.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1159 at (l=900.0, t=1248.0, r=1044.0, b=1392.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, January 30, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1161 at (l=943.0, t=1284.0, r=1002.0, b=1356.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1163 at (l=36.0, t=1392.0, r=180.0, b=1536.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, January 31, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1165 at (l=79.0, t=1428.0, r=138.0, b=1500.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1176 at (l=-683.0, t=672.0, r=-539.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, February 1, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1178 at (l=-626.0, t=708.0, r=-596.0, b=780.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1179 at (l=-539.0, t=672.0, r=-395.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, February 2, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1181 at (l=-482.0, t=708.0, r=-452.0, b=780.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1182 at (l=-395.0, t=672.0, r=-251.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, February 3, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1184 at (l=-338.0, t=708.0, r=-308.0, b=780.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1185 at (l=-251.0, t=672.0, r=-107.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, February 4, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1187 at (l=-194.0, t=708.0, r=-164.0, b=780.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1188 at (l=-107.0, t=672.0, r=37.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, February 5, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1190 at (l=-50.0, t=708.0, r=-20.0, b=780.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1191 at (l=-971.0, t=672.0, r=-827.0, b=816.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, February 6, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1193 at (l=-971.0, t=672.0, r=-941.0, b=744.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1195 at (l=-971.0, t=816.0, r=-827.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, February 7, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1197 at (l=-914.0, t=852.0, r=-884.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1198 at (l=-827.0, t=816.0, r=-683.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, February 8, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1200 at (l=-770.0, t=852.0, r=-740.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1201 at (l=-683.0, t=816.0, r=-539.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, February 9, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1203 at (l=-626.0, t=852.0, r=-596.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1204 at (l=-539.0, t=816.0, r=-395.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, February 10, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1206 at (l=-482.0, t=852.0, r=-423.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1207 at (l=-395.0, t=816.0, r=-251.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, February 11, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1209 at (l=-352.0, t=852.0, r=-293.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1210 at (l=-251.0, t=816.0, r=-107.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, February 12, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1212 at (l=-208.0, t=852.0, r=-149.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1213 at (l=-107.0, t=816.0, r=37.0, b=960.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, February 13, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1215 at (l=-64.0, t=852.0, r=-5.0, b=924.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1217 at (l=-971.0, t=960.0, r=-827.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, February 14, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1219 at (l=-928.0, t=996.0, r=-869.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1220 at (l=-827.0, t=960.0, r=-683.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, February 15, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1222 at (l=-784.0, t=996.0, r=-725.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1223 at (l=-683.0, t=960.0, r=-539.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, February 16, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1225 at (l=-640.0, t=996.0, r=-581.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1226 at (l=-539.0, t=960.0, r=-395.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, February 17, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1228 at (l=-496.0, t=996.0, r=-437.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1229 at (l=-395.0, t=960.0, r=-251.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, February 18, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1231 at (l=-352.0, t=996.0, r=-293.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1232 at (l=-251.0, t=960.0, r=-107.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, February 19, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1234 at (l=-208.0, t=996.0, r=-149.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1235 at (l=-107.0, t=960.0, r=37.0, b=1104.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, February 20, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1237 at (l=-64.0, t=996.0, r=-5.0, b=1068.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1239 at (l=-971.0, t=1104.0, r=-827.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Sunday, February 21, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1241 at (l=-928.0, t=1140.0, r=-869.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1242 at (l=-827.0, t=1104.0, r=-683.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Monday, February 22, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1244 at (l=-784.0, t=1140.0, r=-725.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1245 at (l=-683.0, t=1104.0, r=-539.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Tuesday, February 23, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1247 at (l=-640.0, t=1140.0, r=-581.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1248 at (l=-539.0, t=1104.0, r=-395.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Wednesday, February 24, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1250 at (l=-496.0, t=1140.0, r=-437.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1251 at (l=-395.0, t=1104.0, r=-251.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Thursday, February 25, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1253 at (l=-352.0, t=1140.0, r=-293.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1254 at (l=-251.0, t=1104.0, r=-107.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Friday, February 26, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1256 at (l=-208.0, t=1140.0, r=-149.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1257 at (l=-107.0, t=1104.0, r=37.0, b=1248.0)px
+          |        | Selected = 'false'
+          |        | Focused = 'false'
+          |        | Text = '[Saturday, February 27, 2027]'
+          |        | Role = 'Button'
+          |        | Actions = [OnClick, RequestFocus]
+          |        | MergeDescendants = 'true'
+          |        |  |-Node #1259 at (l=-64.0, t=1140.0, r=-5.0, b=1212.0)px
+          |        |    ClearAndSetSemantics = 'true'
+          |        |-Node #1261 at (l=-971.0, t=1248.0, r=-827.0, b=1392.0)px
+          |          Selected = 'false'
+          |          Focused = 'false'
+          |          Text = '[Sunday, February 28, 2027]'
+          |          Role = 'Button'
+          |          Actions = [OnClick, RequestFocus]
+          |          MergeDescendants = 'true'
+          |           |-Node #1263 at (l=-928.0, t=1284.0, r=-869.0, b=1356.0)px
+          |             ClearAndSetSemantics = 'true'
+          |-Node #940 at (l=662.0, t=1548.0, r=864.0, b=1668.0)px, Tag: 'transaction-calendar-cancel'
+          | Focused = 'false'
+          | Role = 'Button'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #942 at (l=698.0, t=1578.0, r=828.0, b=1638.0)px
+          |    Text = '[Cancel]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #943 at (l=888.0, t=1548.0, r=1062.0, b=1668.0)px, Tag: 'transaction-calendar-done'
+            Focused = 'false'
+            Role = 'Button'
+            Actions = [OnClick, RequestFocus]
+            MergeDescendants = 'true'
+             |-Node #945 at (l=926.0, t=1578.0, r=1024.0, b=1638.0)px
+               Text = '[Done]'
+               Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

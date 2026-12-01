@@ -1,0 +1,101 @@
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.TransactionSplitAccessibilityTest:
+INSTRUMENTATION_STATUS: test=opensCalendarForExistingDateBeyondDefaultYears
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=opensCalendarForExistingDateBeyondDefaultYears
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=showLargeFontExpenseAllocation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=showLargeFontExpenseAllocation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=showLargeFontRelatedDetailsAndNotes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=showLargeFontRelatedDetailsAndNotes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=showLargeFontIncomeAllocation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionSplitAccessibilityTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.Transaction_split_accessibility_testKt.awaitLargeSplitFont(transaction_split_accessibility_test.kt:222)
+	at com.toshlol.personalfinance.TransactionSplitAccessibilityTest.assertLargeFontAllocation(transaction_split_accessibility_test.kt:130)
+	at com.toshlol.personalfinance.TransactionSplitAccessibilityTest.showLargeFontIncomeAllocation(transaction_split_accessibility_test.kt:58)
+
+INSTRUMENTATION_STATUS: stream=
+Error in showLargeFontIncomeAllocation(com.toshlol.personalfinance.TransactionSplitAccessibilityTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.Transaction_split_accessibility_testKt.awaitLargeSplitFont(transaction_split_accessibility_test.kt:222)
+	at com.toshlol.personalfinance.TransactionSplitAccessibilityTest.assertLargeFontAllocation(transaction_split_accessibility_test.kt:130)
+	at com.toshlol.personalfinance.TransactionSplitAccessibilityTest.showLargeFontIncomeAllocation(transaction_split_accessibility_test.kt:58)
+
+INSTRUMENTATION_STATUS: test=showLargeFontIncomeAllocation
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 33.999
+There was 1 failure:
+1) showLargeFontIncomeAllocation(com.toshlol.personalfinance.TransactionSplitAccessibilityTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.Transaction_split_accessibility_testKt.awaitLargeSplitFont(transaction_split_accessibility_test.kt:222)
+	at com.toshlol.personalfinance.TransactionSplitAccessibilityTest.assertLargeFontAllocation(transaction_split_accessibility_test.kt:130)
+	at com.toshlol.personalfinance.TransactionSplitAccessibilityTest.showLargeFontIncomeAllocation(transaction_split_accessibility_test.kt:58)
+	Suppressed: java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+		at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+		at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+		at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+		at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+		at com.toshlol.personalfinance.UiFailureArtifactsRule.captureFailure$lambda$9(UiFailureArtifactsRule.kt:59)
+		at com.toshlol.personalfinance.UiFailureArtifactsRule$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+		at com.toshlol.personalfinance.UiFailureArtifactsRule.captureArtifact(UiFailureArtifactsRule.kt:76)
+		at com.toshlol.personalfinance.UiFailureArtifactsRule.captureFailure(UiFailureArtifactsRule.kt:58)
+		at com.toshlol.personalfinance.UiFailureArtifactsRule.access$captureFailure(UiFailureArtifactsRule.kt:17)
+		at com.toshlol.personalfinance.UiFailureArtifactsRule$apply$1.evaluate(UiFailureArtifactsRule.kt:30)
+		... 51 more
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

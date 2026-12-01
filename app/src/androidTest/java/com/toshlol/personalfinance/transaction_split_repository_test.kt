@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.toshlol.personalfinance.data.Account
+import com.toshlol.personalfinance.data.AccountType
 import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.BackupImportMode
 import com.toshlol.personalfinance.data.BackupImportOutcome
@@ -19,6 +20,7 @@ import com.toshlol.personalfinance.data.FinanceBackup
 import com.toshlol.personalfinance.data.FinanceBackupCodec
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.RecurringBudgetDraft
+import com.toshlol.personalfinance.data.RoomAccountRepository
 import com.toshlol.personalfinance.data.RoomBackupExporter
 import com.toshlol.personalfinance.data.RoomBackupImporter
 import com.toshlol.personalfinance.data.RoomRecurringBudgetRepository
@@ -36,6 +38,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
@@ -654,6 +657,241 @@ class TransactionSplitRepositoryTest {
         val ordinary: FinanceBackup,
         val split: FinanceBackup,
     )
+
+    @Test
+    fun editPartAndRecalculateCurrentTotal(): Unit =
+        runTest {
+            withSplitBackupFixture { fixture ->
+                val fixtures: FinanceTestFixtures = FinanceTestFixtures(fixture.remote)
+                val before: List<FinanceTransaction> = fixtures.transactions.loadTransactions()
+                val first: FinanceTransaction = before.first { it.note == "First" }
+                val second: FinanceTransaction = before.first { it.note == "Second" }
+                fixtures.accounts.saveAccount(first.accountId, first.accountName, openingBalanceMinor = 0, openingBalanceDate = first.date)
+                val categoryId: String =
+                    fixtures.organization
+                        .saveCategory(CategoryDraft(name = "Food", direction = first.direction))
+                        .categories
+                        .single()
+                        .id
+                val tagId: String =
+                    fixtures.organization
+                        .saveTag(TagDraft(name = "Lunch", categoryId = categoryId))
+                        .tags
+                        .single()
+                        .id
+                val correction: TransactionDraft =
+                    toEditDraft(first).copy(amountMinor = 4500, note = "Corrected", categoryId = categoryId, tagIds = setOf(tagId))
+                fixtures.transactions.editSplitPart(correction, first.updatedAt)
+                val reopened: List<FinanceTransaction> = RoomTransactionRepository(fixture.remote).loadRelatedParts(first.id)
+                assertEquals(6500L, reopened.sumOf(FinanceTransaction::amountMinor))
+                assertEquals(second, reopened.first { it.id == second.id })
+                val corrected: FinanceTransaction = reopened.first { it.id == first.id }
+                assertEquals(4500L, corrected.amountMinor)
+                assertEquals("Corrected", corrected.note)
+                assertEquals("Food", corrected.categoryName)
+                assertEquals(listOf("Lunch"), corrected.tagNames)
+                assertEquals(
+                    -6500L,
+                    fixtures.accounts
+                        .loadSetup()
+                        .accounts
+                        .single()
+                        .balanceMinor,
+                )
+                val month: YearMonth = YearMonth.from(LocalDate.ofEpochDay(first.date))
+                val budgets: RoomRecurringBudgetRepository = RoomRecurringBudgetRepository(fixture.remote)
+                budgets.save(
+                    RecurringBudgetDraft(
+                        id = null,
+                        name = "Lunch",
+                        limitMinor = 10000,
+                        accountIds = setOf(first.accountId),
+                        categoryIds = setOf(categoryId),
+                        tagIds = setOf(tagId),
+                    ),
+                    month,
+                )
+                assertEquals(
+                    4500L,
+                    budgets
+                        .load(month)
+                        .single()
+                        .totals.spentMinor,
+                )
+                val snapshot: FinanceBackup = exportSnapshot(fixture.remote)
+                listOf(
+                    correction.copy(direction = TransactionDirection.INCOME) to corrected.updatedAt,
+                    correction.copy(amountMinor = Long.MAX_VALUE) to corrected.updatedAt,
+                    correction to first.updatedAt,
+                ).forEach { (invalid, version) ->
+                    expectRejectedEdit(fixtures.transactions, invalid, version)
+                    assertEquals(snapshot, exportSnapshot(fixture.remote))
+                }
+            }
+        }
+
+    @Test
+    fun changeSharedAccountOrDateAtomically(): Unit =
+        runTest {
+            withSplitBackupFixture { fixture ->
+                val fixtures: FinanceTestFixtures = FinanceTestFixtures(fixture.remote)
+                val accountRepository: RoomAccountRepository = RoomAccountRepository(fixture.remote)
+                val destination: Account = accountRepository.createAccount("Savings", AccountType.BANK, 0, 0)
+                val archived: Account = accountRepository.createAccount("Archived", AccountType.BANK, 0, 0)
+                fixtures.accounts.archiveAccount(archived.id)
+                val part: FinanceTransaction = fixtures.transactions.loadTransactions().first()
+                val month: YearMonth = YearMonth.from(LocalDate.ofEpochDay(part.date))
+                val nextMonth: YearMonth = month.plusMonths(1)
+                val move: TransactionDraft = toEditDraft(part).copy(accountId = destination.id, date = nextMonth.atDay(1).toEpochDay())
+                val baseline: FinanceBackup = exportSnapshot(fixture.remote)
+                listOf(move.copy(accountId = archived.id), move.copy(accountId = "missing"), move.copy(date = Long.MAX_VALUE)).forEach {
+                    expectRejectedEdit(fixtures.transactions, it, part.updatedAt)
+                    assertEquals(baseline, exportSnapshot(fixture.remote))
+                }
+                val failing: RoomTransactionRepository =
+                    RoomTransactionRepository(fixture.remote, beforeSplitCommit = { throw IOException("Injected shared edit failure") })
+                try {
+                    failing.editSplitPart(move, part.updatedAt)
+                    fail("Failed edit committed")
+                } catch (_: IOException) {
+                    assertEquals(baseline, exportSnapshot(fixture.remote))
+                }
+                fixtures.transactions.editSplitPart(move, part.updatedAt)
+                val reopened: List<FinanceTransaction> = RoomTransactionRepository(fixture.remote).loadRelatedParts(part.id)
+                assertEquals(baseline.transactions.map { it.id }.toSet(), reopened.map { it.id }.toSet())
+                assertEquals(setOf(destination.id), reopened.map { it.accountId }.toSet())
+                assertEquals(setOf(move.date), reopened.map { it.date }.toSet())
+                assertEquals(setOf("First", "Second"), reopened.map { it.note }.toSet())
+                val accounts: List<Account> = fixtures.accounts.loadSetup().accounts
+                val selection: Set<String> = setOf(part.accountId, destination.id)
+                assertEquals(0L, accounts.first { it.id == part.accountId }.balanceMinor)
+                assertEquals(-6000L, accounts.first { it.id == destination.id }.balanceMinor)
+                assertEquals(0L, projectMonthlyOverview(month, accounts, reopened, emptyList(), selection).expenseMinor)
+                assertEquals(6000L, projectMonthlyOverview(nextMonth, accounts, reopened, emptyList(), selection).expenseMinor)
+                fixtures.accounts.archiveAccount(destination.id)
+                val archivedSnapshot: FinanceBackup = exportSnapshot(fixture.remote)
+                val archivedPart: FinanceTransaction = reopened.first { it.id == part.id }
+                expectRejectedEdit(
+                    fixtures.transactions,
+                    toEditDraft(archivedPart).copy(accountId = part.accountId),
+                    archivedPart.updatedAt,
+                )
+                try {
+                    fixtures.transactions.deleteSplitPart(archivedPart.id, archivedPart.updatedAt)
+                    fail("Archived history was deleted")
+                } catch (_: IllegalArgumentException) {
+                    assertEquals(archivedSnapshot, exportSnapshot(fixture.remote))
+                }
+            }
+        }
+
+    @Test
+    fun deletePartAndNormalizeSoleSurvivor(): Unit =
+        runTest {
+            withSplitBackupFixture { fixture ->
+                val repository: RoomTransactionRepository = RoomTransactionRepository(fixture.remote)
+                val parts: List<FinanceTransaction> = repository.loadTransactions()
+                val deleted: FinanceTransaction = parts.first { it.note == "Second" }
+                val expected: FinanceTransaction = parts.first { it.note == "First" }.copy(splitGroupId = null)
+                val failing: RoomTransactionRepository =
+                    RoomTransactionRepository(fixture.remote, beforeSplitCommit = { throw IOException("Injected delete failure") })
+                try {
+                    failing.deleteSplitPart(deleted.id, deleted.updatedAt)
+                    fail("Failed deletion committed")
+                } catch (_: IOException) {
+                    assertEquals(fixture.split, exportSnapshot(fixture.remote))
+                }
+                repository.deleteSplitPart(deleted.id, deleted.updatedAt)
+                val reopened: RoomTransactionRepository = RoomTransactionRepository(fixture.remote)
+                assertEquals(expected, reopened.loadTransactions().single())
+                assertTrue(reopened.loadRelatedParts(expected.id).isEmpty())
+                val survivorSnapshot: FinanceBackup = exportSnapshot(fixture.remote)
+                try {
+                    reopened.save(toEditDraft(expected).copy(date = Long.MAX_VALUE))
+                    fail("Invalid survivor date committed")
+                } catch (_: IllegalArgumentException) {
+                    assertEquals(survivorSnapshot, exportSnapshot(fixture.remote))
+                }
+                val edited: FinanceTransaction = reopened.save(toEditDraft(expected).copy(note = "Ordinary")).single()
+                assertNull(edited.splitGroupId)
+                reopened.createSplit(
+                    TransactionSplitDraft(
+                        edited.id,
+                        edited.updatedAt,
+                        listOf(TransactionSplitPartDraft(1000), TransactionSplitPartDraft(3000)),
+                    ),
+                )
+                assertEquals(setOf(1000L, 3000L), reopened.loadRelatedParts(expected.id).map { it.amountMinor }.toSet())
+                assertEquals(2, exportSnapshot(fixture.remote).transactionSplits.size)
+            }
+        }
+
+    @Test
+    fun reconcileSplitTransitionsWithoutViolatingMergePolicy(): Unit =
+        runTest {
+            withSplitBackupFixture { fixture ->
+                val repository: RoomTransactionRepository = RoomTransactionRepository(fixture.remote)
+                val first: FinanceTransaction = repository.loadTransactions().first { it.note == "First" }
+                repository.editSplitPart(toEditDraft(first).copy(amountMinor = 4500), first.updatedAt)
+                val newDate: Long = first.date + 3
+                val corrected: FinanceTransaction = repository.loadRelatedParts(first.id).first { it.id == first.id }
+                repository.editSplitPart(toEditDraft(corrected).copy(date = newDate), corrected.updatedAt)
+                val edited: FinanceBackup = exportSnapshot(fixture.remote)
+                assertTrue(importBackup(fixture.remote, fixture.split, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                repeat(2) { assertTrue(importBackup(fixture.remote, edited) is BackupImportOutcome.Success) }
+                assertEquals(edited, exportSnapshot(fixture.remote))
+                assertEquals(6500L, repository.loadRelatedParts(first.id).sumOf { it.amountMinor })
+                val moved: FinanceTransaction = repository.loadRelatedParts(first.id).first { it.id == first.id }
+                repository.deleteSplitPart(moved.id, moved.updatedAt)
+                val survivor: FinanceBackup = exportSnapshot(fixture.remote)
+                assertTrue(importBackup(fixture.remote, edited) is BackupImportOutcome.Failure)
+                assertEquals(survivor, exportSnapshot(fixture.remote))
+                assertTrue(importBackup(fixture.remote, edited, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                assertTrue(importBackup(fixture.remote, survivor) is BackupImportOutcome.Failure)
+                assertEquals(edited, exportSnapshot(fixture.remote))
+                val failing: RoomBackupImporter =
+                    RoomBackupImporter(fixture.remote, beforeCommit = { throw IOException("Injected restore failure") })
+                assertTrue(
+                    failing.import(
+                        FinanceBackupCodec.encode(survivor).toByteArray(),
+                        BackupImportMode.OVERWRITE,
+                    ) is BackupImportOutcome.Failure,
+                )
+                assertEquals(edited, exportSnapshot(fixture.remote))
+                assertTrue(importBackup(fixture.remote, survivor, BackupImportMode.OVERWRITE) is BackupImportOutcome.Success)
+                repeat(2) { assertTrue(importBackup(fixture.remote, survivor) is BackupImportOutcome.Success) }
+                assertEquals(survivor, exportSnapshot(fixture.remote))
+                val restored: FinanceTransaction = repository.loadTransactions().single()
+                assertEquals(2000L, restored.amountMinor)
+                assertEquals(newDate, restored.date)
+                assertNull(restored.splitGroupId)
+            }
+        }
+
+    private suspend fun expectRejectedEdit(
+        repository: RoomTransactionRepository,
+        draft: TransactionDraft,
+        version: Long,
+    ): Unit {
+        try {
+            repository.editSplitPart(draft, version)
+            fail("Invalid edit committed")
+        } catch (_: IllegalArgumentException) {
+            return
+        }
+    }
+
+    private fun toEditDraft(part: FinanceTransaction): TransactionDraft =
+        TransactionDraft(
+            part.id,
+            part.accountId,
+            part.amountMinor,
+            part.direction,
+            part.date,
+            part.note,
+            part.categoryId,
+            part.tagIds.toSet(),
+        )
 
     private suspend fun withSplitBackupFixture(block: suspend (SplitBackupFixture) -> Unit): Unit {
         val local: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()

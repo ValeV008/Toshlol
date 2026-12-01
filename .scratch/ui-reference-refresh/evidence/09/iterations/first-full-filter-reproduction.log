@@ -1,0 +1,62 @@
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.toshlol.personalfinance.TransactionFlowTest:
+INSTRUMENTATION_STATUS: test=navigateFilterTransactionsAndQuickAddFromEveryMainArea
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.toshlol.personalfinance.TransactionFlowTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'ledger-filter-option-Category-Food')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrDie(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrDie$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:368)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:51)
+	at com.toshlol.personalfinance.TransactionFlowTest.verifyLedgerCategoryFiltering(TransactionFlowTest.kt:1979)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateFilterTransactionsAndQuickAddFromEveryMainArea(TransactionFlowTest.kt:1931)
+
+INSTRUMENTATION_STATUS: stream=
+Error in navigateFilterTransactionsAndQuickAddFromEveryMainArea(com.toshlol.personalfinance.TransactionFlowTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'ledger-filter-option-Category-Food')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrDie(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrDie$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:368)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:51)
+	at com.toshlol.personalfinance.TransactionFlowTest.verifyLedgerCategoryFiltering(TransactionFlowTest.kt:1979)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateFilterTransactionsAndQuickAddFromEveryMainArea(TransactionFlowTest.kt:1931)
+
+INSTRUMENTATION_STATUS: test=navigateFilterTransactionsAndQuickAddFromEveryMainArea
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 16.697
+There was 1 failure:
+1) navigateFilterTransactionsAndQuickAddFromEveryMainArea(com.toshlol.personalfinance.TransactionFlowTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'ledger-filter-option-Category-Food')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrDie(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrDie$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:368)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:51)
+	at com.toshlol.personalfinance.TransactionFlowTest.verifyLedgerCategoryFiltering(TransactionFlowTest.kt:1979)
+	at com.toshlol.personalfinance.TransactionFlowTest.navigateFilterTransactionsAndQuickAddFromEveryMainArea(TransactionFlowTest.kt:1931)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

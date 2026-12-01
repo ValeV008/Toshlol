@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -21,11 +23,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.toshlol.personalfinance.R
 import com.toshlol.personalfinance.data.FinanceCategory
 import com.toshlol.personalfinance.data.FinanceTag
 import com.toshlol.personalfinance.data.FinanceTransaction
@@ -49,6 +53,7 @@ fun TransactionDetailsScreen(
     tags: List<FinanceTag>,
     actions: TransactionDetailsActions,
     relatedParts: List<FinanceTransaction> = emptyList(),
+    canModify: Boolean = true,
 ): Unit {
     val scrollState: ScrollState = remember(transaction.id) { ScrollState(0) }
     val isExpense: Boolean = transaction.direction == TransactionDirection.EXPENSE
@@ -73,7 +78,14 @@ fun TransactionDetailsScreen(
                     style = MaterialTheme.typography.titleLarge,
                     color = DetailGray,
                 )
-                if (transaction.splitGroupId == null) {
+                if (canModify && transaction.splitGroupId != null) {
+                    IconButton(onClick = { actions.delete(transaction.id) }, modifier = Modifier.testTag("transaction-details-delete")) {
+                        Icon(painterResource(R.drawable.ic_transaction_delete), contentDescription = "Delete split part", tint = DetailGray)
+                    }
+                    IconButton(onClick = { actions.edit(transaction) }, modifier = Modifier.testTag("transaction-details-edit")) {
+                        Icon(painterResource(R.drawable.ic_transaction_edit), contentDescription = "Edit split part", tint = DetailGray)
+                    }
+                } else if (canModify) {
                     TextButton(onClick = { actions.delete(transaction.id) }, modifier = Modifier.testTag("transaction-details-delete")) {
                         Text("Delete", color = DetailGray)
                     }
@@ -104,11 +116,11 @@ fun TransactionDetailsScreen(
                 TransactionMetadataRow("Date", "\u25A3", dateText)
                 Spacer(Modifier.height(if (transaction.splitGroupId == null) 54.dp else 12.dp))
                 TransactionMetadataRow("Note", "Aa", transaction.note)
-                if (transaction.splitGroupId == null) {
+                if (transaction.splitGroupId == null && canModify) {
                     TextButton(onClick = { actions.split(transaction) }, modifier = Modifier.fillMaxWidth().testTag("transaction-split")) {
                         Text("Split", color = if (isExpense) Color(0xFFB72F50) else Color(0xFF23824F))
                     }
-                } else {
+                } else if (transaction.splitGroupId != null) {
                     Text(
                         "Part of split ${directionName.lowercase()} \u00B7 total $currency ${formatMoney(
                             relatedParts.fold(0L) { total, part -> Math.addExact(total, part.amountMinor) },

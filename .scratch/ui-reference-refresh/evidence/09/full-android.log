@@ -1,0 +1,42 @@
+emulator-5556: 68 results
+emulator-5554: 73 results
+python : Traceback (most recent call last):
+At line:2 char:120
++ ... $env:PATH"; python -u "$root/run_suite.py" "$root/full-android" *> "$ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Valentin\Desktop\Toshlol\.scratch\ui-reference-refresh\evidence\09\run_suite.py", line 114, in <module
+>
+    main(Path(sys.argv[1]))
+    ~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Valentin\Desktop\Toshlol\.scratch\ui-reference-refresh\evidence\09\run_suite.py", line 103, in main
+    shards = list(pool.map(lambda pair: run_shard(pair[1], pair[0], output), enumerate(DEVICES)))
+  File "C:\Users\Valentin\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 639, in result
+_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Valentin\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 311, in _resul
+t_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Valentin\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Valentin\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_
+result
+    raise self._exception
+  File "C:\Users\Valentin\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Users\Valentin\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "C:\Users\Valentin\Desktop\Toshlol\.scratch\ui-reference-refresh\evidence\09\run_suite.py", line 103, in <lambda
+>
+    shards = list(pool.map(lambda pair: run_shard(pair[1], pair[0], output), enumerate(DEVICES)))
+                                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Valentin\Desktop\Toshlol\.scratch\ui-reference-refresh\evidence\09\run_suite.py", line 88, in run_shar
+d
+    assert passed, f"Failed shard {serial}"
+           ^^^^^^
+AssertionError: Failed shard emulator-5556

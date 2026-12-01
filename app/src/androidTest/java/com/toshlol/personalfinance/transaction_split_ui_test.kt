@@ -74,8 +74,8 @@ class TransactionSplitUiTest {
         capture("expense-creation-complete")
         composeRule.onNodeWithTag("split-save").performClick()
         composeRule.waitUntil(15000) { composeRule.onAllNodesWithTag("transaction-split-form").fetchSemanticsNodes().isEmpty() }
-        composeRule.onAllNodesWithTag("transaction-details-edit").assertCountEquals(0)
-        composeRule.onAllNodesWithTag("transaction-details-delete").assertCountEquals(0)
+        composeRule.onNodeWithTag("transaction-details-edit").assertIsDisplayed()
+        composeRule.onNodeWithTag("transaction-details-delete").assertIsDisplayed()
         composeRule.onNodeWithTag("transaction-detail-Note").performScrollTo().assertTextContains("Food note")
         composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("EUR 60.00", substring = true)
         val parts: List<FinanceTransaction> = loadParts(TransactionDirection.EXPENSE)

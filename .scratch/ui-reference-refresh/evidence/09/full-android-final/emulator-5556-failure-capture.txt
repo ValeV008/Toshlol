@@ -1,0 +1,1 @@
+/sdcard/Android/data/com.toshlol.finance/files/test-output/ticket09-full-android-final/ui-failures/: 8 files pulled, 0 skipped. 5.7 MB/s (878819 bytes in 0.146s)

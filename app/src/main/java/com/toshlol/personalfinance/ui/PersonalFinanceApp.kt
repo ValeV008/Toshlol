@@ -278,6 +278,7 @@ fun PersonalFinanceApp(
                                 currency = uiState.currency,
                                 categories = transactionsState.categories,
                                 tags = transactionsState.tags,
+                                canModify = transactionsState.accounts.any { it.id == transaction.accountId && !it.isArchived },
                                 relatedParts =
                                     transactionsState.transactions.filter {
                                         transaction.splitGroupId != null &&

@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -80,7 +82,11 @@ class BackupImportUiTest {
         composeRule.onNodeWithContentDescription("Currency").performClick()
         composeRule.onNodeWithText("EUR").performClick()
         ui.enterText("Account name", "Cash")
-        composeRule.onNodeWithText("Create account").performScrollTo().performClick()
+        composeRule
+            .onNodeWithText("Create account")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         ui.showOverview()
     }
 
@@ -255,14 +261,7 @@ class BackupImportUiTest {
     @Test
     @Suppress("ktlint:standard:no-unit-return")
     fun exportDestinationLaunchesDocumentPickerAndShowsCancellationOnSettings(): Unit {
-        composeRule.waitUntil(15_000) {
-            composeRule.onAllNodesWithText("Set up your first account").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithContentDescription("Currency").performClick()
-        composeRule.onNodeWithText("EUR").performClick()
-        ui.enterText("Account name", "Cash")
-        composeRule.onNodeWithText("Create account").performScrollTo().performClick()
-        ui.showOverview()
+        createCashAccount()
         val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Settings").performClick()

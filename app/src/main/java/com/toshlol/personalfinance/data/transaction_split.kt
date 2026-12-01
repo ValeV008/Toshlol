@@ -27,6 +27,9 @@ interface TransactionSplitDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun save(split: TransactionSplitEntity): Unit
 
+    @Query("SELECT * FROM transaction_splits WHERE id = :id")
+    suspend fun load(id: String): TransactionSplitEntity?
+
     @Query("SELECT * FROM transaction_splits ORDER BY id")
     suspend fun loadAll(): List<TransactionSplitEntity>
 
@@ -46,6 +49,8 @@ data class TransactionSplitDraft(
     val expectedUpdatedAt: Long,
     val parts: List<TransactionSplitPartDraft>,
 )
+
+class SplitTotalOverflowException : IllegalArgumentException("Split total is too large.")
 
 @Serializable
 data class BackupTransactionSplit(

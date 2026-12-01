@@ -1,0 +1,107 @@
+Root 0
+Printing with useUnmergedTree = 'true'
+Node #52 at (l=0.0, t=0.0, r=1080.0, b=2160.0)px
+ |-Node #55 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ | IsTraversalGroup = 'true'
+ |  |-Node #68 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ |    IsTraversalGroup = 'true'
+ |    VerticalScrollAxisRange = 'ScrollAxisRange(value=432.0, maxValue=552.0, reverseScrolling=false)'
+ |    Actions = [ScrollBy]
+ |     |-Node #70 at (l=132.0, t=-228.0, r=401.0, b=-168.0)px
+ |     | Text = '[GET STARTED]'
+ |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #71 at (l=132.0, t=-144.0, r=948.0, b=72.0)px
+ |     | Text = '[Set up your first account]'
+ |     | [Heading]
+ |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #72 at (l=132.0, t=96.0, r=948.0, b=312.0)px
+ |     | Text = '[Choose a currency and create an account to hold your income and expenses.]'
+ |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #73 at (l=60.0, t=444.0, r=1020.0, b=2076.0)px
+ |       IsTraversalGroup = 'true'
+ |        |-Node #76 at (l=120.0, t=504.0, r=322.0, b=576.0)px
+ |        | Text = '[Currency]'
+ |        | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #78 at (l=120.0, t=624.0, r=960.0, b=780.0)px
+ |        | Focused = 'false'
+ |        | Role = 'Button'
+ |        | ContentDescription = '[Currency]'
+ |        | StateDescription = 'EUR'
+ |        | Actions = [OnClick, RequestFocus]
+ |        | MergeDescendants = 'true'
+ |        |  |-Node #80 at (l=407.0, t=672.0, r=674.0, b=732.0)px
+ |        |    Text = '[Currency: EUR]'
+ |        |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #81 at (l=120.0, t=828.0, r=960.0, b=1020.0)px
+ |        | EditableText = 'Cash'
+ |        | TextSelectionRange = 'TextRange(4, 4)'
+ |        | ImeAction = 'Default'
+ |        | Focused = 'true'
+ |        | Actions = [GetTextLayoutResult, SetText, InsertTextAtCursor, SetSelection, PerformImeAction, OnClick, OnLongClick, PasteText, RequestFocus]
+ |        | MergeDescendants = 'true'
+ |        |  |-Node #89 at (l=168.0, t=828.0, r=415.0, b=876.0)px
+ |        |  | Text = '[Account name]'
+ |        |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #86 at (l=168.0, t=900.0, r=912.0, b=972.0)px
+ |        |    Actions = [MagnifierPositionInRoot]
+ |        |-Node #90 at (l=120.0, t=1068.0, r=416.0, b=1140.0)px
+ |        | Text = '[Account type]'
+ |        | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #91 at (l=120.0, t=1188.0, r=960.0, b=1812.0)px
+ |        | [SelectableGroup]
+ |        |  |-Node #92 at (l=120.0, t=1188.0, r=960.0, b=1344.0)px
+ |        |  | ContentDescription = '[Cash account type]'
+ |        |  | StateDescription = 'Selected'
+ |        |  | Selected = 'true'
+ |        |  | Role = 'RadioButton'
+ |        |  | Focused = 'false'
+ |        |  | Actions = [OnClick, RequestFocus]
+ |        |  | MergeDescendants = 'true'
+ |        |  |  |-Node #94 at (l=228.0, t=1230.0, r=345.0, b=1302.0)px
+ |        |  |    Text = '[Cash]'
+ |        |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #95 at (l=120.0, t=1344.0, r=960.0, b=1500.0)px
+ |        |  | ContentDescription = '[Bank account type]'
+ |        |  | StateDescription = 'Not selected'
+ |        |  | Selected = 'false'
+ |        |  | Role = 'RadioButton'
+ |        |  | Focused = 'false'
+ |        |  | Actions = [OnClick, RequestFocus]
+ |        |  | MergeDescendants = 'true'
+ |        |  |  |-Node #97 at (l=228.0, t=1386.0, r=344.0, b=1458.0)px
+ |        |  |    Text = '[Bank]'
+ |        |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #98 at (l=120.0, t=1500.0, r=960.0, b=1656.0)px
+ |        |  | ContentDescription = '[Credit card account type]'
+ |        |  | StateDescription = 'Not selected'
+ |        |  | Selected = 'false'
+ |        |  | Role = 'RadioButton'
+ |        |  | Focused = 'false'
+ |        |  | Actions = [OnClick, RequestFocus]
+ |        |  | MergeDescendants = 'true'
+ |        |  |  |-Node #100 at (l=228.0, t=1542.0, r=484.0, b=1614.0)px
+ |        |  |    Text = '[Credit card]'
+ |        |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |  |-Node #101 at (l=120.0, t=1656.0, r=960.0, b=1812.0)px
+ |        |    ContentDescription = '[Other account type]'
+ |        |    StateDescription = 'Not selected'
+ |        |    Selected = 'false'
+ |        |    Role = 'RadioButton'
+ |        |    Focused = 'false'
+ |        |    Actions = [OnClick, RequestFocus]
+ |        |    MergeDescendants = 'true'
+ |        |     |-Node #103 at (l=228.0, t=1698.0, r=355.0, b=1770.0)px
+ |        |       Text = '[Other]'
+ |        |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |        |-Node #104 at (l=120.0, t=1860.0, r=960.0, b=2016.0)px
+ |          Focused = 'false'
+ |          Role = 'Button'
+ |          Actions = [OnClick, RequestFocus]
+ |          MergeDescendants = 'true'
+ |           |-Node #107 at (l=397.0, t=1908.0, r=684.0, b=1968.0)px
+ |             Text = '[Create account]'
+ |             Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |-Node #65 at (l=-1080.0, t=0.0, r=-360.0, b=2160.0)px
+   PaneTitle = 'Navigation menu'
+    |-Node #66 at (l=-1080.0, t=0.0, r=-360.0, b=2160.0)px
+      IsTraversalGroup = 'true'

@@ -2,36 +2,40 @@
 
 package com.toshlol.personalfinance
 
-import android.content.Context
 import android.os.SystemClock
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.junit4.ComposeContentTestRule
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.AndroidComposeTestRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.TransactionDirection
+import com.toshlol.personalfinance.ui.TransactionDeleteActions
 import com.toshlol.personalfinance.ui.TransactionDetailsActions
 import com.toshlol.personalfinance.ui.TransactionDetailsScreen
+import com.toshlol.personalfinance.ui.TransactionDialogActions
+import com.toshlol.personalfinance.ui.TransactionDialogs
 import com.toshlol.personalfinance.ui.TransactionFormActions
 import com.toshlol.personalfinance.ui.TransactionSplitActions
 import com.toshlol.personalfinance.ui.TransactionSplitEditor
 import com.toshlol.personalfinance.ui.theme.ToshlolTheme
 import com.toshlol.personalfinance.ui.viewmodel.SplitPartUiState
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
-import org.junit.Assert.assertTrue
+import org.junit.ClassRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -39,13 +43,21 @@ import org.junit.rules.TestRule
 import org.junit.runner.Description
 import org.junit.runner.RunWith
 import org.junit.runners.model.Statement
+import kotlin.math.abs
 
 @RunWith(AndroidJUnit4::class)
 class TransactionSplitAccessibilityTest {
-    private val composeRule: ComposeContentTestRule = createComposeRule()
+    private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<ComponentActivity>, ComponentActivity> =
+        createAndroidComposeRule<ComponentActivity>()
 
     @get:Rule
-    val rules: RuleChain = RuleChain.outerRule(LargeSplitFontRule()).around(composeRule).around(UiFailureArtifactsRule(composeRule))
+    val rules: RuleChain = RuleChain.outerRule(composeRule).around(UiFailureArtifactsRule(composeRule))
+
+    companion object {
+        @ClassRule
+        @JvmField
+        val font: TestRule = LargeSplitFontRule()
+    }
 
     @Test
     fun showLargeFontExpenseAllocation(): Unit = assertLargeFontAllocation(TransactionDirection.EXPENSE)
@@ -54,7 +66,35 @@ class TransactionSplitAccessibilityTest {
     fun showLargeFontIncomeAllocation(): Unit = assertLargeFontAllocation(TransactionDirection.INCOME)
 
     @Test
+    fun opensCalendarForExistingDateBeyondDefaultYears(): Unit {
+        awaitLargeSplitFont(composeRule)
+        composeRule.setContent {
+            ToshlolTheme {
+                TransactionDialogs(
+                    TransactionsUiState(isFormVisible = true, date = "2201-06-05", transactionPicker = "Date"),
+                    TransactionDialogActions(
+                        form =
+                            TransactionFormActions(
+                                amountChanged = {},
+                                dateChanged = {},
+                                noteChanged = {},
+                                save = {},
+                                categoryChanged = {},
+                                tagToggled = {},
+                                accountChanged = {},
+                            ),
+                        delete = TransactionDeleteActions(cancelDelete = {}, confirmDelete = {}),
+                    ),
+                )
+            }
+        }
+        composeRule.onNodeWithTag("transaction-calendar").assertIsDisplayed()
+        composeRule.onNodeWithText("June 2201").assertExists()
+    }
+
+    @Test
     fun showLargeFontRelatedDetailsAndNotes(): Unit {
+        awaitLargeSplitFont(composeRule)
         val original: FinanceTransaction =
             FinanceTransaction(
                 "first",
@@ -95,6 +135,7 @@ class TransactionSplitAccessibilityTest {
     }
 
     private fun assertLargeFontAllocation(direction: TransactionDirection): Unit {
+        awaitLargeSplitFont(composeRule)
         val original: FinanceTransaction =
             FinanceTransaction(
                 "original",
@@ -133,7 +174,6 @@ class TransactionSplitAccessibilityTest {
                 }
             }
         }
-        assertTrue("Large font configuration must reach the Activity", composeRule.density.fontScale >= 1.5f)
         composeRule.onNodeWithContentDescription("Save split").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         composeRule.onNodeWithContentDescription("Cancel split").assertIsDisplayed()
         composeRule.onNodeWithTag("split-part-0-amount").performScrollTo().assertIsDisplayed()
@@ -159,7 +199,7 @@ class TransactionSplitAccessibilityTest {
     }
 }
 
-private class LargeSplitFontRule : TestRule {
+internal class LargeSplitFontRule : TestRule {
     override fun apply(
         base: Statement,
         description: Description,
@@ -167,35 +207,41 @@ private class LargeSplitFontRule : TestRule {
         object : Statement() {
             override fun evaluate(): Unit {
                 val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-                val previous: String =
-                    device
-                        .executeShellCommand("settings get system font_scale")
-                        .trim()
-                        .toFloatOrNull()
-                        ?.toString() ?: "1.0"
+                val previous: String = device.executeShellCommand("settings get system font_scale").trim()
+                val previousScale: Float = requireNotNull(parseSystemFontScale(previous))
                 try {
-                    device.executeShellCommand("settings put system font_scale 1.6")
-                    awaitFontScale(1.6f)
+                    device.executeShellCommand("settings put system font_scale $LARGE_SPLIT_FONT_SCALE")
                     base.evaluate()
                 } finally {
-                    device.executeShellCommand("settings put system font_scale $previous")
-                    awaitFontScale(previous.toFloat())
+                    val restoreCommand: String =
+                        if (previous == "null") "settings delete system font_scale" else "settings put system font_scale $previousScale"
+                    device.executeShellCommand(restoreCommand)
+                    val restored: String = device.executeShellCommand("settings get system font_scale").trim()
+                    check(parseSystemFontScale(restored) == previousScale) {
+                        "Could not restore font scale $previous. Current setting is $restored."
+                    }
                 }
             }
         }
+}
 
-    private fun awaitFontScale(expected: Float): Unit {
-        val context: Context = ApplicationProvider.getApplicationContext()
-        val deadline: Long = SystemClock.uptimeMillis() + FONT_TIMEOUT_MILLIS
-        while (kotlin.math.abs(context.resources.configuration.fontScale - expected) > FONT_TOLERANCE) {
-            check(SystemClock.uptimeMillis() < deadline) { "System font scale did not settle." }
-            SystemClock.sleep(FONT_POLL_MILLIS)
-        }
-    }
-
-    companion object {
-        private const val FONT_TIMEOUT_MILLIS: Long = 10000
-        private const val FONT_POLL_MILLIS: Long = 50
-        private const val FONT_TOLERANCE: Float = 0.01f
+internal fun <Activity : ComponentActivity> awaitLargeSplitFont(
+    rule: AndroidComposeTestRule<ActivityScenarioRule<Activity>, Activity>,
+): Unit {
+    val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+    var matchingSince: Long? = null
+    rule.waitUntil(timeoutMillis = 15000) {
+        val stored: Float? = parseSystemFontScale(device.executeShellCommand("settings get system font_scale").trim())
+        val applied: Float = rule.activity.resources.configuration.fontScale
+        val matches: Boolean = stored == LARGE_SPLIT_FONT_SCALE && abs(applied - LARGE_SPLIT_FONT_SCALE) < 0.01f
+        val now: Long = SystemClock.uptimeMillis()
+        if (stored != LARGE_SPLIT_FONT_SCALE) device.executeShellCommand("settings put system font_scale $LARGE_SPLIT_FONT_SCALE")
+        matchingSince = if (matches) matchingSince ?: now else null
+        matchingSince?.let { now - it >= FONT_SETTLE_MILLIS } == true
     }
 }
+
+private fun parseSystemFontScale(setting: String): Float? = if (setting == "null") 1f else setting.toFloatOrNull()
+
+private const val LARGE_SPLIT_FONT_SCALE: Float = 1.6f
+private const val FONT_SETTLE_MILLIS: Long = 300

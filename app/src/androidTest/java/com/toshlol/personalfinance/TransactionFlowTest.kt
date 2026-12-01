@@ -907,6 +907,7 @@ class TransactionFlowTest {
         ui.enterText("Note (optional)", "revised lunch")
         ui.clickText("Done")
         composeRule.onNodeWithTag("transaction-save").performClick()
+        composeRule.waitUntil(15_000) { composeRule.onAllNodesWithTag("transaction-form").fetchSemanticsNodes().isEmpty() }
         val edited: FinanceTransaction = runBlocking { repository.loadTransactions().single() }
         assertEquals(original.id, edited.id)
         assertEquals(original.accountId, edited.accountId)
@@ -1975,23 +1976,39 @@ class TransactionFlowTest {
     }
 
     private fun verifyLedgerCategoryFiltering() {
-        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule
+            .onNodeWithTag("ledger-filter-Category")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Category-Food").performClick()
         ui.showText("EUR 11.25 this month")
         composeRule.onNodeWithTag(ledgerTransactionTag("EUR 5.00")).assertDoesNotExist()
-        composeRule.onNodeWithTag("ledger-filter-Category").performClick()
+        composeRule
+            .onNodeWithTag("ledger-filter-Category")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Category-all").performClick()
         ui.showText("EUR 16.25 this month")
         showTransactionRow("EUR 5.00")
     }
 
     private fun verifyLedgerTagFiltering() {
-        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule
+            .onNodeWithTag("ledger-filter-Tag")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Tag-Lunch").performClick()
         ui.showText("EUR 8.25 this month")
         showTransactionRow("EUR 8.25")
         composeRule.onAllNodesWithText("-EUR 3.00 \u00b7 Transfer out").assertCountEquals(0)
-        composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
+        composeRule
+            .onNodeWithTag("ledger-filter-Tag")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Tag-all").performClick()
         ui.showText("EUR 16.25 this month")
         showTransactionRow("EUR 3.00")

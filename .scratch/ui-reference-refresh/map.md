@@ -16,7 +16,7 @@ Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 tick
 | [06: By category summaries and activity drill-down](issues/06-by-category-summaries-and-activity-drill-down.md) | 05 | resolved |
 | [07: Reference Budget cards and separate editing](issues/07-reference-budget-cards-and-separate-editing.md) | 02 | resolved |
 | [08: Create, view, and back up Transaction splits](issues/08-create-view-and-back-up-transaction-splits.md) | 04, 05 | resolved |
-| [09: Edit and delete Transaction split parts safely](issues/09-edit-and-delete-transaction-split-parts-safely.md) | 08 | ready-for-agent |
+| [09: Edit and delete Transaction split parts safely](issues/09-edit-and-delete-transaction-split-parts-safely.md) | 08 | resolved |
 | [10: Unsplit with a cancellable recombination draft](issues/10-unsplit-with-a-cancellable-recombination-draft.md) | 08 | ready-for-agent |
 | [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md) | 01 | ready-for-agent |
 | [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md) | 01 | ready-for-agent |
@@ -25,8 +25,8 @@ Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 tick
 
 ## Work frontier
 
-- Tickets 01, 02, 03, 04, 05, 06, 07, and 08 are resolved after their acceptance criteria and completion checklists passed.
-- Dependency-eligible: [09: Edit and delete Transaction split parts safely](issues/09-edit-and-delete-transaction-split-parts-safely.md), [10: Unsplit with a cancellable recombination draft](issues/10-unsplit-with-a-cancellable-recombination-draft.md), [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md), [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md), and [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
+- Tickets 01–09 are resolved after their acceptance criteria and completion checklists passed.
+- Dependency-eligible: [10: Unsplit with a cancellable recombination draft](issues/10-unsplit-with-a-cancellable-recombination-draft.md), [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md), [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md), and [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md). Eligibility is not an instruction to implement.
 - Ticket 14 remains blocked until every listed prerequisite is resolved. A ready-for-agent triage label does not bypass blocking edges.
 
 ## Dependency graph

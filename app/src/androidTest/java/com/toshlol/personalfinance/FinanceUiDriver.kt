@@ -3,11 +3,13 @@ package com.toshlol.personalfinance
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.view.inspector.WindowInspector
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasAnyAncestor
@@ -23,6 +25,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -163,7 +166,9 @@ class FinanceUiDriver(
             } else {
                 showText(label, containerTag)
             }
+        if (editorTag != null) field.performSemanticsAction(SemanticsActions.RequestFocus).assertIsFocused()
         field.performTextReplacement(value)
+        if (editorTag != null) field.assert(hasText(value))
         dismissKeyboard()
         field.assert(hasText(value))
     }

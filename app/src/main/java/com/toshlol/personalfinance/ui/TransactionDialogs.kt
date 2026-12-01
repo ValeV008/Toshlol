@@ -2,11 +2,13 @@ package com.toshlol.personalfinance.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -27,8 +30,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -39,6 +44,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,11 +53,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -60,9 +70,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.toshlol.personalfinance.R
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.TransactionDirection
+import com.toshlol.personalfinance.ui.viewmodel.SplitEditField
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
+import java.time.LocalDate
+import java.time.ZoneOffset
 
 data class TransactionFormActions(
     val close: () -> Unit = {},
@@ -111,13 +125,25 @@ fun TransactionDialogs(
     val keyboardController: SoftwareKeyboardController? = LocalSoftwareKeyboardController.current
     LaunchedEffect(state.isFormVisible) { if (!state.isFormVisible) keyboardController?.hide() }
     if (state.isFormVisible) TransactionEntryDialog(state, actions.form)
-    state.pendingDeleteId?.let {
+    state.pendingDelete?.let { transaction ->
+        val isPart: Boolean = transaction.splitGroupId != null
         AlertDialog(
             onDismissRequest = actions.delete.cancelDelete,
-            title = { Text("Delete transaction?") },
-            text = { Text("This transaction will be permanently deleted.") },
-            confirmButton = { Button(onClick = actions.delete.confirmDelete) { Text("Delete") } },
-            dismissButton = { TextButton(onClick = actions.delete.cancelDelete) { Text("Cancel") } },
+            title = { Text(if (isPart) "Delete split part?" else "Delete transaction?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        if (isPart) {
+                            "Only this part will be deleted. The other parts will be kept."
+                        } else {
+                            "This transaction will be permanently deleted."
+                        },
+                    )
+                    state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                }
+            },
+            confirmButton = { Button(onClick = actions.delete.confirmDelete, enabled = !state.isSaving) { Text("Delete") } },
+            dismissButton = { TextButton(onClick = actions.delete.cancelDelete, enabled = !state.isSaving) { Text("Cancel") } },
         )
     }
 }
@@ -130,6 +156,7 @@ private fun TransactionEntryDialog(
 ): Unit {
     val accent: Color = if (state.direction == TransactionDirection.EXPENSE) Color(0xFFB72F50) else Color(0xFF23824F)
     val surfaceColor: Color = Color(0xFFFFFCFA)
+    val isSplitPart: Boolean = state.editingSplitPart != null
     BackHandler(
         state.isFormVisible && state.transactionPicker == null && !state.isNoteEditorVisible && !state.isDiscardConfirmationVisible,
     ) {
@@ -145,102 +172,102 @@ private fun TransactionEntryDialog(
                 ) {
                     TextButton(
                         onClick = actions.close,
-                        modifier = Modifier.testTag("transaction-cancel"),
-                    ) { Text("‹", color = accent, fontSize = 28.sp) }
+                        modifier = Modifier.testTag("transaction-cancel").semantics { contentDescription = "Cancel" },
+                    ) { Text(if (isSplitPart) "×" else "‹", color = accent, fontSize = 28.sp) }
+                    val directionName: String =
+                        state.direction.name
+                            .lowercase()
+                            .replaceFirstChar(Char::uppercase)
                     Text(
-                        if (state.editingId ==
-                            null
-                        ) {
-                            "New ${state.direction.name.lowercase().replaceFirstChar(Char::uppercase)}"
-                        } else {
-                            "Edit ${state.direction.name.lowercase().replaceFirstChar(Char::uppercase)}"
+                        when {
+                            state.editingSplitPart != null -> "Edit ${directionName.lowercase()} part"
+                            state.editingId != null -> "Edit $directionName"
+                            else -> "New $directionName"
                         },
+                        modifier = Modifier.weight(1f, fill = false),
                         color = Color(0xFF33343A),
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    TextButton(onClick = actions.save, enabled = !state.isSaving, modifier = Modifier.testTag("transaction-save")) {
+                    TextButton(
+                        onClick = actions.save,
+                        enabled = !state.isSaving,
+                        modifier = Modifier.testTag("transaction-save").semantics { contentDescription = "Save" },
+                    ) {
                         Text("✓", color = accent, fontSize = 25.sp)
                     }
                 }
+                if (isSplitPart && state.splitEditErrorField == null) ShowTransactionValidationError(state.error)
                 Column(
                     Modifier
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 18.dp, vertical = 12.dp),
+                        .padding(horizontal = if (isSplitPart) 0.dp else 18.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Text(
-                        if (state.direction == TransactionDirection.EXPENSE) "Expense" else "Income",
-                        Modifier.fillMaxWidth().testTag("transaction-direction-label"),
-                        color = accent,
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .background(surfaceColor, RoundedCornerShape(12.dp))
-                            .clickable { }
-                            .padding(18.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center,
-                    ) {
+                    if (isSplitPart) {
+                        if (LocalDensity.current.fontScale < 1.2f) Spacer(Modifier.height(84.dp))
+                        ShowPartEditorAmount(state, accent) { actions.openPicker("Amount") }
+                        if (state.splitEditErrorField == SplitEditField.AMOUNT) ShowTransactionValidationError(state.error)
+                    } else {
                         Text(
-                            state.currency,
-                            Modifier
-                                .padding(
-                                    end = 12.dp,
-                                ).background(Color(0xFFECE9E6), RoundedCornerShape(30.dp))
-                                .padding(horizontal = 12.dp, vertical = 8.dp),
-                            color = Color(0xFF6F7074),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                        Text(
-                            state.amount.ifBlank { "0.00" },
-                            Modifier.semantics { contentDescription = "Amount" }.testTag("transaction-amount"),
+                            if (state.direction == TransactionDirection.EXPENSE) "Expense" else "Income",
+                            Modifier.fillMaxWidth().testTag("transaction-direction-label"),
                             color = accent,
-                            fontSize = 42.sp,
-                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleMedium,
                         )
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .background(surfaceColor, RoundedCornerShape(12.dp))
+                                .clickable { }
+                                .padding(18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                        ) {
+                            Text(
+                                state.currency,
+                                Modifier
+                                    .padding(
+                                        end = 12.dp,
+                                    ).background(Color(0xFFECE9E6), RoundedCornerShape(30.dp))
+                                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                                color = Color(0xFF6F7074),
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                            Text(
+                                state.amount.ifBlank { "0.00" },
+                                Modifier.semantics { contentDescription = "Amount" }.testTag("transaction-amount"),
+                                color = accent,
+                                fontSize = 42.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                        TransactionFieldRow(
-                            "Category",
-                            state.categories
-                                .firstOrNull {
-                                    it.id == state.categoryId
-                                }?.name ?: "None",
-                            accent,
-                        ) { actions.openPicker("Category") }
-                        TransactionFieldRow(
-                            "Tags",
-                            if (state.tagIds.isEmpty()) {
-                                "None"
-                            } else {
-                                state.tags
-                                    .filter {
-                                        it.id in state.tagIds
-                                    }.joinToString { it.name }
-                            },
-                            accent,
-                        ) { actions.openPicker("Tags") }
-                        TransactionFieldRow(
-                            "Account",
-                            state.accounts.firstOrNull { it.id == state.transactionAccountId }?.name ?: "Choose an Account",
-                            accent,
-                        ) { actions.openPicker("Account") }
-                        TransactionFieldRow("Date", state.date, accent) { actions.openPicker("Date") }
-                    }
-                    TextButton(onClick = { actions.openPicker("Note") }, modifier = Modifier.testTag("transaction-open-note")) {
+                    ShowTransactionFields(state, accent, actions.openPicker)
+                    TextButton(
+                        onClick = { actions.openPicker("Note") },
+                        modifier = Modifier.testTag("transaction-open-note").padding(horizontal = if (isSplitPart) 18.dp else 0.dp),
+                    ) {
                         Text("Aa  ${state.note.ifBlank { "Add a note" }}", color = Color(0xFF696A6E))
                     }
-                    state.error?.let { Text(it, color = Color(0xFFB3261E), modifier = Modifier.testTag("transaction-validation-error")) }
+                    if (!isSplitPart) ShowTransactionValidationError(state.error)
                 }
-                AmountKeypad(state.amount, state.currency, actions.amountChanged)
+                if (!isSplitPart) AmountKeypad(state.amount, state.currency, actions.amountChanged)
             }
         }
-        if (state.transactionPicker != null && state.transactionPicker != "Date") {
-            TransactionPickerSheet(state, state.transactionPicker, actions)
+        when (val picker: String? = state.transactionPicker) {
+            "Amount" ->
+                ShowTransactionAmountSheet(
+                    "${state.currency} ${state.amount}",
+                    state.amount,
+                    state.currency,
+                    accent,
+                    actions.amountChanged,
+                    actions.closePicker,
+                )
+            null, "Date" -> Unit
+            else -> TransactionPickerSheet(state, picker, actions)
         }
         if (state.isNoteEditorVisible) TransactionNoteSheet(state, actions)
     }
@@ -269,25 +296,158 @@ private fun TransactionEntryDialog(
 }
 
 @Composable
-private fun TransactionFieldRow(
-    label: String,
-    value: String,
+private fun ShowPartEditorAmount(
+    state: TransactionsUiState,
     accent: Color,
     onClick: () -> Unit,
 ) {
     Row(
         Modifier
             .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = "Amount" }
+            .testTag("transaction-amount")
+            .padding(horizontal = 18.dp, vertical = 32.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            state.amount,
+            modifier = Modifier.weight(1f, fill = false),
+            color = Color(0xFF171717),
+            fontSize = 48.sp,
+        )
+        Text(
+            state.currency,
+            Modifier.border(2.dp, Color(0xFF171717), CircleShape).padding(14.dp),
+            color = accent,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+internal fun ShowTransactionAmountSheet(
+    title: String,
+    amount: String,
+    currency: String,
+    accent: Color,
+    onAmountChanged: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    ModalBottomSheet(onDismissRequest = onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Text(title, Modifier.padding(20.dp), style = MaterialTheme.typography.titleLarge)
+        AmountKeypad(amount, currency, onAmountChanged)
+        TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text("Done", color = accent) }
+    }
+}
+
+@Composable
+private fun ShowTransactionFields(
+    state: TransactionsUiState,
+    accent: Color,
+    openPicker: (String) -> Unit,
+) {
+    val splitDirection: TransactionDirection? = state.direction.takeIf { state.editingSplitPart != null }
+    val category: String = state.categories.firstOrNull { it.id == state.categoryId }?.name ?: "None"
+    val tags: String =
+        state.tags
+            .filter { it.id in state.tagIds }
+            .joinToString { it.name }
+            .ifEmpty { "None" }
+    val account: String = state.accounts.firstOrNull { it.id == state.transactionAccountId }?.name ?: "Choose an Account"
+    val fields: List<Pair<TransactionField, String>> =
+        listOf(
+            TransactionField.Category to category,
+            TransactionField.Tags to tags,
+            TransactionField.Account to account,
+            TransactionField.Date to state.date,
+        )
+    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        fields.forEach { (field, value) ->
+            TransactionFieldRow(field, value, accent, splitDirection) { openPicker(field.name) }
+            if (splitDirection != null && field.errorField != null && field.errorField == state.splitEditErrorField) {
+                ShowTransactionValidationError(state.error)
+            }
+        }
+        if (splitDirection != null) {
+            Text(
+                "Account and date changes apply to all parts of this split.",
+                modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ShowTransactionValidationError(message: String?) {
+    if (message == null) return
+    Text(
+        message,
+        color = Color(0xFFB3261E),
+        modifier =
+            Modifier.padding(horizontal = 18.dp).testTag("transaction-validation-error").semantics {
+                liveRegion = LiveRegionMode.Polite
+            },
+    )
+}
+
+private enum class TransactionField(
+    val icon: Int,
+    val expenseColor: Color,
+    val incomeColor: Color,
+    val errorField: SplitEditField? = null,
+) {
+    Category(R.drawable.ic_transaction_category, Color(0xFFAA514D), Color(0xFF487B56)),
+    Tags(R.drawable.ic_transaction_tag, Color(0xFFA53E49), Color(0xFF36734C)),
+    Account(R.drawable.ic_transaction_account, Color(0xFF9C2E50), Color(0xFF246542), SplitEditField.ACCOUNT),
+    Date(R.drawable.ic_transaction_date, Color(0xFF851945), Color(0xFF195538), SplitEditField.DATE),
+}
+
+@Composable
+private fun TransactionFieldRow(
+    field: TransactionField,
+    value: String,
+    accent: Color,
+    splitDirection: TransactionDirection?,
+    onClick: () -> Unit,
+) {
+    val background: Color =
+        when (splitDirection) {
+            TransactionDirection.EXPENSE -> field.expenseColor
+            TransactionDirection.INCOME -> field.incomeColor
+            null -> Color(0xFFFFFCFA)
+        }
+    val isSplitPart: Boolean = splitDirection != null
+    Row(
+        Modifier
+            .fillMaxWidth()
             .background(
-                Color(0xFFFFFCFA),
+                background,
             ).clickable(onClick = onClick)
             .heightIn(min = 58.dp)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("•", color = accent, modifier = Modifier.width(28.dp), style = MaterialTheme.typography.titleLarge)
-        Text(label, Modifier.weight(1f), color = Color(0xFF44454A), style = MaterialTheme.typography.bodyLarge)
-        Text(value, color = Color(0xFF77787C), style = MaterialTheme.typography.bodyMedium)
+        if (isSplitPart) {
+            Icon(painterResource(field.icon), contentDescription = null, modifier = Modifier.padding(end = 16.dp), tint = Color.White)
+        } else {
+            Text("•", color = accent, modifier = Modifier.width(28.dp), style = MaterialTheme.typography.titleLarge)
+        }
+        Text(
+            field.name,
+            Modifier.weight(1f),
+            color = if (isSplitPart) Color.White else Color(0xFF44454A),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            value,
+            modifier = if (isSplitPart) Modifier.weight(1f, fill = false) else Modifier,
+            color = if (isSplitPart) Color.White else Color(0xFF77787C),
+            style = MaterialTheme.typography.bodyMedium,
+        )
     }
 }
 
@@ -406,15 +566,16 @@ private fun TransactionCalendarDialog(
     actions: TransactionFormActions,
 ) {
     val accent: Color = if (state.direction == TransactionDirection.EXPENSE) Color(0xFFB72F50) else Color(0xFF23824F)
-    val initialMillis: Long =
-        remember(state.date) {
-            java.time.LocalDate
-                .parse(state.date)
-                .atStartOfDay(java.time.ZoneOffset.UTC)
-                .toInstant()
-                .toEpochMilli()
-        }
-    val pickerState = rememberDatePickerState(initialSelectedDateMillis = initialMillis)
+    val selectedDate: LocalDate? =
+        remember(state.date) { runCatching { LocalDate.parse(state.date) }.getOrNull()?.takeIf { it.year in CalendarDisplayYears } }
+    val defaultYears: IntRange = DatePickerDefaults.YearRange
+    val calendarYears: IntRange =
+        selectedDate?.let { minOf(it.year, defaultYears.first)..maxOf(it.year, defaultYears.last) } ?: defaultYears
+    val pickerState =
+        rememberDatePickerState(
+            initialSelectedDateMillis = selectedDate?.atStartOfDay(ZoneOffset.UTC)?.toInstant()?.toEpochMilli(),
+            yearRange = calendarYears,
+        )
     DatePickerDialog(
         onDismissRequest = actions.closePicker,
         confirmButton = {
@@ -441,6 +602,8 @@ private fun TransactionCalendarDialog(
         DatePicker(pickerState, modifier = Modifier.testTag("transaction-calendar"))
     }
 }
+
+private val CalendarDisplayYears: IntRange = 1..9999
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)

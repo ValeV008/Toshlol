@@ -20,6 +20,7 @@ import com.toshlol.personalfinance.data.RecurringBudgetDraft
 import com.toshlol.personalfinance.data.RecurringBudgetProgress
 import com.toshlol.personalfinance.data.RecurringBudgetRepository
 import com.toshlol.personalfinance.data.RecurringBudgetRestrictions
+import com.toshlol.personalfinance.data.SplitTotalOverflowException
 import com.toshlol.personalfinance.data.TagDraft
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
@@ -48,6 +49,8 @@ data class SplitPartUiState(
     val tagIds: Set<String> = emptySet(),
     val note: String = "",
 )
+
+enum class SplitEditField { AMOUNT, ACCOUNT, DATE }
 
 data class BudgetEditorScope(
     val accountIds: Set<String> = emptySet(),
@@ -86,6 +89,8 @@ data class TransactionsUiState(
     val isDiscardConfirmationVisible: Boolean = false,
     val isFormDirty: Boolean = false,
     val editingId: String? = null,
+    val editingSplitPart: FinanceTransaction? = null,
+    val splitEditErrorField: SplitEditField? = null,
     val amount: String = "",
     val transactionAccountId: String? = null,
     val direction: TransactionDirection = TransactionDirection.EXPENSE,
@@ -95,7 +100,7 @@ data class TransactionsUiState(
     val tagIds: Set<String> = emptySet(),
     val error: String? = null,
     val isSaving: Boolean = false,
-    val pendingDeleteId: String? = null,
+    val pendingDelete: FinanceTransaction? = null,
     val isOrganizerVisible: Boolean = false,
     val categoryName: String = "",
     val categoryDirection: TransactionDirection = TransactionDirection.EXPENSE,
@@ -247,7 +252,7 @@ class TransactionsViewModel(
     }
 
     fun updateSelectedMonth(value: String) {
-        mutableUiState.value = uiState.value.copy(selectedMonth = value)
+        mutableUiState.value = uiState.value.copy(selectedMonth = value, budgetMonth = value)
         loadRecurringBudgets(value, isBudgetMonth = false)
     }
 
@@ -311,6 +316,8 @@ class TransactionsViewModel(
                 isDiscardConfirmationVisible = false,
                 isFormDirty = false,
                 editingId = null,
+                editingSplitPart = null,
+                splitEditErrorField = null,
                 amount = "",
                 direction = direction,
                 date = LocalDate.now().toString(),
@@ -527,7 +534,6 @@ class TransactionsViewModel(
     }
 
     fun beginEdit(transaction: FinanceTransaction) {
-        if (transaction.splitGroupId != null) return
         val fractionDigits: Int = fractionDigits(uiState.value.currency)
         if (uiState.value.accounts.none { it.id == transaction.accountId && !it.isArchived }) return
         mutableUiState.value =
@@ -538,6 +544,8 @@ class TransactionsViewModel(
                 isDiscardConfirmationVisible = false,
                 isFormDirty = false,
                 editingId = transaction.id,
+                editingSplitPart = transaction.takeIf { it.splitGroupId != null },
+                splitEditErrorField = null,
                 amount =
                     java.math.BigDecimal
                         .valueOf(transaction.amountMinor, fractionDigits)
@@ -1139,48 +1147,44 @@ class TransactionsViewModel(
     }
 
     fun requestDelete(id: String) {
-        if (uiState.value.transactions
-                .firstOrNull { it.id == id }
-                ?.splitGroupId != null
-        ) {
-            return
-        }
-        mutableUiState.value = uiState.value.copy(pendingDeleteId = id)
+        val state: TransactionsUiState = uiState.value
+        val transaction: FinanceTransaction = state.transactions.firstOrNull { it.id == id } ?: return
+        if (state.accounts.none { it.id == transaction.accountId && !it.isArchived }) return
+        mutableUiState.value = state.copy(pendingDelete = transaction, error = null)
     }
 
     fun cancelDelete() {
-        mutableUiState.value = uiState.value.copy(pendingDeleteId = null)
+        if (uiState.value.isSaving) return
+        mutableUiState.value = uiState.value.copy(pendingDelete = null, error = null)
     }
 
     fun confirmDelete() {
-        val id: String =
-            uiState.value.pendingDeleteId ?: return
+        val state: TransactionsUiState = uiState.value
+        val transaction: FinanceTransaction = state.pendingDelete ?: return
+        if (state.isSaving) return
+        mutableUiState.value = state.copy(isSaving = true, error = null)
         viewModelScope.launch {
-            try {
-                val transactions: List<FinanceTransaction> = repository.delete(id)
-                val budgets: List<CategoryBudget> = budgetRepository.load()
-                val selectedMonth: YearMonth = runCatching { YearMonth.parse(uiState.value.selectedMonth) }.getOrDefault(YearMonth.now())
-                val recurringBudgets: List<RecurringBudgetProgress> = recurringBudgetRepository.load(selectedMonth)
-                val accounts: List<Account> = accountManagement.loadAccounts()
-                mutableUiState.value =
-                    uiState.value.copy(
-                        transactions = transactions,
-                        budgets = budgets,
-                        recurringBudgets = recurringBudgets,
-                        accounts = accounts,
-                        pendingDeleteId = null,
-                    )
-            } catch (
-                exception: IOException,
-            ) {
-                mutableUiState.value =
-                    uiState.value.copy(error = "Could not delete transaction.", pendingDeleteId = null)
-            }
+            val transactions: List<FinanceTransaction> =
+                try {
+                    if (transaction.splitGroupId == null) {
+                        repository.delete(transaction.id)
+                    } else {
+                        repository.deleteSplitPart(transaction.id, transaction.updatedAt)
+                    }
+                } catch (exception: IllegalArgumentException) {
+                    mutableUiState.value = uiState.value.copy(isSaving = false, error = exception.message)
+                    return@launch
+                } catch (exception: IOException) {
+                    mutableUiState.value = uiState.value.copy(isSaving = false, error = "Could not delete transaction.")
+                    return@launch
+                }
+            finishTransactionMutation(transactions)
         }
     }
 
     fun save() {
         val state: TransactionsUiState = uiState.value
+        if (state.isSaving) return
         val minorAmount: Long? =
             state.amount
                 .toBigDecimalOrNull()
@@ -1192,56 +1196,83 @@ class TransactionsViewModel(
             minorAmount <= 0 ||
             localDate == null
         ) {
-            mutableUiState.value = state.copy(error = "Enter a positive amount and a valid date.")
+            mutableUiState.value =
+                when {
+                    state.editingSplitPart == null -> state.copy(error = "Enter a positive amount and a valid date.")
+                    minorAmount == null || minorAmount <= 0 ->
+                        state.copy(error = "Enter a positive amount.", splitEditErrorField = SplitEditField.AMOUNT)
+                    else -> state.copy(error = "Choose a valid date.", splitEditErrorField = SplitEditField.DATE)
+                }
             return
         }
         val transactionAccountId: String? =
             state.transactionAccountId?.takeIf { id -> state.accounts.any { it.id == id && !it.isArchived } }
         if (transactionAccountId == null) {
-            mutableUiState.value = state.copy(error = "Choose an active Account.")
+            mutableUiState.value = state.copy(error = "Choose an active Account.", splitEditErrorField = SplitEditField.ACCOUNT)
             return
         }
         mutableUiState.value =
-            state.copy(isSaving = true, error = null)
+            state.copy(isSaving = true, error = null, splitEditErrorField = null)
+        val draft: TransactionDraft =
+            TransactionDraft(
+                state.editingId,
+                transactionAccountId,
+                minorAmount,
+                state.direction,
+                localDate.toEpochDay(),
+                state.note,
+                state.categoryId,
+                state.tagIds,
+            )
         viewModelScope.launch {
+            val transactions: List<FinanceTransaction> =
+                try {
+                    state.editingSplitPart?.let { repository.editSplitPart(draft, it.updatedAt) } ?: repository.save(draft)
+                } catch (exception: SplitTotalOverflowException) {
+                    mutableUiState.value =
+                        uiState.value.copy(isSaving = false, error = exception.message, splitEditErrorField = SplitEditField.AMOUNT)
+                    return@launch
+                } catch (exception: IllegalArgumentException) {
+                    mutableUiState.value = uiState.value.copy(isSaving = false, error = exception.message)
+                    return@launch
+                } catch (exception: IOException) {
+                    mutableUiState.value = uiState.value.copy(isSaving = false, error = "Could not save transaction. Please try again.")
+                    return@launch
+                }
+            finishTransactionMutation(transactions, transactionAccountId)
             try {
-                val epochDay: Long = localDate.toEpochDay()
-                val newState: List<FinanceTransaction> =
-                    repository.save(
-                        TransactionDraft(
-                            state.editingId,
-                            transactionAccountId,
-                            minorAmount,
-                            state.direction,
-                            epochDay,
-                            state.note,
-                            state.categoryId,
-                            state.tagIds,
-                        ),
-                    )
-                val budgets: List<CategoryBudget> = budgetRepository.load()
-                val selectedMonth: YearMonth = runCatching { YearMonth.parse(uiState.value.selectedMonth) }.getOrDefault(YearMonth.now())
-                val recurringBudgets: List<RecurringBudgetProgress> = recurringBudgetRepository.load(selectedMonth)
-                val accounts: List<Account> = accountManagement.loadAccounts()
                 preferences.saveLastTransactionAccountId(transactionAccountId)
+            } catch (exception: IOException) {
                 mutableUiState.value =
-                    uiState.value.copy(
-                        transactions = newState,
-                        budgets = budgets,
-                        recurringBudgets = recurringBudgets,
-                        accounts = accounts,
-                        transactionAccountId = transactionAccountId,
-                        isFormVisible = false,
-                        isFormDirty = false,
-                        isSaving = false,
-                    )
-            } catch (
-                exception: Exception,
-            ) {
-                mutableUiState.value =
-                    uiState.value.copy(isSaving = false, error = "Could not save transaction. Please try again.")
+                    uiState.value.copy(error = "Transaction saved. Could not remember the last used Account.")
             }
         }
+    }
+
+    private suspend fun finishTransactionMutation(
+        transactions: List<FinanceTransaction>,
+        lastAccountId: String? = null,
+    ): Unit {
+        val state: TransactionsUiState =
+            try {
+                val budgets: List<CategoryBudget> = budgetRepository.load()
+                val month: YearMonth = runCatching { YearMonth.parse(uiState.value.selectedMonth) }.getOrDefault(YearMonth.now())
+                val recurringBudgets: List<RecurringBudgetProgress> = recurringBudgetRepository.load(month)
+                val accounts: List<Account> = accountManagement.loadAccounts()
+                uiState.value.copy(budgets = budgets, recurringBudgets = recurringBudgets, accounts = accounts)
+            } catch (exception: IOException) {
+                uiState.value.copy(error = "Transaction updated. Could not refresh Accounts and Budgets.")
+            }
+        mutableUiState.value =
+            state.copy(
+                transactions = transactions,
+                transactionAccountId = lastAccountId ?: state.transactionAccountId,
+                isFormVisible = false,
+                isFormDirty = false,
+                isSaving = false,
+                editingSplitPart = null,
+                pendingDelete = null,
+            )
     }
 
     private fun fractionDigits(currency: String): Int =

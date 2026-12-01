@@ -1,0 +1,239 @@
+Root 0
+Printing with useUnmergedTree = 'true'
+Node #6688 at (l=0.0, t=0.0, r=1080.0, b=2160.0)px
+ |-Node #6691 at (l=0.0, t=72.0, r=1080.0, b=2016.0)px
+ | IsTraversalGroup = 'true'
+ |  |-Node #7392 at (l=54.0, t=126.0, r=733.0, b=234.0)px
+ |  | Text = '[Categories & Tags]'
+ |  | [Heading]
+ |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |  |-Node #7393 at (l=54.0, t=258.0, r=1026.0, b=378.0)px
+ |  | Text = '[Use text labels to organize Income and Expense Transactions.]'
+ |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |  |-Node #7394 at (l=54.0, t=402.0, r=519.0, b=546.0)px, Tag: 'classification-back'
+ |  | Focused = 'false'
+ |  | Role = 'Button'
+ |  | Actions = [OnClick, RequestFocus]
+ |  | MergeDescendants = 'true'
+ |  |  |-Node #7396 at (l=126.0, t=444.0, r=447.0, b=504.0)px
+ |  |    Text = '[Back to overview]'
+ |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |  |-Node #7397 at (l=0.0, t=600.0, r=1080.0, b=2016.0)px, Tag: 'category-tag-list'
+ |    IsTraversalGroup = 'true'
+ |    VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+ |    CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@b6366d1'
+ |    Actions = [IndexForKey, ScrollBy, ScrollToIndex]
+ |     |-Node #7472 at (l=54.0, t=648.0, r=1026.0, b=996.0)px
+ |     | IsTraversalGroup = 'true'
+ |     |  |-Node #7475 at (l=102.0, t=696.0, r=381.0, b=780.0)px
+ |     |  | Text = '[Accounts]'
+ |     |  | [Heading]
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7476 at (l=102.0, t=804.0, r=583.0, b=948.0)px
+ |     |    Focused = 'false'
+ |     |    Role = 'Button'
+ |     |    Actions = [OnClick, RequestFocus]
+ |     |    MergeDescendants = 'true'
+ |     |     |-Node #7478 at (l=174.0, t=846.0, r=511.0, b=906.0)px
+ |     |       Text = '[Manage accounts]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #7480 at (l=54.0, t=1032.0, r=1026.0, b=1920.0)px, Tag: 'category-editor'
+ |     | IsTraversalGroup = 'true'
+ |     |  |-Node #7483 at (l=102.0, t=1080.0, r=495.0, b=1164.0)px
+ |     |  | Text = '[Edit Category]'
+ |     |  | [Heading]
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7484 at (l=102.0, t=1194.0, r=978.0, b=1386.0)px
+ |     |  | EditableText = 'Food'
+ |     |  | TextSelectionRange = 'TextRange(4, 4)'
+ |     |  | ImeAction = 'Done'
+ |     |  | Focused = 'true'
+ |     |  | Actions = [GetTextLayoutResult, SetText, InsertTextAtCursor, SetSelection, PerformImeAction, OnClick, OnLongClick, PasteText, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7492 at (l=150.0, t=1194.0, r=408.0, b=1242.0)px
+ |     |  |  | Text = '[Category name]'
+ |     |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |  |-Node #7489 at (l=150.0, t=1266.0, r=930.0, b=1338.0)px
+ |     |  |    Actions = [MagnifierPositionInRoot]
+ |     |  |-Node #7493 at (l=102.0, t=1416.0, r=305.0, b=1488.0)px
+ |     |  | Text = '[Direction]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7495 at (l=102.0, t=1518.0, r=528.0, b=1674.0)px, Tag: 'category-direction-INCOME'
+ |     |  | Selected = 'false'
+ |     |  | Role = 'RadioButton'
+ |     |  | [Disabled]
+ |     |  | Actions = [OnClick]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7497 at (l=222.0, t=1560.0, r=394.0, b=1632.0)px
+ |     |  |    Text = '[Income]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7498 at (l=552.0, t=1518.0, r=978.0, b=1674.0)px, Tag: 'category-direction-EXPENSE'
+ |     |  | Selected = 'true'
+ |     |  | Role = 'RadioButton'
+ |     |  | [Disabled]
+ |     |  | Actions = [OnClick]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7500 at (l=672.0, t=1560.0, r=867.0, b=1632.0)px
+ |     |  |    Text = '[Expense]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7502 at (l=102.0, t=1704.0, r=528.0, b=1848.0)px
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7504 at (l=181.0, t=1746.0, r=449.0, b=1806.0)px
+ |     |  |    Text = '[Save category]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7505 at (l=552.0, t=1704.0, r=978.0, b=1872.0)px
+ |     |    Focused = 'false'
+ |     |    Role = 'Button'
+ |     |    Actions = [OnClick, RequestFocus]
+ |     |    MergeDescendants = 'true'
+ |     |     |-Node #7507 at (l=624.0, t=1728.0, r=906.0, b=1848.0)px
+ |     |       Text = '[Cancel Category edit]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #7508 at (l=54.0, t=1956.0, r=372.0, b=2040.0)px
+ |     | Text = '[Categories]'
+ |     | [Heading]
+ |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #7435 at (l=0.0, t=0.0, r=972.0, b=276.0)px, Tag: 'category-row-ced3aacc-0962-4010-a709-31ab3252d7af'
+ |     | IsTraversalGroup = 'true'
+ |     | StateDescription = 'Active'
+ |     |  |-Node #7438 at (l=0.0, t=0.0, r=341.0, b=72.0)px
+ |     |  | Text = '[Food · expense]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7440 at (l=0.0, t=0.0, r=228.0, b=144.0)px, Tag: 'edit-category-ced3aacc-0962-4010-a709-31ab3252d7af'
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7442 at (l=0.0, t=0.0, r=156.0, b=60.0)px
+ |     |  |    Text = '[Rename]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7443 at (l=0.0, t=0.0, r=216.0, b=144.0)px, Tag: 'archive-category-ced3aacc-0962-4010-a709-31ab3252d7af'
+ |     |    Focused = 'false'
+ |     |    Role = 'Button'
+ |     |    Actions = [OnClick, RequestFocus]
+ |     |    MergeDescendants = 'true'
+ |     |     |-Node #7445 at (l=0.0, t=0.0, r=144.0, b=60.0)px
+ |     |       Text = '[Archive]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #7447 at (l=0.0, t=0.0, r=972.0, b=1050.0)px, Tag: 'tag-editor'
+ |     | IsTraversalGroup = 'true'
+ |     |  |-Node #7450 at (l=0.0, t=0.0, r=256.0, b=84.0)px
+ |     |  | Text = '[New Tag]'
+ |     |  | [Heading]
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7451 at (l=0.0, t=0.0, r=876.0, b=192.0)px
+ |     |  | EditableText = ''
+ |     |  | TextSelectionRange = 'TextRange(0, 0)'
+ |     |  | ImeAction = 'Done'
+ |     |  | Focused = 'false'
+ |     |  | Actions = [GetTextLayoutResult, SetText, InsertTextAtCursor, SetSelection, PerformImeAction, OnClick, OnLongClick, PasteText, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7459 at (l=0.0, t=0.0, r=228.0, b=72.0)px
+ |     |  |    Text = '[Tag name]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7460 at (l=0.0, t=0.0, r=474.0, b=72.0)px
+ |     |  | Text = '[Category association]'
+ |     |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7461 at (l=0.0, t=0.0, r=876.0, b=156.0)px, Tag: 'tag-association-independent'
+ |     |  | Selected = 'true'
+ |     |  | Role = 'RadioButton'
+ |     |  | Focused = 'false'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7463 at (l=0.0, t=0.0, r=289.0, b=72.0)px
+ |     |  |    Text = '[Independent]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7464 at (l=0.0, t=0.0, r=876.0, b=156.0)px, Tag: 'tag-category-ced3aacc-0962-4010-a709-31ab3252d7af'
+ |     |  | Selected = 'false'
+ |     |  | Role = 'RadioButton'
+ |     |  | Focused = 'false'
+ |     |  | Actions = [OnClick, RequestFocus]
+ |     |  | MergeDescendants = 'true'
+ |     |  |  |-Node #7466 at (l=0.0, t=0.0, r=338.0, b=72.0)px
+ |     |  |    Text = '[Food Category]'
+ |     |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |  |-Node #7468 at (l=0.0, t=0.0, r=876.0, b=144.0)px
+ |     |    Focused = 'false'
+ |     |    Role = 'Button'
+ |     |    Actions = [OnClick, RequestFocus]
+ |     |    MergeDescendants = 'true'
+ |     |     |-Node #7470 at (l=0.0, t=0.0, r=148.0, b=60.0)px
+ |     |       Text = '[Add tag]'
+ |     |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |     |-Node #7471 at (l=0.0, t=0.0, r=142.0, b=84.0)px
+ |       Text = '[Tags]'
+ |       [Heading]
+ |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+ |-Node #6701 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+   PaneTitle = 'Navigation menu'
+    |-Node #6702 at (l=-1080.0, t=0.0, r=0.0, b=2160.0)px
+      IsTraversalGroup = 'true'
+       |-Node #6711 at (l=-1020.0, t=132.0, r=-759.0, b=216.0)px
+       | Text = '[Navigate]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #6712 at (l=-1080.0, t=288.0, r=0.0, b=408.0)px, Tag: 'drawer-Overview'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #6714 at (l=-1008.0, t=318.0, r=-72.0, b=378.0)px
+       |    Text = '[Overview]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #6715 at (l=-1080.0, t=432.0, r=0.0, b=552.0)px, Tag: 'drawer-Expenses'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Current section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #6717 at (l=-1008.0, t=462.0, r=-72.0, b=522.0)px
+       |    Text = '[Expenses]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #6718 at (l=-1080.0, t=576.0, r=0.0, b=696.0)px, Tag: 'drawer-Incomes'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #6720 at (l=-1008.0, t=606.0, r=-72.0, b=666.0)px
+       |    Text = '[Incomes]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #6721 at (l=-1080.0, t=720.0, r=0.0, b=840.0)px, Tag: 'drawer-Budgets'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #6723 at (l=-1008.0, t=750.0, r=-72.0, b=810.0)px
+       |    Text = '[Budgets]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #6724 at (l=-1080.0, t=864.0, r=0.0, b=984.0)px, Tag: 'drawer-Categories & Tags'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Current section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #6726 at (l=-1008.0, t=894.0, r=-72.0, b=954.0)px
+       |    Text = '[Categories & Tags]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #6727 at (l=-1080.0, t=1008.0, r=0.0, b=1128.0)px, Tag: 'drawer-Accounts'
+       | Focused = 'false'
+       | Role = 'Button'
+       | StateDescription = 'Section'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #6729 at (l=-1008.0, t=1038.0, r=-72.0, b=1098.0)px
+       |    Text = '[Accounts]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #6731 at (l=-1080.0, t=1884.0, r=0.0, b=2004.0)px, Tag: 'drawer-Settings'
+         Focused = 'false'
+         Role = 'Button'
+         StateDescription = 'Section'
+         Actions = [OnClick, RequestFocus]
+         MergeDescendants = 'true'
+          |-Node #6733 at (l=-1008.0, t=1914.0, r=-72.0, b=1974.0)px
+            Text = '[Settings]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

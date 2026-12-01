@@ -1,0 +1,2 @@
+adb -s emulator-5556 shell wm density
+Physical density: 480

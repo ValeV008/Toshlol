@@ -5,6 +5,7 @@ import androidx.room.Query
 import androidx.room.Upsert
 import androidx.room.withTransaction
 import java.io.IOException
+import java.time.LocalDate
 import java.util.UUID
 
 @Dao
@@ -41,6 +42,16 @@ interface TransactionRepository {
 
     suspend fun loadRelatedParts(id: String): List<FinanceTransaction>
 
+    suspend fun editSplitPart(
+        draft: TransactionDraft,
+        expectedUpdatedAt: Long,
+    ): List<FinanceTransaction>
+
+    suspend fun deleteSplitPart(
+        id: String,
+        expectedUpdatedAt: Long,
+    ): List<FinanceTransaction>
+
     suspend fun save(draft: TransactionDraft): List<FinanceTransaction>
 
     suspend fun delete(id: String): List<FinanceTransaction>
@@ -59,8 +70,10 @@ class RoomTransactionRepository(
     private suspend fun saveDraft(
         draft: TransactionDraft,
         newIdentifier: String? = null,
+        expectedPartUpdatedAt: Long? = null,
     ): List<FinanceTransaction> {
         require(draft.amountMinor > 0)
+        require(draft.date in LocalDate.MIN.toEpochDay()..LocalDate.MAX.toEpochDay()) { "Choose a valid date." }
         return executeStorageOperation {
             database.withTransaction {
                 val existing: TransactionEntity? =
@@ -70,52 +83,23 @@ class RoomTransactionRepository(
                                 identifier
                         }
                     }
-                require(existing?.splitGroupId == null) { "Use a grouped operation for Transaction split parts." }
+                val lineage: BackupTransactionSplit? = existing?.let { loadLineage(it) }
+                requireMutationTarget(existing, lineage, expectedPartUpdatedAt)
                 require(existing == null || existing.direction == draft.direction.name) {
                     "A Transaction's direction cannot be changed."
                 }
                 val account: AccountEntity? = database.transactionDao().loadAccounts().firstOrNull { it.id == draft.accountId }
                 require(account != null && !account.archived) { "Choose an active Account." }
-                val timestamp: Long = existing?.let { maxOf(currentTime(), Math.addExact(it.updatedAt, 1)) } ?: currentTime()
-                val category: CategoryEntity? = draft.categoryId?.let { id -> database.categoryTagDao().loadCategory(id) }
+                existing?.let { requireActiveSource(it) }
                 val transactionId: String = existing?.id ?: newIdentifier ?: nextIdentifier()
-                val oldTags: Set<String> =
-                    existing
-                        ?.let {
-                            database
-                                .categoryTagDao()
-                                .loadTransactionTags(it.id)
-                                .map(TransactionTagCrossRef::tagId)
-                                .toSet()
-                        }.orEmpty()
-                require(
-                    draft.categoryId == null ||
-                        category?.direction == draft.direction.name &&
-                        (!category.archived || category.id == existing?.let { it.categoryId }),
-                ) {
-                    "Choose an active category that matches the transaction direction."
-                }
-                val categories: List<CategoryEntity> = database.categoryTagDao().loadCategories()
-                val tagsById: Map<String, TagEntity> = database.categoryTagDao().loadTags().associateBy(TagEntity::id)
-                require(
-                    draft.tagIds.all { tagId ->
-                        tagsById[tagId] != null && (!tagsById.getValue(tagId).archived || tagId in oldTags)
-                    },
-                ) {
-                    "Choose active tags."
-                }
-                val compatibleTagIds: Set<String> =
-                    draft.tagIds
-                        .filter { tagId ->
-                            val tag: TagEntity? = tagsById[tagId]
-                            tag?.categoryId == null || tag?.categoryId == draft.categoryId
-                        }.filter { tagId ->
-                            val tag: TagEntity = tagsById.getValue(tagId)
-                            tag.categoryId == null ||
-                                categories.firstOrNull { it.id == tag.categoryId }?.archived == false ||
-                                tagId in oldTags
-                        }.toSet()
-                database.transactionDao().save(
+                val compatibleTagIds: Set<String> = loadCompatibleTags(draft, existing)
+                val timestamp: Long =
+                    if (expectedPartUpdatedAt != null) {
+                        updateSplitContext(requireNotNull(existing), requireNotNull(lineage), draft)
+                    } else {
+                        existing?.let { nextTimestamp(it.updatedAt) } ?: currentTime()
+                    }
+                saveWithTags(
                     TransactionEntity(
                         id = transactionId,
                         accountId = draft.accountId,
@@ -126,28 +110,133 @@ class RoomTransactionRepository(
                         note = draft.note?.trim()?.takeIf(String::isNotEmpty),
                         createdAt = existing?.createdAt ?: timestamp,
                         updatedAt = timestamp,
+                        splitGroupId = existing?.splitGroupId,
                     ),
+                    compatibleTagIds,
                 )
-                database.categoryTagDao().clearTransactionTags(transactionId)
-                compatibleTagIds.forEach { tagId ->
-                    database.categoryTagDao().addTransactionTag(TransactionTagCrossRef(transactionId, tagId))
-                }
+                if (expectedPartUpdatedAt != null) beforeSplitCommit()
                 loadInsideTransaction()
             }
         }
     }
 
-    override suspend fun delete(id: String): List<FinanceTransaction> =
+    private suspend fun loadCompatibleTags(
+        draft: TransactionDraft,
+        existing: TransactionEntity?,
+    ): Set<String> {
+        val category: CategoryEntity? = draft.categoryId?.let { id -> database.categoryTagDao().loadCategory(id) }
+        require(
+            draft.categoryId == null ||
+                category?.direction == draft.direction.name &&
+                (!category.archived || category.id == existing?.categoryId),
+        ) { "Choose an active category that matches the transaction direction." }
+        val oldTags: Set<String> =
+            existing
+                ?.let {
+                    database
+                        .categoryTagDao()
+                        .loadTransactionTags(it.id)
+                        .map(TransactionTagCrossRef::tagId)
+                        .toSet()
+                }.orEmpty()
+        val categories: List<CategoryEntity> = database.categoryTagDao().loadCategories()
+        val tagsById: Map<String, TagEntity> = database.categoryTagDao().loadTags().associateBy(TagEntity::id)
+        return draft.tagIds
+            .filter { tagId ->
+                val tag: TagEntity? = tagsById[tagId]
+                require(tag != null && (!tag.archived || tagId in oldTags)) { "Choose active tags." }
+                tag.categoryId == null ||
+                    tag.categoryId == draft.categoryId &&
+                    (categories.firstOrNull { it.id == tag.categoryId }?.archived == false || tagId in oldTags)
+            }.toSet()
+    }
+
+    private suspend fun saveWithTags(
+        transaction: TransactionEntity,
+        tagIds: Set<String>,
+    ) {
+        database.transactionDao().save(transaction)
+        database.categoryTagDao().clearTransactionTags(transaction.id)
+        tagIds.forEach { tagId -> database.categoryTagDao().addTransactionTag(TransactionTagCrossRef(transaction.id, tagId)) }
+    }
+
+    private fun requireMutationTarget(
+        transaction: TransactionEntity?,
+        lineage: BackupTransactionSplit?,
+        expectedPartUpdatedAt: Long?,
+    ) {
+        val isPart: Boolean = (lineage?.memberIds?.size ?: 0) > 1
+        if (expectedPartUpdatedAt == null) {
+            require(!isPart) { "Use a grouped operation for Transaction split parts." }
+        } else {
+            require(isPart && transaction?.updatedAt == expectedPartUpdatedAt) { "Split part changed. Reopen it before continuing." }
+        }
+    }
+
+    override suspend fun editSplitPart(
+        draft: TransactionDraft,
+        expectedUpdatedAt: Long,
+    ): List<FinanceTransaction> = saveDraft(draft, expectedPartUpdatedAt = expectedUpdatedAt)
+
+    private suspend fun updateSplitContext(
+        part: TransactionEntity,
+        lineage: BackupTransactionSplit,
+        draft: TransactionDraft,
+    ): Long {
+        val members: List<TransactionEntity> = database.transactionDao().loadAll().filter { it.id in lineage.memberIds }
+        val siblings: List<TransactionEntity> = members.filter { it.id != part.id }
+        if (draft.amountMinor > Long.MAX_VALUE - siblings.sumOf(TransactionEntity::amountMinor)) throw SplitTotalOverflowException()
+        if (part.accountId == draft.accountId && part.date == draft.date) return nextTimestamp(part.updatedAt)
+        val timestamp: Long = nextTimestamp(members.maxOf(TransactionEntity::updatedAt))
+        siblings.forEach { member ->
+            database.transactionDao().save(member.copy(accountId = draft.accountId, date = draft.date, updatedAt = timestamp))
+        }
+        return timestamp
+    }
+
+    override suspend fun delete(id: String): List<FinanceTransaction> = deleteTransaction(id, null)
+
+    override suspend fun deleteSplitPart(
+        id: String,
+        expectedUpdatedAt: Long,
+    ): List<FinanceTransaction> = deleteTransaction(id, expectedUpdatedAt)
+
+    private suspend fun deleteTransaction(
+        id: String,
+        expectedPartUpdatedAt: Long?,
+    ): List<FinanceTransaction> =
         executeStorageOperation {
             database.withTransaction {
                 val transaction: TransactionEntity? = database.transactionDao().loadAll().firstOrNull { it.id == id }
-                val account: AccountEntity? = database.transactionDao().loadAccounts().firstOrNull { it.id == transaction?.accountId }
-                require(account == null || !account.archived) { "Archived Account history is read-only." }
-                require(transaction?.splitGroupId == null) { "Use a grouped operation for Transaction split parts." }
+                transaction?.let { requireActiveSource(it) }
+                val lineage: BackupTransactionSplit? = transaction?.let { loadLineage(it) }
+                requireMutationTarget(transaction, lineage, expectedPartUpdatedAt)
                 database.transactionDao().delete(id)
+                if (lineage != null) {
+                    val remaining: List<String> = lineage.memberIds - id
+                    database.transactionSplitDao().save(
+                        lineage.copy(memberIds = remaining, updatedAt = nextTimestamp(lineage.updatedAt)).toEntity(),
+                    )
+                    beforeSplitCommit()
+                }
                 loadInsideTransaction()
             }
         }
+
+    private suspend fun requireActiveSource(transaction: TransactionEntity) {
+        val account: AccountEntity = database.transactionDao().loadAccounts().first { it.id == transaction.accountId }
+        require(!account.archived) { "Archived Account history is read-only." }
+    }
+
+    private suspend fun loadLineage(transaction: TransactionEntity): BackupTransactionSplit? =
+        transaction.splitGroupId?.let { id ->
+            requireNotNull(database.transactionSplitDao().load(id)).toBackup()
+        }
+
+    private fun nextTimestamp(previous: Long): Long {
+        require(previous < Long.MAX_VALUE) { "Transaction version is out of range." }
+        return maxOf(currentTime(), previous + 1)
+    }
 
     override suspend fun loadRelatedParts(id: String): List<FinanceTransaction> {
         val transactions: List<FinanceTransaction> = load()
@@ -165,15 +254,21 @@ class RoomTransactionRepository(
                                 draft.transactionId
                         },
                     )
-                require(original.splitGroupId == null) { "A Transaction split part cannot be split again." }
+                val previousLineage: BackupTransactionSplit? = loadLineage(original)
+                require((previousLineage?.memberIds?.size ?: 0) <= 1) { "A Transaction split part cannot be split again." }
                 require(original.updatedAt == draft.expectedUpdatedAt) { "Transaction changed. Reopen it before splitting." }
                 require(draft.parts.size >= 2) { "Add at least two positive parts." }
                 require(draft.parts.all { (it.amountMinor ?: 0) > 0 }) { "Enter a positive amount for every part." }
                 val total: Long = draft.parts.fold(0L) { sum, part -> Math.addExact(sum, requireNotNull(part.amountMinor)) }
                 require(total == original.amountMinor) { "Parts must total the original amount exactly." }
                 val groupId: String = nextIdentifier()
-                val timestamp: Long = maxOf(currentTime(), Math.addExact(original.updatedAt, 1))
+                val timestamp: Long = nextTimestamp(original.updatedAt)
                 val members: List<String> = draft.parts.mapIndexed { index, part -> saveSplitPart(original, part, index, timestamp) }
+                if (previousLineage != null) {
+                    database.transactionSplitDao().save(
+                        previousLineage.copy(memberIds = emptyList(), updatedAt = nextTimestamp(previousLineage.updatedAt)).toEntity(),
+                    )
+                }
                 database.transactionSplitDao().save(
                     BackupTransactionSplit(groupId, original.id, original.direction, members, timestamp, timestamp).toEntity(),
                 )
@@ -215,6 +310,16 @@ class RoomTransactionRepository(
     private suspend fun load(): List<FinanceTransaction> = executeStorageOperation { database.withTransaction { loadInsideTransaction() } }
 
     private suspend fun loadInsideTransaction(): List<FinanceTransaction> {
+        val entities: List<TransactionEntity> = database.transactionDao().loadAll()
+        // A sole survivor keeps its Backup lineage but appears as an ordinary Transaction.
+        val activeGroupIds: Set<String> =
+            entities
+                .groupingBy(TransactionEntity::splitGroupId)
+                .eachCount()
+                .filterValues { it > 1 }
+                .keys
+                .filterNotNull()
+                .toSet()
         val accountNames: Map<String, String> = database.transactionDao().loadAccounts().associate { it.id to it.name }
         val categoriesById: Map<String, CategoryEntity> = database.categoryTagDao().loadCategories().associateBy(CategoryEntity::id)
         val tagsById: Map<String, TagEntity> = database.categoryTagDao().loadTags().associateBy(TagEntity::id)
@@ -227,7 +332,7 @@ class RoomTransactionRepository(
                 ).mapValues { entry ->
                     entry.value.map(TransactionTagCrossRef::tagId)
                 }
-        return database.transactionDao().loadAll().map { entity: TransactionEntity ->
+        return entities.map { entity: TransactionEntity ->
             val tagIds: List<String> = transactionTags[entity.id].orEmpty()
             FinanceTransaction(
                 entity.id,
@@ -243,7 +348,7 @@ class RoomTransactionRepository(
                 entity.note,
                 entity.createdAt,
                 entity.updatedAt,
-                entity.splitGroupId,
+                entity.splitGroupId?.takeIf { it in activeGroupIds },
             )
         }
     }

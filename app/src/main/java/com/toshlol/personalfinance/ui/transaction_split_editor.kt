@@ -22,11 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -192,18 +190,13 @@ fun TransactionSplitEditor(
                 )
             when (picker) {
                 "Amount" ->
-                    ModalBottomSheet(
-                        onDismissRequest = { picker = null },
-                        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-                    ) {
-                        Text(
-                            "Part ${selectedIndex + 1} amount \u00B7 ${state.currency} ${part.amount.ifBlank { "0.00" }}",
-                            Modifier.padding(20.dp),
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                        AmountKeypad(part.amount, state.currency, partActions.amountChanged)
-                        TextButton(onClick = { picker = null }, modifier = Modifier.fillMaxWidth()) { Text("Done", color = accent) }
-                    }
+                    ShowTransactionAmountSheet(
+                        "Part ${selectedIndex + 1} amount \u00B7 ${state.currency} ${part.amount.ifBlank { "0.00" }}",
+                        part.amount,
+                        state.currency,
+                        accent,
+                        partActions.amountChanged,
+                    ) { picker = null }
                 "Note" -> TransactionNoteSheet(pickerState, partActions)
                 else -> TransactionPickerSheet(pickerState, requireNotNull(picker), partActions)
             }

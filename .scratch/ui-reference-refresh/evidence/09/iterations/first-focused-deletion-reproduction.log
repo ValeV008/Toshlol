@@ -1,0 +1,29 @@
+
+com.toshlol.personalfinance.TransactionSplitMutationTest:
+Error in deletePartAndNormalizeSoleSurvivor(com.toshlol.personalfinance.TransactionSplitMutationTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:178)
+	at com.toshlol.personalfinance.FinanceUiDriver.click(FinanceUiDriver.kt:104)
+	at com.toshlol.personalfinance.FinanceUiDriver.clickText(FinanceUiDriver.kt:97)
+	at com.toshlol.personalfinance.FinanceUiDriver.clickText$default(FinanceUiDriver.kt:68)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.deletePartAndNormalizeSoleSurvivor(transaction_split_mutation_test.kt:147)
+
+
+Time: 32.501
+There was 1 failure:
+1) deletePartAndNormalizeSoleSurvivor(com.toshlol.personalfinance.TransactionSplitMutationTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:431)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.toshlol.personalfinance.FinanceUiDriver.show(FinanceUiDriver.kt:178)
+	at com.toshlol.personalfinance.FinanceUiDriver.click(FinanceUiDriver.kt:104)
+	at com.toshlol.personalfinance.FinanceUiDriver.clickText(FinanceUiDriver.kt:97)
+	at com.toshlol.personalfinance.FinanceUiDriver.clickText$default(FinanceUiDriver.kt:68)
+	at com.toshlol.personalfinance.TransactionSplitMutationTest.deletePartAndNormalizeSoleSurvivor(transaction_split_mutation_test.kt:147)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

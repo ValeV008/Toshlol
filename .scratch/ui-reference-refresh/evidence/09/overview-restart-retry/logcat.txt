@@ -1,0 +1,617 @@
+--------- beginning of main
+12-01 13:40:13.501  1979  2006 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 8.831ms
+12-01 13:40:13.501  1979  2006 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.502  1979  2084 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 8.747ms
+12-01 13:40:13.502  1979  2084 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.502  1979  4282 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 8.750ms
+12-01 13:40:13.502  1979  4282 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.528  2215  2506 D EGL_emulation: eglMakeCurrent: 0x7487a6a64d40: ver 2 0 (tinfo 0x74875c6778c0)
+--------- beginning of system
+12-01 13:40:13.578  1979  1979 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-01 13:40:13.578  1979  1979 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-01 13:40:13.579  3158  3365 W SessionLifecycleManager: Handover failed. Creating new session controller.
+12-01 13:40:13.585  3158  3365 W ThreadPoolDumper: Queue length for executor Lightweight is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-01 13:40:13.598  1979  2015 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.602 22876 22876 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[com.toshlol.finance]: x86_64, null instrumentation[com.toshlol.finance.test]: null, null
+12-01 13:40:13.598  1979  2015 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.603  1979  4282 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:13.603  1979  2004 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:13.604  1979  2010 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:13.630  1979  3732 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:13.640  1979  2015 I system_server: Alloc young concurrent copying GC freed 562(296KB) AllocSpace objects, 0(0B) LOS objects, 27% free, 11MB/16MB, paused 522us total 41.867ms
+12-01 13:40:13.641  1979  4282 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 37.765ms
+12-01 13:40:13.641  1979  4282 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.641  1979  2004 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 37.246ms
+12-01 13:40:13.641  1979  2004 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.641  1979  2010 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 36.818ms
+12-01 13:40:13.641  1979  2010 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.641  1979  3732 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 10.710ms
+12-01 13:40:13.641  1979  3732 I system_server: Starting a blocking GC Alloc
+12-01 13:40:13.681  3158  3414 W LocationOracle: No location history returned by ContextManager
+12-01 13:40:13.767  3158  3365 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-01 13:40:13.772  3158  3365 I AudioController: Created new AudioSource
+12-01 13:40:13.774  3158  3365 I MicroDetectionWorker: onReady
+12-01 13:40:13.810  3158  3414 I MicroRecognitionRunner: Starting detection.
+12-01 13:40:13.810  3158  3414 I MultipleReaderAudioSrc: Using micInputStream
+12-01 13:40:13.810  3158 22708 I MicrophoneInputStream: mic_starting  SR : 16000 CC : 16 SO : 1999
+12-01 13:40:13.928  1797 22899 I AudioFlinger: AudioFlinger's thread 0x76433568ff80 tid=22899 ready to run
+12-01 13:40:13.973  2189  3588 W GCoreFlp: No location to return for getLastLocation()
+12-01 13:40:14.040  1979  2084 I AudioService.RecordingActivityMonitor: rec update riid:247 uid:10122 session:233 src:HOTWORD pack:com.google.android.googlequicksearchbox
+12-01 13:40:14.041  3158 22708 I MicrophoneInputStream: mic_started  SR : 16000 CC : 16 SO : 1999
+12-01 13:40:14.117  3158  3414 W SpeechLevelGenerator: Really low audio levels detected. The audio input may have issues.
+12-01 13:40:14.143  2189 19494 W ctxmgr  : [AclManager] No 3 for (accnt=account#-517948760#, com.google.android.gms(10119):UserVelocityProducer, vrsn=202414023, 0, 3pPkg = null ,  3pMdlId = null ,  pid = 2189). Was: 3 for 1, account#-517948760# [CONTEXT service_id=47 ]
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: exception when setting module id
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: java.lang.IllegalStateException: Unable to get current module info in ModuleManager created with non-module Context
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at com.google.android.chimera.config.ModuleManager.getCurrentModule(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at aewd.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):4)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at aewg.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at aeso.a(Unknown Source:0)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at rpm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at rlv.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at rlt.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at rok.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at rok.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at roo.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):71)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at android.os.Looper.loop(Looper.java:214)
+12-01 13:40:14.164  2189  2656 E ModuleIdSetter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-01 13:40:14.194  3158  3365 I MicroDetectionWorker: onReady
+12-01 13:40:14.359  2189  3588 W GCoreFlp: No location to return for getLastLocation()
+12-01 13:40:14.371  2189 22786 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.466  2189  2189 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-01 13:40:14.468  2189  2189 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-01 13:40:14.492  2189 22786 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.493  2189 22901 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-01 13:40:14.495  2189 21060 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.554  2189  3588 W GCoreFlp: No location to return for getLastLocation()
+12-01 13:40:14.576  2189 22903 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:14.576  2189 22903 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:14.580  2189 22786 I .gms.persisten: Waiting for a blocking GC Alloc
+12-01 13:40:14.580  2189 19494 I .gms.persisten: Waiting for a blocking GC Alloc
+12-01 13:40:14.581  2189  3588 I .gms.persisten: Waiting for a blocking GC Alloc
+12-01 13:40:14.592  2189 22903 I .gms.persisten: Alloc young concurrent copying GC freed 28106(1674KB) AllocSpace objects, 2(104KB) LOS objects, 36% free, 9735KB/14MB, paused 675us total 15.358ms
+12-01 13:40:14.594  2189 22786 I .gms.persisten: WaitForGcToComplete blocked Alloc on ProfileSaver for 14.337ms
+12-01 13:40:14.594  2189 22786 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:14.596  2189 19494 I .gms.persisten: WaitForGcToComplete blocked Alloc on ProfileSaver for 15.702ms
+12-01 13:40:14.596  2189 20040 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.597  2189 19494 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:14.597  2189  3588 I .gms.persisten: WaitForGcToComplete blocked Alloc on ProfileSaver for 16.569ms
+12-01 13:40:14.597  2189  3588 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:14.597  2189 21060 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.601  2189 21060 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.610  2189 22902 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-01 13:40:14.610  2189 22902 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-01 13:40:14.610  2189 22902 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-01 13:40:14.610  2189 22902 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-01 13:40:14.610  2189 22902 E cklt    : 	at java.lang.Thread.run(Thread.java:919)
+12-01 13:40:14.624  1979  2133 I system_server: Starting a blocking GC Alloc
+12-01 13:40:14.624  1979  2133 I system_server: Starting a blocking GC Alloc
+12-01 13:40:14.640  2189 19494 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-01 13:40:14.643  2189 21060 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-01 13:40:14.643  2189 21060 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-01 13:40:14.643  2189 21060 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-01 13:40:14.647  1979  3732 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:14.647  1979  2084 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:14.662  1979  2133 I system_server: Clamp target GC heap from 17MB to 16MB
+12-01 13:40:14.662  1979  2133 I system_server: Alloc concurrent copying GC freed 7917(517KB) AllocSpace objects, 0(0B) LOS objects, 27% free, 11MB/16MB, paused 583us total 38.293ms
+12-01 13:40:14.662  1979  3732 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 15.602ms
+12-01 13:40:14.662  1979  3732 I system_server: Starting a blocking GC Alloc
+12-01 13:40:14.663  1979  2084 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 15.554ms
+12-01 13:40:14.663  1979  2084 I system_server: Starting a blocking GC Alloc
+12-01 13:40:14.716  2189 21060 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-01 13:40:14.719  2189 21060 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-01 13:40:14.719  2189 21060 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-01 13:40:14.723  2189 21060 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.724  2189  3588 W GCoreFlp: No location to return for getLastLocation()
+12-01 13:40:14.812  2189 22901 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-01 13:40:14.813  2189 22901 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-01 13:40:14.813  2189 22901 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-01 13:40:14.813  2189 22901 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-01 13:40:14.813  2189 22901 W LogUtils: 	at java.lang.Thread.run(Thread.java:919)
+12-01 13:40:14.813  2189 22901 W LogUtils: 
+12-01 13:40:14.813  2189 22901 W LogUtils: [CONTEXT service_id=253 ]
+12-01 13:40:14.813  2189 22901 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-01 13:40:14.823  2189 22902 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.824  2189 21060 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:14.849  2189  2189 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-01 13:40:14.849  2189  2189 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-01 13:40:14.902  2189  3588 W GCoreFlp: No location to return for getLastLocation()
+12-01 13:40:15.046  2189  2189 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-01 13:40:15.046  2189  2189 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-01 13:40:15.049  2189  2189 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-01 13:40:15.049  2189  2189 W Places  : BLE failure while scanning - code 5
+12-01 13:40:15.306  1979  3732 D WificondControl: Scan result ready event
+12-01 13:40:15.473 22876 22876 I toshlol.financ: Waiting for a blocking GC ClassLinker
+12-01 13:40:15.477 22876 22876 W toshlol.financ: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-01 13:40:15.478 22876 22876 W toshlol.financ: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Ljava/lang/String;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-01 13:40:15.490 22876 22876 I MonitoringInstr: newApplication called!
+12-01 13:40:15.565 22876 22876 I MonitoringInstr: Instrumentation started!
+12-01 13:40:15.578 22876 22876 I AndroidJUnitRunner: onCreate Bundle[{class=com.toshlol.personalfinance.OverviewPersistenceHandoffTest#prepareEmptyOverviewForHostProcessRestart}]
+12-01 13:40:15.581 22876 22876 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-01 13:40:15.587 22876 22912 D AndroidJUnitRunner: onStart is called.
+12-01 13:40:15.591 22876 22876 I MonitoringInstr: No JSBridge.
+12-01 13:40:15.615 22876 22912 D TestRequestBuilder: Skipping class path scanning and directly running [com.toshlol.personalfinance.OverviewPersistenceHandoffTest]
+12-01 13:40:15.646 22876 22912 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-01 13:40:15.652 22876 22912 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-01 13:40:15.653 22876 22912 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-01 13:40:15.653 22876 22912 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-01 13:40:15.653 22876 22912 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-01 13:40:15.656 22876 22912 I TestRunner: run started: 1 tests
+12-01 13:40:15.659 22876 22912 I TestRunner: started: prepareEmptyOverviewForHostProcessRestart(com.toshlol.personalfinance.OverviewPersistenceHandoffTest)
+12-01 13:40:16.088 22876 22914 W toshlol.financ: JNI critical lock held for 25.364ms on Thread[18,tid=22914,Runnable,Thread*=0x7487a8a6d400,peer=0x12d88918,"arch_disk_io_0"]
+12-01 13:40:16.564 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-01 13:40:16.565 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-01 13:40:16.565 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-01 13:40:16.565 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, linking, allowed)
+12-01 13:40:16.573 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:16.574 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J (greylist,core-platform-api, linking, allowed)
+12-01 13:40:16.576 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, linking, allowed)
+12-01 13:40:16.582 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->allocateInstance(Ljava/lang/Class;)Ljava/lang/Object; (greylist, linking, allowed)
+12-01 13:40:16.586 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekLong(JZ)J (greylist, reflection, allowed)
+12-01 13:40:16.586 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeLong(JJZ)V (greylist, reflection, allowed)
+12-01 13:40:16.586 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeInt(JIZ)V (greylist, reflection, allowed)
+12-01 13:40:16.586 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekInt(JZ)I (greylist, reflection, allowed)
+12-01 13:40:16.587 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByte(JB)V (greylist, reflection, allowed)
+12-01 13:40:16.587 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByte(J)B (greylist, reflection, allowed)
+12-01 13:40:16.611 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByteArray(J[BII)V (greylist, reflection, allowed)
+12-01 13:40:16.611 22876 22916 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByteArray(J[BII)V (greylist, reflection, allowed)
+12-01 13:40:16.611 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayBaseOffset(Ljava/lang/Class;)I (greylist,core-platform-api, linking, allowed)
+12-01 13:40:16.611 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayIndexScale(Ljava/lang/Class;)I (greylist, linking, allowed)
+12-01 13:40:16.615 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, reflection, allowed)
+12-01 13:40:16.615 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, reflection, allowed)
+12-01 13:40:16.616 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, reflection, allowed)
+12-01 13:40:16.616 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, reflection, allowed)
+12-01 13:40:16.616 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, reflection, allowed)
+12-01 13:40:16.616 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, reflection, allowed)
+12-01 13:40:16.616 22876 22916 W toshlol.financ: Accessing hidden field Ljava/nio/Buffer;->address:J (greylist, reflection, allowed)
+12-01 13:40:16.636 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:16.637 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-01 13:40:16.641 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:16.642 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-01 13:40:16.642 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-01 13:40:16.670 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:16.682 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-01 13:40:16.691 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:17.083 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-01 13:40:17.084 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:17.106 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-01 13:40:17.106 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:17.112 22876 22916 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-01 13:40:17.155 22876 22912 I TestRunner: finished: prepareEmptyOverviewForHostProcessRestart(com.toshlol.personalfinance.OverviewPersistenceHandoffTest)
+12-01 13:40:17.188 22876 22912 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-01 13:40:17.191  1979  3732 I ActivityManager: Force stopping com.toshlol.finance appid=10146 user=0: finished inst
+12-01 13:40:17.191  1979  3732 I ActivityManager: Killing 22876:com.toshlol.finance/u0a146 (adj 0): stop com.toshlol.finance
+12-01 13:40:17.192  1979 22924 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.192  1979 22924 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.193  1979  2018 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:17.193  1979  2009 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:17.195  1979  2007 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:17.196  1979  1979 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:17.209  1979 22924 I system_server: Alloc young concurrent copying GC freed 7529(564KB) AllocSpace objects, 5(180KB) LOS objects, 27% free, 11MB/16MB, paused 492us total 16.158ms
+12-01 13:40:17.209  1979 22924 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-01 13:40:17.209  1979 22924 W Binder  : java.lang.Throwable
+12-01 13:40:17.209  1979 22924 W Binder  : 	at android.os.BinderProxy.transact(BinderProxy.java:480)
+12-01 13:40:17.209  1979 22924 W Binder  : 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:205)
+12-01 13:40:17.209  1979 22924 W Binder  : 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+12-01 13:40:17.220 22857 22857 D AndroidRuntime: Shutting down VM
+12-01 13:40:17.224  1979  2018 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 30.929ms
+12-01 13:40:17.224  1979  2018 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.228  1979  2009 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 35.205ms
+12-01 13:40:17.228  1979  2009 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.229  1979  2007 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 33.295ms
+12-01 13:40:17.229  1979  2007 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.229  1979  1979 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 33.302ms
+12-01 13:40:17.229  1979  1979 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.266  1726  1726 I Zygote  : Process 22876 exited due to signal 9 (Killed)
+12-01 13:40:17.305  1979  2018 I libprocessgroup: Successfully killed process cgroup uid 10146 pid 22876 in 81ms
+12-01 13:40:17.376  1979  3732 I ActivityManager: Force stopping com.toshlol.finance appid=10146 user=0: from pid 22927
+12-01 13:40:17.396  2558  2558 D CarrierSvcBindHelper: No carrier app for: 0
+12-01 13:40:17.563  1979  3732 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.toshlol.finance/com.toshlol.personalfinance.MainActivity} from uid 2000
+12-01 13:40:17.674  1979  2008 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.674  1979  2008 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.698  1979  2084 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:17.698  1979  2004 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:17.719  1979  2008 I system_server: Alloc young concurrent copying GC freed 1012(350KB) AllocSpace objects, 2(40KB) LOS objects, 26% free, 11MB/16MB, paused 1.238ms total 44.483ms
+12-01 13:40:17.720  1979  2084 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 21.922ms
+12-01 13:40:17.720  1979  2084 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.721  1979  2084 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:17.721  1979  2084 I chatty  : uid=1000(system) Binder:1979_3 identical 2 lines
+12-01 13:40:17.721  1979  2084 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:17.724  1979  2004 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 25.481ms
+12-01 13:40:17.724  1979  2004 I system_server: Starting a blocking GC Alloc
+12-01 13:40:17.721  1979  2084 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:17.724  1979  2084 I chatty  : uid=1000(system) Binder:1979_3 identical 4 lines
+12-01 13:40:17.724  1979  2084 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:17.753  1979  2010 E system_server: Invalid ID 0x00000000.
+12-01 13:40:17.790  3158  3365 I MicroDetector: Keeping mic open: false
+12-01 13:40:17.791  3158 13204 I MicroRecognitionRunner: Stopping hotword detection.
+12-01 13:40:17.792  3158 13206 I AudioController: internalShutdown
+12-01 13:40:17.802  1726  1726 D Zygote  : Forked child process 22942
+12-01 13:40:17.808  3158 13774 I DeviceStateChecker: DeviceStateChecker cancelled
+12-01 13:40:17.811 22942 22942 I toshlol.financ: Late-enabling -Xcheck:jni
+12-01 13:40:17.833  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-01 13:40:17.847 22942 22942 E toshlol.financ: Unknown bits set in runtime_flags: 0x8000
+12-01 13:40:17.847 22942 22942 W toshlol.financ: Unexpected CPU variant for X86 using defaults: x86_64
+12-01 13:40:17.847  1979  2017 W ActivityManager: Slow operation: 120ms so far, now at startProcess: returned from zygote!
+12-01 13:40:17.897  1979  2017 W ActivityManager: Slow operation: 169ms so far, now at startProcess: done updating battery stats
+12-01 13:40:17.897  1979  2017 W ActivityManager: Slow operation: 170ms so far, now at startProcess: building log message
+12-01 13:40:17.897  1979  2017 I ActivityManager: Start proc 22942:com.toshlol.finance/u0a146 for activity {com.toshlol.finance/com.toshlol.personalfinance.MainActivity}
+12-01 13:40:17.897  1979  2017 W ActivityManager: Slow operation: 170ms so far, now at startProcess: starting to update pids map
+12-01 13:40:17.907  1979  2017 W ActivityManager: Slow operation: 179ms so far, now at startProcess: done updating pids map
+12-01 13:40:17.909  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1495040
+12-01 13:40:17.919  1979  8577 D HostConnection: HostConnection::get() New Host Connection established 0x748756f8c120, tid 8577
+12-01 13:40:17.926  1979  8577 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-01 13:40:17.954  3158 13206 I MicrophoneInputStream: mic_close  SR : 16000 CC : 16 SO : 1999
+12-01 13:40:17.954  3158 13206 E AudioSource: Stop listening is called on already closed AudioSource
+12-01 13:40:17.955  3158 22708 W earchbox:searc: Long monitor contention with owner UserFacing33 (13206) at void android.media.AudioRecord.native_stop()(AudioRecord.java:-2) waiters=0 in int com.google.android.apps.gsa.speech.audio.ar.read(byte[], int, int) for 152ms
+12-01 13:40:17.956  1979  8577 D EGL_emulation: eglCreateContext: 0x748756f8c1c0: maj 2 min 0 rcv 2
+12-01 13:40:17.961  3158  3414 I MicroRecognitionRunner: Detection finished
+12-01 13:40:17.966  1979  8577 D EGL_emulation: eglMakeCurrent: 0x748756f8c1c0: ver 2 0 (tinfo 0x748758e40340)
+12-01 13:40:17.969  1979  4282 D HostConnection: HostConnection::get() New Host Connection established 0x748757880a20, tid 4282
+12-01 13:40:17.983  1979  4282 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-01 13:40:18.038  1979  4282 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:18.076  1979  4282 I chatty  : uid=1000(system) Binder:1979_1F identical 28 lines
+12-01 13:40:18.076  1979  4282 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:18.188  1979  2010 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:18.188  1979  2010 I chatty  : uid=1000(system) android.anim identical 8 lines
+12-01 13:40:18.188  1979  2010 W InputReader: Device has associated, but no associated display id.
+12-01 13:40:18.190  1979  2009 W system_server: Long monitor contention with owner android.anim (2010) at void com.android.server.wm.WindowSurfacePlacer.lambda$new$0$WindowSurfacePlacer()(WindowSurfacePlacer.java:61) waiters=1 in boolean com.android.server.wm.WindowProcessController.hasActivitiesOrRecentTasks() for 113ms
+12-01 13:40:18.194  1979  2011 I system_server: Starting a blocking GC Alloc
+12-01 13:40:18.194  1979  2011 I system_server: Starting a blocking GC Alloc
+12-01 13:40:18.239 22942 22962 W toshlol.financ: JNI critical lock held for 22.398ms on Thread[15,tid=22962,Runnable,Thread*=0x7487a6a9c000,peer=0x139c0020,"Binder:22942_3"]
+12-01 13:40:18.257  2215  2506 D EGL_emulation: eglMakeCurrent: 0x7487a6a64d40: ver 2 0 (tinfo 0x74875c6778c0)
+12-01 13:40:18.278  1979  4301 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:18.279  1979  2010 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:18.279  1979  2015 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:18.304  1979  2011 I system_server: Clamp target GC heap from 17MB to 16MB
+12-01 13:40:18.304  1979  2011 I system_server: Alloc concurrent copying GC freed 3441(399KB) AllocSpace objects, 1(20KB) LOS objects, 26% free, 11MB/16MB, paused 6.250ms total 109.854ms
+12-01 13:40:18.304  1979  4301 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 26.210ms
+12-01 13:40:18.305  1979  4301 I system_server: Starting a blocking GC Alloc
+12-01 13:40:18.306  1979  2010 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 27.681ms
+12-01 13:40:18.306  1979  2010 I system_server: Starting a blocking GC Alloc
+12-01 13:40:18.313  1979  2015 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 34.567ms
+12-01 13:40:18.313  1979  2015 I system_server: Starting a blocking GC Alloc
+12-01 13:40:18.320  2215  2506 D EGL_emulation: eglMakeCurrent: 0x7487a6a64d40: ver 2 0 (tinfo 0x74875c6778c0)
+12-01 13:40:18.439  2747  3331 D EGL_emulation: eglMakeCurrent: 0x74875d43c560: ver 2 0 (tinfo 0x7488365b2be0)
+12-01 13:40:18.463  3158  3536 D EGL_emulation: eglMakeCurrent: 0xb7b63300: ver 2 0 (tinfo 0xd1a9f190)
+12-01 13:40:18.829  2189 21060 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:18.829  2189 21060 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:18.837  2189 19494 I .gms.persisten: Waiting for a blocking GC Alloc
+12-01 13:40:18.847  2189 21060 I .gms.persisten: Alloc young concurrent copying GC freed 17165(1119KB) AllocSpace objects, 2(104KB) LOS objects, 35% free, 9865KB/14MB, paused 470us total 17.644ms
+12-01 13:40:18.848  2189 19494 I .gms.persisten: WaitForGcToComplete blocked Alloc on ProfileSaver for 11.192ms
+12-01 13:40:18.849  2189 19494 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:18.934 22942 22964 I toshlol.financ: Starting a blocking GC Alloc
+12-01 13:40:18.934 22942 22964 I toshlol.financ: Starting a blocking GC Alloc
+12-01 13:40:18.939 22942 22942 I toshlol.financ: Waiting for a blocking GC Alloc
+12-01 13:40:18.946 22942 22942 I toshlol.financ: WaitForGcToComplete blocked Alloc on ClassLinker for 7.012ms
+12-01 13:40:18.946 22942 22942 I toshlol.financ: Starting a blocking GC Alloc
+12-01 13:40:18.948  1801  2110 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-01 13:40:18.951  1801  2110 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-01 13:40:18.961 22942 22966 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-01 13:40:18.961 22942 22966 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-01 13:40:18.950 22942 22942 W RenderThread: type=1400 audit(0.0:395): avc: denied { write } for name="property_service" dev="tmpfs" ino=1283 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.toshlol.finance
+12-01 13:40:19.042 22942 22966 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-01 13:40:19.049 22942 22966 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-01 13:40:19.053 22942 22966 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-01 13:40:21.002 22942 22942 W toshlol.financ: Accessing hidden method Landroid/view/View;->getViewRootImpl()Landroid/view/ViewRootImpl; (greylist, reflection, allowed)
+12-01 13:40:21.002 22942 22942 W toshlol.financ: Accessing hidden field Landroid/view/View$AttachInfo;->mVisibleInsets:Landroid/graphics/Rect; (greylist, reflection, allowed)
+12-01 13:40:21.002 22942 22942 W toshlol.financ: Accessing hidden field Landroid/view/ViewRootImpl;->mAttachInfo:Landroid/view/View$AttachInfo; (greylist, reflection, allowed)
+12-01 13:40:21.069 22942 22942 W toshlol.financ: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-01 13:40:21.069 22942 22942 W toshlol.financ: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-01 13:40:21.181 22942 22964 D HostConnection: HostConnection::get() New Host Connection established 0x7487a6a088c0, tid 22964
+12-01 13:40:21.234 22942 22964 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-01 13:40:21.248 22942 22964 D EGL_emulation: eglCreateContext: 0x7487a6a0a440: maj 2 min 0 rcv 2
+12-01 13:40:21.253 22942 22964 D EGL_emulation: eglMakeCurrent: 0x7487a6a0a440: ver 2 0 (tinfo 0x748836478580)
+12-01 13:40:21.264  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-01 13:40:21.265  1630  1630 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-01 13:40:21.266 22942 22964 W Gralloc3: mapper 3.x is not supported
+12-01 13:40:21.270 22942 22964 D HostConnection: createUnique: call
+12-01 13:40:21.271 22942 22964 D HostConnection: HostConnection::get() New Host Connection established 0x7487a6a0a580, tid 22964
+12-01 13:40:21.271 22942 22964 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-01 13:40:21.272 22942 22964 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-01 13:40:21.272 22942 22964 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff706000 size 0x2000
+12-01 13:40:21.273  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-01 13:40:21.275  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-01 13:40:21.294 22942 22964 D EGL_emulation: eglMakeCurrent: 0x7487a6a0a440: ver 2 0 (tinfo 0x748836478580)
+12-01 13:40:22.095  1979  2015 I ActivityTaskManager: Displayed com.toshlol.finance/com.toshlol.personalfinance.MainActivity: +4s529ms
+12-01 13:40:22.301 22942 22942 I Choreographer: Skipped 154 frames!  The application may be doing too much work on its main thread.
+12-01 13:40:22.508 22981 22981 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 13:40:22.524 22981 22981 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-01 13:40:22.524 22981 22981 I AndroidRuntime: Using default boot image
+12-01 13:40:22.525 22981 22981 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-01 13:40:22.525 22981 22981 I AndroidRuntime: Leaving lock profiling enabled
+12-01 13:40:22.525 22981 22981 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-01 13:40:22.529 22981 22981 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 13:40:22.510 22981 22981 W app_process: type=1400 audit(0.0:396): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:22.510 22981 22981 I chatty  : uid=2000(shell) app_process identical 1 line
+12-01 13:40:22.510 22981 22981 W app_process: type=1400 audit(0.0:398): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:22.607 22981 22981 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 13:40:22.611 22981 22981 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-01 13:40:22.613 22981 22981 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:22.614 22981 22981 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:22.632 22981 22981 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-01 13:40:22.635 22981 22981 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:40:22.649  1979  1979 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-01 13:40:22.988  1979  2020 I system_server: Starting a blocking GC Alloc
+12-01 13:40:22.988  1979  2020 I system_server: Starting a blocking GC Alloc
+12-01 13:40:23.001  1979  1979 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:23.014  1979  2020 I system_server: Alloc young concurrent copying GC freed 4075(443KB) AllocSpace objects, 8(288KB) LOS objects, 26% free, 11MB/16MB, paused 543us total 26.294ms
+12-01 13:40:23.019  1979  1979 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 17.595ms
+12-01 13:40:23.019  1979  1979 I system_server: Starting a blocking GC Alloc
+12-01 13:40:23.161  1979  2007 W Looper  : Slow dispatch took 138ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=53
+12-01 13:40:23.231  3158  3365 W SearchServiceCore: Abort, client detached.
+12-01 13:40:23.268  3158 22708 I PBSessionCacheImpl: Deleted sessionId[86680764871] from persistence.
+12-01 13:40:23.594 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-01 13:40:23.595 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-01 13:40:23.595 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-01 13:40:23.596 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, linking, allowed)
+12-01 13:40:23.598 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-01 13:40:23.599 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J (greylist,core-platform-api, linking, allowed)
+12-01 13:40:23.601 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, linking, allowed)
+12-01 13:40:23.605 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->allocateInstance(Ljava/lang/Class;)Ljava/lang/Object; (greylist, linking, allowed)
+12-01 13:40:23.612 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekLong(JZ)J (greylist, reflection, allowed)
+12-01 13:40:23.612 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeLong(JJZ)V (greylist, reflection, allowed)
+12-01 13:40:23.612 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeInt(JIZ)V (greylist, reflection, allowed)
+12-01 13:40:23.614 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekInt(JZ)I (greylist, reflection, allowed)
+12-01 13:40:23.614 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByte(JB)V (greylist, reflection, allowed)
+12-01 13:40:23.614 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByte(J)B (greylist, reflection, allowed)
+12-01 13:40:23.614 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByteArray(J[BII)V (greylist, reflection, allowed)
+12-01 13:40:23.614 22942 23008 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByteArray(J[BII)V (greylist, reflection, allowed)
+12-01 13:40:23.614 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayBaseOffset(Ljava/lang/Class;)I (greylist,core-platform-api, linking, allowed)
+12-01 13:40:23.614 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayIndexScale(Ljava/lang/Class;)I (greylist, linking, allowed)
+12-01 13:40:23.616 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, reflection, allowed)
+12-01 13:40:23.616 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, reflection, allowed)
+12-01 13:40:23.616 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, reflection, allowed)
+12-01 13:40:23.616 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, reflection, allowed)
+12-01 13:40:23.616 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, reflection, allowed)
+12-01 13:40:23.616 22942 23008 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, reflection, allowed)
+12-01 13:40:23.616 22942 23008 W toshlol.financ: Accessing hidden field Ljava/nio/Buffer;->address:J (greylist, reflection, allowed)
+12-01 13:40:24.295  1733 22898 W audio_hw_generic: pcm_read failed cannot read stream data: I/O error
+12-01 13:40:24.753 22942 23016 D ProfileInstaller: Installing profile for com.toshlol.finance
+12-01 13:40:24.959 22981 22981 W AccessibilityNodeInfoDumper: Fetch time: 183ms
+12-01 13:40:24.961  1979  4301 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@df619f1
+12-01 13:40:24.963  1979  1979 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-01 13:40:25.002 22981 22981 D AndroidRuntime: Shutting down VM
+12-01 13:40:25.289  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-01 13:40:25.341  1630  1630 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-01 13:40:25.342 23020 23020 W Gralloc3: mapper 3.x is not supported
+12-01 13:40:25.360 23020 23020 D HostConnection: createUnique: call
+12-01 13:40:25.362 23020 23020 D HostConnection: HostConnection::get() New Host Connection established 0x7cc5577a65a0, tid 23020
+12-01 13:40:25.369 23020 23020 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-01 13:40:25.371 23020 23020 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-01 13:40:25.372 23020 23020 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff70a000 size 0x2000
+12-01 13:40:25.442 23020 23020 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-01 13:40:25.443 23020 23020 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe534000 size 0x8e8000
+12-01 13:40:25.669  1979  2015 E memtrack: Couldn't load memtrack module
+12-01 13:40:25.669  1979  2015 W android.os.Debug: failed to get memory consumption info: -1
+12-01 13:40:25.683 14620 23028 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-01 13:40:25.690 14620 23028 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-01 13:40:25.690 14620 23028 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-01 13:40:25.690 14620 23028 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-01 13:40:25.694 14620 23028 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-01 13:40:26.567 23035 23035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 13:40:26.560 23035 23035 W app_process: type=1400 audit(0.0:399): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:26.572 23035 23035 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-01 13:40:26.572 23035 23035 I AndroidRuntime: Using default boot image
+12-01 13:40:26.560 23035 23035 W app_process: type=1400 audit(0.0:400): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:26.573 23035 23035 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-01 13:40:26.573 23035 23035 I AndroidRuntime: Leaving lock profiling enabled
+12-01 13:40:26.574 23035 23035 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-01 13:40:26.560 23035 23035 W app_process: type=1400 audit(0.0:401): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:26.576 23035 23035 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 13:40:26.663 23035 23035 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 13:40:26.671 23035 23035 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-01 13:40:26.674 23035 23035 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:26.692 23035 23035 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-01 13:40:26.696 23035 23035 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 13:40:26.701  1979  2107 I system_server: Starting a blocking GC Alloc
+12-01 13:40:26.701  1979  2107 I system_server: Starting a blocking GC Alloc
+12-01 13:40:26.714  1979  2107 I system_server: Alloc young concurrent copying GC freed 4800(497KB) AllocSpace objects, 5(100KB) LOS objects, 26% free, 11MB/16MB, paused 468us total 12.958ms
+12-01 13:40:27.118 23035 23035 D AndroidRuntime: Shutting down VM
+12-01 13:40:27.588 23056 23056 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 13:40:27.580 23056 23056 W app_process: type=1400 audit(0.0:402): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:27.592 23056 23056 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-01 13:40:27.592 23056 23056 I AndroidRuntime: Using default boot image
+12-01 13:40:27.580 23056 23056 W app_process: type=1400 audit(0.0:403): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:27.580 23056 23056 W app_process: type=1400 audit(0.0:404): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:27.593 23056 23056 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-01 13:40:27.593 23056 23056 I AndroidRuntime: Leaving lock profiling enabled
+12-01 13:40:27.593 23056 23056 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-01 13:40:27.596 23056 23056 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 13:40:27.689 23056 23056 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 13:40:27.702 23056 23056 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-01 13:40:27.704 23056 23056 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:27.705 23056 23056 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:27.776 23056 23056 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-01 13:40:27.782 23056 23056 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:40:28.307  1979  2020 I system_server: Starting a blocking GC Alloc
+12-01 13:40:28.308  1979  2020 I system_server: Starting a blocking GC Alloc
+12-01 13:40:28.324  1979  3732 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:28.333  1979  2084 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:28.335  1979  2004 I system_server: Waiting for a blocking GC Alloc
+12-01 13:40:28.351  1979  2020 I system_server: Alloc young concurrent copying GC freed 1859(314KB) AllocSpace objects, 3(124KB) LOS objects, 26% free, 11MB/16MB, paused 1.137ms total 43.586ms
+12-01 13:40:28.354  1979  3732 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 29.964ms
+12-01 13:40:28.354  1979  3732 I system_server: Starting a blocking GC Alloc
+12-01 13:40:28.354  1979  2084 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 21.180ms
+12-01 13:40:28.354  1979  2084 I system_server: Starting a blocking GC Alloc
+12-01 13:40:28.354  1979  2004 I system_server: WaitForGcToComplete blocked Alloc on HeapTrim for 18.692ms
+12-01 13:40:28.354  1979  2004 I system_server: Starting a blocking GC Alloc
+12-01 13:40:28.398  1979  2015 E memtrack: Couldn't load memtrack module
+12-01 13:40:28.398  1979  2015 W android.os.Debug: failed to get memory consumption info: -1
+12-01 13:40:28.412  2189 20040 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:28.435  2189 20040 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:28.450  2189 22901 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-01 13:40:28.451  2189  2189 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-01 13:40:28.458  2189  2189 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-01 13:40:28.467  2189 22901 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-01 13:40:28.490  2189  3588 W GCoreFlp: No location to return for getLastLocation()
+12-01 13:40:28.620  2189 20040 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:28.620  2189 20040 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-01 13:40:28.753  2189  2189 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-01 13:40:28.927 23056 23056 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-01 13:40:27.815  1979  1979 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-01 13:40:28.928  1979  2004 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@7bc294b
+12-01 13:40:28.929  1979  1979 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-01 13:40:28.936 23056 23056 D AndroidRuntime: Shutting down VM
+12-01 13:40:29.166  1979  2022 I system_server: Starting a blocking GC Alloc
+12-01 13:40:29.166  1979  2022 I system_server: Starting a blocking GC Alloc
+12-01 13:40:29.206  1979  2022 I system_server: Clamp target GC heap from 17MB to 16MB
+12-01 13:40:29.206  1979  2022 I system_server: Alloc concurrent copying GC freed 8641(589KB) AllocSpace objects, 2(40KB) LOS objects, 27% free, 11MB/16MB, paused 505us total 39.761ms
+12-01 13:40:29.287  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-01 13:40:29.306  1630  1630 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-01 13:40:29.307 23081 23081 W Gralloc3: mapper 3.x is not supported
+12-01 13:40:29.316 23081 23081 D HostConnection: createUnique: call
+12-01 13:40:29.317 23081 23081 D HostConnection: HostConnection::get() New Host Connection established 0x7d4bbd3c35a0, tid 23081
+12-01 13:40:29.319 23081 23081 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-01 13:40:29.320 23081 23081 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-01 13:40:29.320 23081 23081 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff70a000 size 0x2000
+12-01 13:40:29.348 23081 23081 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-01 13:40:29.348 23081 23081 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe534000 size 0x8e8000
+12-01 13:40:29.632 14620 23089 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-01 13:40:29.648 14620 23089 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-01 13:40:29.648 14620 23089 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-01 13:40:29.648 14620 23089 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-01 13:40:29.651 14620 23089 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-01 13:40:29.852  2189  3759 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:29.852  2189  3759 I .gms.persisten: Starting a blocking GC Alloc
+12-01 13:40:29.883  2189  3759 I .gms.persisten: Alloc young concurrent copying GC freed 28714(1679KB) AllocSpace objects, 0(0B) LOS objects, 33% free, 10187KB/14MB, paused 16.399ms total 31.144ms
+12-01 13:40:29.990 23091 23091 W app_process: type=1400 audit(0.0:405): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:29.990 23091 23091 I chatty  : uid=2000(shell) app_process identical 1 line
+12-01 13:40:29.990 23091 23091 W app_process: type=1400 audit(0.0:407): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:29.996 23091 23091 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 13:40:29.999 23091 23091 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-01 13:40:29.999 23091 23091 I AndroidRuntime: Using default boot image
+12-01 13:40:29.999 23091 23091 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-01 13:40:29.999 23091 23091 I AndroidRuntime: Leaving lock profiling enabled
+12-01 13:40:29.999 23091 23091 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-01 13:40:30.001 23091 23091 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 13:40:30.086 23091 23091 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 13:40:30.091 23091 23091 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-01 13:40:30.101 23091 23091 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:30.132 23091 23091 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-01 13:40:30.139 23091 23091 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 13:40:30.877 23091 23091 D AndroidRuntime: Shutting down VM
+12-01 13:40:31.329 23113 23113 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 13:40:31.320 23113 23113 W app_process: type=1400 audit(0.0:408): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:31.331 23113 23113 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-01 13:40:31.331 23113 23113 I AndroidRuntime: Using default boot image
+12-01 13:40:31.320 23113 23113 W app_process: type=1400 audit(0.0:409): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:31.320 23113 23113 W app_process: type=1400 audit(0.0:410): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1189 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-01 13:40:31.331 23113 23113 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-01 13:40:31.331 23113 23113 I AndroidRuntime: Leaving lock profiling enabled
+12-01 13:40:31.331 23113 23113 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-01 13:40:31.333 23113 23113 I app_process: Core platform API reporting enabled, enforcing=false
+12-01 13:40:31.407 23113 23113 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-01 13:40:31.411 23113 23113 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-01 13:40:31.418 23113 23113 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:31.419 23113 23113 I app_process: The ClassLoaderContext is a special shared library.
+12-01 13:40:31.440 23113 23113 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-01 13:40:31.444 23113 23113 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:40:31.672  1979  2097 I system_server: Starting a blocking GC Alloc
+12-01 13:40:31.672  1979  2097 I system_server: Starting a blocking GC Alloc
+12-01 13:40:31.681  1979  2097 I system_server: Alloc young concurrent copying GC freed 4325(479KB) AllocSpace objects, 3(76KB) LOS objects, 26% free, 11MB/16MB, paused 402us total 9.317ms
+12-01 13:40:32.707 23113 23113 W AccessibilityNodeInfoDumper: Fetch time: 22ms
+12-01 13:40:31.455  1979  1979 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-01 13:40:32.708  1979  2004 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@de44f56
+12-01 13:40:32.710  1979  1979 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-01 13:40:32.715 23113 23113 D AndroidRuntime: Shutting down VM
+12-01 13:40:32.986  1760  8608 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-01 13:40:32.995  1630  1630 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-01 13:40:32.996 23132 23132 W Gralloc3: mapper 3.x is not supported
+12-01 13:40:33.003 23132 23132 D HostConnection: createUnique: call
+12-01 13:40:33.004 23132 23132 D HostConnection: HostConnection::get() New Host Connection established 0x792befb295a0, tid 23132
+12-01 13:40:33.006 23132 23132 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-01 13:40:33.006 23132 23132 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-01 13:40:33.007 23132 23132 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff70a000 size 0x2000
+12-01 13:40:33.022 23132 23132 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-01 13:40:33.022 23132 23132 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe534000 size 0x8e8000
+12-01 13:40:33.142  3158  3365 I WorkerManager: dispose()
+12-01 13:40:33.144  3158  3365 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-01 13:40:33.216 14620 23145 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-01 13:40:33.239 14620 23145 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-01 13:40:33.239 14620 23145 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-01 13:40:33.239 14620 23145 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-01 13:40:33.244 14620 23145 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }

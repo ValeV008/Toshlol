@@ -154,15 +154,17 @@ private fun RenderClassificationList(
     ) {
         when (tab) {
             ClassificationTab.CATEGORIES -> {
+                val visibleCategories: List<FinanceCategory> =
+                    state.categories.filter { category: FinanceCategory -> category.direction == state.categoryDirection }
                 item { renderCategoryEditorCard(state, actions.categories) }
-                if (state.categories.isEmpty()) item { RenderEmptyClassification(tab) }
-                items(state.categories, key = FinanceCategory::id) { category: FinanceCategory ->
+                if (visibleCategories.isEmpty()) item { RenderEmptyClassification(getEmptyCategoryMessage(state)) }
+                items(visibleCategories, key = FinanceCategory::id) { category: FinanceCategory ->
                     renderCategoryRow(category, actions.categories, isEnabled = !state.isSaving)
                 }
             }
             ClassificationTab.TAGS -> {
                 item { renderTagEditorCard(state, actions.tags) }
-                if (state.tags.isEmpty()) item { RenderEmptyClassification(tab) }
+                if (state.tags.isEmpty()) item { RenderEmptyClassification(tab.emptyMessage) }
                 items(state.tags, key = FinanceTag::id) { tag: FinanceTag ->
                     renderTagRow(tag, state.categories, actions.tags, isEnabled = !state.isSaving)
                 }
@@ -171,10 +173,19 @@ private fun RenderClassificationList(
     }
 }
 
+private fun getEmptyCategoryMessage(state: TransactionsUiState): String =
+    if (state.categories.isEmpty()) {
+        ClassificationTab.CATEGORIES.emptyMessage
+    } else {
+        "No ${getDirectionLabel(state.categoryDirection)} Categories yet."
+    }
+
+private fun getDirectionLabel(direction: TransactionDirection): String = direction.name.lowercase().replaceFirstChar(Char::uppercase)
+
 @Composable
-private fun RenderEmptyClassification(tab: ClassificationTab): Unit {
+private fun RenderEmptyClassification(message: String): Unit {
     Text(
-        tab.emptyMessage,
+        message,
         modifier = Modifier.fillMaxWidth().background(Color.White).padding(classificationPadding),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -224,7 +235,7 @@ private fun renderCategoryEditorCard(
             ) {
                 TransactionDirection.entries.forEach { direction: TransactionDirection ->
                     renderClassificationRadioChoice(
-                        label = direction.name.lowercase().replaceFirstChar(Char::uppercase),
+                        label = getDirectionLabel(direction),
                         isSelected = state.categoryDirection == direction,
                         onSelected = { actions.directionChanged(direction) },
                         enabled = !isEditing && !state.isSaving,

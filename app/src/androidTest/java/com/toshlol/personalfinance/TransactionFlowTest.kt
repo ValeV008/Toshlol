@@ -1499,10 +1499,13 @@ class TransactionFlowTest {
         ui.clickText("Add category", "category-tag-list")
         val expenseCategory: FinanceCategory = findCategory("Utilities", TransactionDirection.EXPENSE)
         selectCategoryDirection(TransactionDirection.INCOME)
+        ui.showText("No Income Categories yet.", "category-tag-list")
         ui.enterText("Category name", "Utilities", "category-tag-list")
         ui.clickText("Add category", "category-tag-list")
         val incomeCategory: FinanceCategory = findCategory("Utilities", TransactionDirection.INCOME)
         assertTrue(expenseCategory.id != incomeCategory.id)
+        ui.showText("Utilities \u00b7 income", "category-tag-list")
+        composeRule.onNodeWithTag("category-row-${expenseCategory.id}").assertDoesNotExist()
         return DirectionScopedCategories(expenseCategory, incomeCategory)
     }
 
@@ -1530,6 +1533,7 @@ class TransactionFlowTest {
     }
 
     private fun renameIncomeCategory(incomeCategory: FinanceCategory): Unit {
+        selectCategoryDirection(TransactionDirection.INCOME)
         editCategory(incomeCategory.id)
         composeRule.onNodeWithTag("category-direction-INCOME").performScrollTo().assertIsNotEnabled()
         ui.enterText("Category name", "Salary", "category-tag-list")

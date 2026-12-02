@@ -1,0 +1,5 @@
+adb -s emulator-5554 shell getprop ro.build.version.sdk
+adb server version (41) doesn't match this client (39); killing...
+could not read ok from ADB Server
+* failed to start daemon
+error: cannot connect to daemon

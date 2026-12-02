@@ -1,0 +1,646 @@
+--------- beginning of main
+12-02 09:43:59.457 20902 20902 D HostConnection: createUnique: call
+12-02 09:43:59.458 20902 20902 D HostConnection: HostConnection::get() New Host Connection established 0x70dae69ec5a0, tid 20902
+12-02 09:43:59.460 20902 20902 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-02 09:43:59.460 20902 20902 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-02 09:43:59.460 20902 20902 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff8000 size 0x2000
+12-02 09:43:59.474 20902 20902 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-02 09:43:59.475 20902 20902 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe532000 size 0x8e8000
+12-02 09:43:59.612 20825 20909 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:43:59.617 20825 20909 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-02 09:43:59.617 20825 20909 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-02 09:43:59.617 20825 20909 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 09:43:59.619 20825 20909 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:43:59.809 20912 20912 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:43:59.798 20912 20912 W app_process: type=1400 audit(0.0:267): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:43:59.812 20912 20912 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:43:59.812 20912 20912 I AndroidRuntime: Using default boot image
+12-02 09:43:59.798 20912 20912 W app_process: type=1400 audit(0.0:268): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:43:59.812 20912 20912 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:43:59.812 20912 20912 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:43:59.813 20912 20912 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:43:59.798 20912 20912 W app_process: type=1400 audit(0.0:269): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:43:59.814 20912 20912 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:43:59.833  1970  1997 E memtrack: Couldn't load memtrack module
+12-02 09:43:59.833  1970  1997 W android.os.Debug: failed to get memory consumption info: -1
+12-02 09:43:59.888 20912 20912 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:43:59.891 20912 20912 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:43:59.892 20912 20912 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:43:59.902 20912 20912 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:43:59.904 20912 20912 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-02 09:44:00.011  2101  2101 D KeyguardClockSwitch: Updating clock: 944
+12-02 09:44:00.026  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:00.621 20912 20912 D AndroidRuntime: Shutting down VM
+12-02 09:44:00.705 20713 20719 I toshlol.financ: Compiler allocated 6073KB to compile void com.toshlol.personalfinance.ui.ReferenceAccountDrawerKt.ReferenceAccountDrawer(com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState, com.toshlol.personalfinance.ui.ReferenceAccountDrawerActions, androidx.compose.runtime.Composer, int)
+12-02 09:44:00.728 20933 20933 W app_process: type=1400 audit(0.0:270): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:00.728 20933 20933 I chatty  : uid=2000(shell) app_process identical 1 line
+12-02 09:44:00.728 20933 20933 W app_process: type=1400 audit(0.0:272): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:00.740 20933 20933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:00.742 20933 20933 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:00.742 20933 20933 I AndroidRuntime: Using default boot image
+12-02 09:44:00.743 20933 20933 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:00.743 20933 20933 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:00.743 20933 20933 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:00.744 20933 20933 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:00.788 20933 20933 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:00.791 20933 20933 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:00.794 20933 20933 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:00.795 20933 20933 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:00.811 20933 20933 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:00.814 20933 20933 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 09:44:02.004 20933 20933 W AccessibilityNodeInfoDumper: Fetch time: 33ms
+--------- beginning of system
+12-02 09:44:00.825  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:02.004  1970  3684 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@28db3d
+12-02 09:44:02.006  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:02.010 20933 20933 D AndroidRuntime: Shutting down VM
+12-02 09:44:02.176  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:02.185  1631  1631 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-02 09:44:02.185 20952 20952 W Gralloc3: mapper 3.x is not supported
+12-02 09:44:02.192 20952 20952 D HostConnection: createUnique: call
+12-02 09:44:02.193 20952 20952 D HostConnection: HostConnection::get() New Host Connection established 0x7cf7f00325a0, tid 20952
+12-02 09:44:02.194 20952 20952 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-02 09:44:02.195 20952 20952 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-02 09:44:02.195 20952 20952 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff8000 size 0x2000
+12-02 09:44:02.211 20952 20952 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-02 09:44:02.211 20952 20952 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe532000 size 0x8e8000
+12-02 09:44:02.348 20825 20960 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:44:02.353 20825 20960 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-02 09:44:02.353 20825 20960 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-02 09:44:02.353 20825 20960 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 09:44:02.354 20825 20960 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:44:02.532  1970  1997 E memtrack: Couldn't load memtrack module
+12-02 09:44:02.532  1970  1997 W android.os.Debug: failed to get memory consumption info: -1
+12-02 09:44:02.538 20964 20964 W app_process: type=1400 audit(0.0:273): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:02.538 20964 20964 I chatty  : uid=2000(shell) app_process identical 1 line
+12-02 09:44:02.538 20964 20964 W app_process: type=1400 audit(0.0:275): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:02.547 20964 20964 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:02.549 20964 20964 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:02.549 20964 20964 I AndroidRuntime: Using default boot image
+12-02 09:44:02.549 20964 20964 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:02.549 20964 20964 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:02.549 20964 20964 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:02.550 20964 20964 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:02.555  1970  1997 E memtrack: Couldn't load memtrack module
+12-02 09:44:02.555  1970  1997 W android.os.Debug: failed to get memory consumption info: -1
+12-02 09:44:02.583  1970  1997 E memtrack: Couldn't load memtrack module
+12-02 09:44:02.584  1970  1997 W android.os.Debug: failed to get memory consumption info: -1
+12-02 09:44:02.603 20964 20964 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:02.606 20964 20964 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:02.610 20964 20964 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:02.620 20964 20964 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:02.622 20964 20964 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-02 09:44:02.626  1970  6590 I ActivityManager: Force stopping com.toshlol.finance appid=10148 user=0: start instr
+12-02 09:44:02.626  1970  6590 I ActivityManager: Killing 20713:com.toshlol.finance/u0a148 (adj 0): stop com.toshlol.finance
+12-02 09:44:02.631  1970  6590 W ActivityTaskManager: Force removing ActivityRecord{e18254 u0 com.toshlol.finance/com.toshlol.personalfinance.MainActivity t259 f}: app died, no saved state
+12-02 09:44:02.640  1970  6590 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:02.644  1970  6590 I chatty  : uid=1000(system) Binder:1970_1C identical 18 lines
+12-02 09:44:02.644  1970  6590 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:02.714  1726  1726 I Zygote  : Process 20713 exited due to signal 9 (Killed)
+12-02 09:44:02.717  1970  2000 I libprocessgroup: Successfully killed process cgroup uid 10148 pid 20713 in 90ms
+12-02 09:44:02.749  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:02.758  1756  6079 I chatty  : uid=1000(system) HwBinder:1756_3 identical 1 line
+12-02 09:44:02.761  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:02.762  2863  3192 D EGL_emulation: eglMakeCurrent: 0xdc51be60: ver 2 0 (tinfo 0xdc50fe00)
+12-02 09:44:02.777  1970  1990 W Looper  : Slow dispatch took 151ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=53
+12-02 09:44:02.797  1970  1970 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-02 09:44:02.797  1970  1970 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-02 09:44:02.828  1970  1992 W ActivityManager: setHasOverlayUi called on unknown pid: 20713
+12-02 09:44:02.833  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:02.837  1726  1726 D Zygote  : Forked child process 20982
+12-02 09:44:02.842 20982 20982 I toshlol.financ: Late-enabling -Xcheck:jni
+12-02 09:44:02.844  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:02.845  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:02.846  2382  2873 D EGL_emulation: eglMakeCurrent: 0x7ae82f46fa40: ver 2 0 (tinfo 0x7ae79dc6fe20)
+12-02 09:44:02.847  1970  1999 W ActivityManager: Slow operation: 79ms so far, now at startProcess: returned from zygote!
+12-02 09:44:02.847  1970  1999 W ActivityManager: Slow operation: 79ms so far, now at startProcess: done updating battery stats
+12-02 09:44:02.847  1970  1999 W ActivityManager: Slow operation: 79ms so far, now at startProcess: building log message
+12-02 09:44:02.848  1970  1999 I ActivityManager: Start proc 20982:com.toshlol.finance/u0a148 for added application com.toshlol.finance
+12-02 09:44:02.848  1970  1999 W ActivityManager: Slow operation: 79ms so far, now at startProcess: starting to update pids map
+12-02 09:44:02.858 20982 20982 E toshlol.financ: Unknown bits set in runtime_flags: 0x8000
+12-02 09:44:02.865  1970  1999 W ActivityManager: Slow operation: 97ms so far, now at startProcess: done updating pids map
+12-02 09:44:02.867 20982 20982 W toshlol.financ: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:02.869  2863  3107 W SessionLifecycleManager: Handover failed. Creating new session controller.
+12-02 09:44:02.880  2863 20618 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-02 09:44:02.931  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:02.950  2863 21002 W LocationOracle: No location history returned by ContextManager
+12-02 09:44:02.961  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:02.979  2527  3250 W GCoreFlp: No location to return for getLastLocation()
+12-02 09:44:02.979  2863  3107 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-02 09:44:02.994  2863  3107 I AudioController: Created new AudioSource
+12-02 09:44:02.994  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:02.997  2863  3107 I MicroDetectionWorker: onReady
+12-02 09:44:03.015  2863 21002 I MicroRecognitionRunner: Starting detection.
+12-02 09:44:03.016  2863 21002 I MultipleReaderAudioSrc: Using micInputStream
+12-02 09:44:03.017  2863 20612 I MicrophoneInputStream: mic_starting  SR : 16000 CC : 16 SO : 1999
+12-02 09:44:03.028  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:03.067  2101  2427 I chatty  : uid=10109(com.android.systemui) RenderThread identical 1 line
+12-02 09:44:03.083  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:03.091  2527 20895 W ctxmgr  : [AclManager] No 3 for (accnt=account#-517948760#, com.google.android.gms(10119):UserVelocityProducer, vrsn=202414023, 0, 3pPkg = null ,  3pMdlId = null ,  pid = 2527). Was: 3 for 1, account#-517948760# [CONTEXT service_id=47 ]
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: exception when setting module id
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: java.lang.IllegalStateException: Unable to get current module info in ModuleManager created with non-module Context
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at com.google.android.chimera.config.ModuleManager.getCurrentModule(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at aewd.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):4)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at aewg.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at aeso.a(Unknown Source:0)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at rpm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at rlv.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at rlt.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at rok.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at rok.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at roo.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):71)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at android.os.Looper.loop(Looper.java:214)
+12-02 09:44:03.092  2527  2732 E ModuleIdSetter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 09:44:03.097  1768 21007 I AudioFlinger: AudioFlinger's thread 0x708b12bc4fc0 tid=21007 ready to run
+12-02 09:44:03.112  2527 20896 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.128  1970  4678 I AudioService.RecordingActivityMonitor: rec update riid:255 uid:10122 session:241 src:HOTWORD pack:com.google.android.googlequicksearchbox
+12-02 09:44:03.132  2863 20612 I MicrophoneInputStream: mic_started  SR : 16000 CC : 16 SO : 1999
+12-02 09:44:03.135 20982 20982 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[com.toshlol.finance]: x86_64, null instrumentation[com.toshlol.finance.test]: null, null
+12-02 09:44:03.178  2863  3107 I MicroDetectionWorker: onReady
+12-02 09:44:03.181  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:03.198  2527  3250 W GCoreFlp: No location to return for getLastLocation()
+12-02 09:44:03.385  2527 20895 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-02 09:44:03.386  2527  2527 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-02 09:44:03.388  2527  2527 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-02 09:44:03.393  2527 21009 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-02 09:44:03.393  2527 14257 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.394  2527 11880 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.400  2527  3250 W GCoreFlp: No location to return for getLastLocation()
+12-02 09:44:03.412  2527 14257 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.412  2527 20896 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.414  2527 20896 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.430  2527 11880 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.435  2527  3250 W GCoreFlp: No location to return for getLastLocation()
+12-02 09:44:03.445  2527 21009 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-02 09:44:03.446  2527 21009 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-02 09:44:03.453  2527 12007 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 09:44:03.453  2527 12007 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-02 09:44:03.453  2527 12007 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 09:44:03.459  2527  2527 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-02 09:44:03.459  2527  2527 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-02 09:44:03.460  2527  2527 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-02 09:44:03.460  2527  2527 W Places  : BLE failure while scanning - code 5
+12-02 09:44:03.460  2527  3250 W GCoreFlp: No location to return for getLastLocation()
+12-02 09:44:03.510  2527 12007 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 09:44:03.511  2527 12007 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-02 09:44:03.511  2527 12007 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 09:44:03.594  2527 21009 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-02 09:44:03.594  2527 21009 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 09:44:03.594  2527 21009 W LogUtils: 	at java.lang.Thread.run(Thread.java:919)
+12-02 09:44:03.594  2527 21009 W LogUtils: 
+12-02 09:44:03.594  2527 21009 W LogUtils: [CONTEXT service_id=253 ]
+12-02 09:44:03.594  2527 21009 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-02 09:44:03.595  2527 14257 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.596  2527 14257 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:03.916  1970  1997 E memtrack: Couldn't load memtrack module
+12-02 09:44:03.917  1970  1997 W android.os.Debug: failed to get memory consumption info: -1
+12-02 09:44:04.050 20982 20982 W toshlol.financ: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-02 09:44:04.050 20982 20982 W toshlol.financ: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Ljava/lang/String;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-02 09:44:04.058 20982 20982 I MonitoringInstr: newApplication called!
+12-02 09:44:04.094 20982 20982 I MonitoringInstr: Instrumentation started!
+12-02 09:44:04.103 20982 20982 I AndroidJUnitRunner: onCreate Bundle[{class=com.toshlol.personalfinance.OverviewPersistenceHandoffTest#prepareEmptyOverviewForHostProcessRestart}]
+12-02 09:44:04.105 20982 20982 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-02 09:44:04.107 20982 21014 D AndroidJUnitRunner: onStart is called.
+12-02 09:44:04.109 20982 20982 I MonitoringInstr: No JSBridge.
+12-02 09:44:04.123 20982 21014 D TestRequestBuilder: Skipping class path scanning and directly running [com.toshlol.personalfinance.OverviewPersistenceHandoffTest]
+12-02 09:44:04.141 20982 21014 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-02 09:44:04.145 20982 21014 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-02 09:44:04.146 20982 21014 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-02 09:44:04.146 20982 21014 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-02 09:44:04.146 20982 21014 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-02 09:44:04.149 20982 21014 I TestRunner: run started: 1 tests
+12-02 09:44:04.151 20982 21014 I TestRunner: started: prepareEmptyOverviewForHostProcessRestart(com.toshlol.personalfinance.OverviewPersistenceHandoffTest)
+12-02 09:44:04.510 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-02 09:44:04.510 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-02 09:44:04.510 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-02 09:44:04.510 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, linking, allowed)
+12-02 09:44:04.512 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:04.512 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J (greylist,core-platform-api, linking, allowed)
+12-02 09:44:04.513 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, linking, allowed)
+12-02 09:44:04.515 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->allocateInstance(Ljava/lang/Class;)Ljava/lang/Object; (greylist, linking, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekLong(JZ)J (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeLong(JJZ)V (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeInt(JIZ)V (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekInt(JZ)I (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByte(JB)V (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByte(J)B (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByteArray(J[BII)V (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByteArray(J[BII)V (greylist, reflection, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayBaseOffset(Ljava/lang/Class;)I (greylist,core-platform-api, linking, allowed)
+12-02 09:44:04.518 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayIndexScale(Ljava/lang/Class;)I (greylist, linking, allowed)
+12-02 09:44:04.520 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, reflection, allowed)
+12-02 09:44:04.520 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, reflection, allowed)
+12-02 09:44:04.520 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, reflection, allowed)
+12-02 09:44:04.520 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, reflection, allowed)
+12-02 09:44:04.520 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, reflection, allowed)
+12-02 09:44:04.520 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, reflection, allowed)
+12-02 09:44:04.520 20982 21017 W toshlol.financ: Accessing hidden field Ljava/nio/Buffer;->address:J (greylist, reflection, allowed)
+12-02 09:44:04.534 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:04.534 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-02 09:44:04.539 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:04.539 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-02 09:44:04.539 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-02 09:44:04.553 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:04.562 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-02 09:44:04.568 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:04.725 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-02 09:44:04.725 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:04.728 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-02 09:44:04.729 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:04.733 20982 21017 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-02 09:44:04.755 20982 21014 I TestRunner: finished: prepareEmptyOverviewForHostProcessRestart(com.toshlol.personalfinance.OverviewPersistenceHandoffTest)
+12-02 09:44:04.758 20982 21014 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-02 09:44:04.760  1970  4678 I ActivityManager: Force stopping com.toshlol.finance appid=10148 user=0: finished inst
+12-02 09:44:04.761  1970  4678 I ActivityManager: Killing 20982:com.toshlol.finance/u0a148 (adj 0): stop com.toshlol.finance
+12-02 09:44:04.764  1970 21024 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-02 09:44:04.764  1970 21024 W Binder  : java.lang.Throwable
+12-02 09:44:04.764  1970 21024 W Binder  : 	at android.os.BinderProxy.transact(BinderProxy.java:480)
+12-02 09:44:04.764  1970 21024 W Binder  : 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:205)
+12-02 09:44:04.764  1970 21024 W Binder  : 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+12-02 09:44:04.767 20964 20964 D AndroidRuntime: Shutting down VM
+12-02 09:44:04.820  1970  4678 I ActivityManager: Force stopping com.toshlol.finance appid=10148 user=0: from pid 21029
+12-02 09:44:04.827  1726  1726 I Zygote  : Process 20982 exited due to signal 9 (Killed)
+12-02 09:44:04.832  2272  2272 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 09:44:04.849  1970  2000 I libprocessgroup: Successfully killed process cgroup uid 10148 pid 20982 in 84ms
+12-02 09:44:04.886  1970  2132 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.toshlol.finance/com.toshlol.personalfinance.MainActivity} from uid 2000
+12-02 09:44:04.894  1970  6590 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:04.894  1970  6590 I chatty  : uid=1000(system) Binder:1970_1C identical 8 lines
+12-02 09:44:04.894  1970  6590 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:04.899  1726  1726 D Zygote  : Forked child process 21043
+12-02 09:44:04.914 21043 21043 I toshlol.financ: Late-enabling -Xcheck:jni
+12-02 09:44:04.924 21043 21043 E toshlol.financ: Unknown bits set in runtime_flags: 0x8000
+12-02 09:44:04.925 21043 21043 W toshlol.financ: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:04.931  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:04.937  1970  1999 I ActivityManager: Start proc 21043:com.toshlol.finance/u0a148 for activity {com.toshlol.finance/com.toshlol.personalfinance.MainActivity}
+12-02 09:44:05.009  2863  3107 I MicroDetector: Keeping mic open: false
+12-02 09:44:05.009  2863 21001 I DeviceStateChecker: DeviceStateChecker cancelled
+12-02 09:44:05.010  2863 20610 I MicroRecognitionRunner: Stopping hotword detection.
+12-02 09:44:05.011  2863 20594 I AudioController: internalShutdown
+12-02 09:44:05.012  2863 21002 I MicroRecognitionRunner: Detection finished
+12-02 09:44:05.032  1970  6590 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:05.045  1970  6590 I chatty  : uid=1000(system) Binder:1970_1C identical 28 lines
+12-02 09:44:05.045  1970  6590 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:05.052  1970  1993 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:05.056  1970  4678 W ActivityTaskManager: getTaskSnapshot: taskId=259 not found
+12-02 09:44:05.052  1970  1993 I chatty  : uid=1000(system) android.anim identical 8 lines
+12-02 09:44:05.052  1970  1993 W InputReader: Device has associated, but no associated display id.
+12-02 09:44:05.078  2863 20594 I MicrophoneInputStream: mic_close  SR : 16000 CC : 16 SO : 1999
+12-02 09:44:05.079  2863 20594 E AudioSource: Stop listening is called on already closed AudioSource
+12-02 09:44:05.087  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:05.294  2101  2427 I chatty  : uid=10109(com.android.systemui) RenderThread identical 6 lines
+12-02 09:44:05.320  2101  2427 D EGL_emulation: eglMakeCurrent: 0x7ae7535df420: ver 2 0 (tinfo 0x7ae79dd089e0)
+12-02 09:44:05.374  2863  3192 D EGL_emulation: eglMakeCurrent: 0xdc51be60: ver 2 0 (tinfo 0xdc50fe00)
+12-02 09:44:05.441  2382  2873 D EGL_emulation: eglMakeCurrent: 0x7ae82f46fa40: ver 2 0 (tinfo 0x7ae79dc6fe20)
+12-02 09:44:05.638  1772  1836 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-02 09:44:05.639  1772  1836 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-02 09:44:05.642 21043 21067 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-02 09:44:05.642 21043 21067 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-02 09:44:05.628 21043 21043 W RenderThread: type=1400 audit(0.0:276): avc: denied { write } for name="property_service" dev="tmpfs" ino=6973 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.toshlol.finance
+12-02 09:44:05.654 21043 21067 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-02 09:44:05.658 21043 21067 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-02 09:44:05.663 21043 21067 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-02 09:44:06.076  2382  3094 E ActivityThread: Failed to find provider info for com.google.android.apps.wellbeing.api
+12-02 09:44:06.671 21043 21043 W toshlol.financ: Accessing hidden method Landroid/view/View;->getViewRootImpl()Landroid/view/ViewRootImpl; (greylist, reflection, allowed)
+12-02 09:44:06.671 21043 21043 W toshlol.financ: Accessing hidden field Landroid/view/View$AttachInfo;->mVisibleInsets:Landroid/graphics/Rect; (greylist, reflection, allowed)
+12-02 09:44:06.672 21043 21043 W toshlol.financ: Accessing hidden field Landroid/view/ViewRootImpl;->mAttachInfo:Landroid/view/View$AttachInfo; (greylist, reflection, allowed)
+12-02 09:44:06.712 21043 21043 W toshlol.financ: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-02 09:44:06.712 21043 21043 W toshlol.financ: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-02 09:44:06.742 21043 21065 D HostConnection: HostConnection::get() New Host Connection established 0x7ae82f3cb380, tid 21065
+12-02 09:44:06.743 21043 21065 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-02 09:44:06.768 21043 21065 D EGL_emulation: eglCreateContext: 0x7ae79dcd83a0: maj 2 min 0 rcv 2
+12-02 09:44:06.787 21043 21065 D EGL_emulation: eglMakeCurrent: 0x7ae79dcd83a0: ver 2 0 (tinfo 0x7ae82f43c7e0)
+12-02 09:44:06.797  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:06.800  1631  1631 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-02 09:44:06.801 21043 21065 W Gralloc3: mapper 3.x is not supported
+12-02 09:44:06.802 21043 21065 D HostConnection: createUnique: call
+12-02 09:44:06.802 21043 21065 D HostConnection: HostConnection::get() New Host Connection established 0x7ae79dcd84e0, tid 21065
+12-02 09:44:06.802 21043 21065 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-02 09:44:06.803 21043 21065 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-02 09:44:06.803 21043 21065 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff2000 size 0x2000
+12-02 09:44:06.805  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:06.806  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:06.813 21043 21065 D EGL_emulation: eglMakeCurrent: 0x7ae79dcd83a0: ver 2 0 (tinfo 0x7ae82f43c7e0)
+12-02 09:44:07.129  1970  1997 I ActivityTaskManager: Displayed com.toshlol.finance/com.toshlol.personalfinance.MainActivity: +2s242ms
+12-02 09:44:07.357 21043 21043 I Choreographer: Skipped 83 frames!  The application may be doing too much work on its main thread.
+12-02 09:44:07.446 21077 21077 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:07.448 21077 21077 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:07.448 21077 21077 I AndroidRuntime: Using default boot image
+12-02 09:44:07.448 21077 21077 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:07.448 21077 21077 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:07.448 21077 21077 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:07.449 21077 21077 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:07.438 21077 21077 W app_process: type=1400 audit(0.0:277): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:07.438 21077 21077 I chatty  : uid=2000(shell) app_process identical 1 line
+12-02 09:44:07.438 21077 21077 W app_process: type=1400 audit(0.0:279): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:07.488 21077 21077 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:07.490 21077 21077 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:07.492 21077 21077 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:07.493 21077 21077 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:07.503 21077 21077 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:07.505 21077 21077 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 09:44:07.510  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:07.645  1970  1997 E memtrack: Couldn't load memtrack module
+12-02 09:44:07.645  1970  1997 W android.os.Debug: failed to get memory consumption info: -1
+12-02 09:44:07.665  2863 20612 I PBSessionCacheImpl: Deleted sessionId[636437300879] from persistence.
+12-02 09:44:07.669  2863  3107 W SearchServiceCore: Abort, client detached.
+12-02 09:44:08.471 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+12-02 09:44:08.471 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+12-02 09:44:08.471 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-02 09:44:08.472 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, linking, allowed)
+12-02 09:44:08.474 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:08.475 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J (greylist,core-platform-api, linking, allowed)
+12-02 09:44:08.479 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, linking, allowed)
+12-02 09:44:08.500 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:08.519 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-02 09:44:08.520 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->allocateInstance(Ljava/lang/Class;)Ljava/lang/Object; (greylist, linking, allowed)
+12-02 09:44:08.535 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekLong(JZ)J (greylist, reflection, allowed)
+12-02 09:44:08.535 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeLong(JJZ)V (greylist, reflection, allowed)
+12-02 09:44:08.536 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeInt(JIZ)V (greylist, reflection, allowed)
+12-02 09:44:08.536 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekInt(JZ)I (greylist, reflection, allowed)
+12-02 09:44:08.536 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByte(JB)V (greylist, reflection, allowed)
+12-02 09:44:08.536 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByte(J)B (greylist, reflection, allowed)
+12-02 09:44:08.536 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->pokeByteArray(J[BII)V (greylist, reflection, allowed)
+12-02 09:44:08.536 21043 21099 W toshlol.financ: Accessing hidden method Llibcore/io/Memory;->peekByteArray(J[BII)V (greylist, reflection, allowed)
+12-02 09:44:08.536 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayBaseOffset(Ljava/lang/Class;)I (greylist,core-platform-api, linking, allowed)
+12-02 09:44:08.537 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->arrayIndexScale(Ljava/lang/Class;)I (greylist, linking, allowed)
+12-02 09:44:08.541 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, reflection, allowed)
+12-02 09:44:08.541 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, reflection, allowed)
+12-02 09:44:08.541 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, reflection, allowed)
+12-02 09:44:08.541 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, reflection, allowed)
+12-02 09:44:08.541 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, reflection, allowed)
+12-02 09:44:08.541 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, reflection, allowed)
+12-02 09:44:08.541 21043 21099 W toshlol.financ: Accessing hidden field Ljava/nio/Buffer;->address:J (greylist, reflection, allowed)
+12-02 09:44:08.603 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+12-02 09:44:08.603 21043 21099 W toshlol.financ: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+12-02 09:44:08.782 21077 21077 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-02 09:44:08.784  1970  2132 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@38a389c
+12-02 09:44:08.787  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:08.790 21077 21077 D AndroidRuntime: Shutting down VM
+12-02 09:44:09.520 21114 21114 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:09.508 21114 21114 W app_process: type=1400 audit(0.0:280): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:09.508 21114 21114 W app_process: type=1400 audit(0.0:281): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:09.521 21114 21114 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:09.521 21114 21114 I AndroidRuntime: Using default boot image
+12-02 09:44:09.522 21114 21114 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:09.522 21114 21114 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:09.508 21114 21114 W app_process: type=1400 audit(0.0:282): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:09.522 21114 21114 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:09.523 21114 21114 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:09.559 21114 21114 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:09.561 21114 21114 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:09.563 21114 21114 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:09.563 21114 21114 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:09.573 21114 21114 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:09.575 21114 21114 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 09:44:10.690 21114 21114 W AccessibilityNodeInfoDumper: Fetch time: 10ms
+12-02 09:44:09.584  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:10.690  1970  6590 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@8240659
+12-02 09:44:10.692  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:10.699 21114 21114 D AndroidRuntime: Shutting down VM
+12-02 09:44:10.893  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:10.903  1631  1631 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-02 09:44:10.903 21133 21133 W Gralloc3: mapper 3.x is not supported
+12-02 09:44:10.909 21133 21133 D HostConnection: createUnique: call
+12-02 09:44:10.910 21133 21133 D HostConnection: HostConnection::get() New Host Connection established 0x7feb4b00b5a0, tid 21133
+12-02 09:44:10.911 21133 21133 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-02 09:44:10.911 21133 21133 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-02 09:44:10.912 21133 21133 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff8000 size 0x2000
+12-02 09:44:10.928 21133 21133 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-02 09:44:10.929 21133 21133 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe532000 size 0x8e8000
+12-02 09:44:11.072 20825 21146 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:44:11.080 20825 21146 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-02 09:44:11.080 20825 21146 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-02 09:44:11.080 20825 21146 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 09:44:11.082 20825 21146 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:44:11.217 21043 21155 D ProfileInstaller: Installing profile for com.toshlol.finance
+12-02 09:44:11.290 21153 21153 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:11.278 21153 21153 W app_process: type=1400 audit(0.0:283): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:11.293 21153 21153 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:11.293 21153 21153 I AndroidRuntime: Using default boot image
+12-02 09:44:11.278 21153 21153 W app_process: type=1400 audit(0.0:284): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:11.293 21153 21153 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:11.293 21153 21153 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:11.278 21153 21153 W app_process: type=1400 audit(0.0:285): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:11.293 21153 21153 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:11.294 21153 21153 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:11.333 21153 21153 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:11.336 21153 21153 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:11.338 21153 21153 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:11.348 21153 21153 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:11.350 21153 21153 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-02 09:44:11.765 21153 21153 D AndroidRuntime: Shutting down VM
+12-02 09:44:11.905 21170 21170 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:11.898 21170 21170 W app_process: type=1400 audit(0.0:286): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:11.898 21170 21170 W app_process: type=1400 audit(0.0:287): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:11.906 21170 21170 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:11.906 21170 21170 I AndroidRuntime: Using default boot image
+12-02 09:44:11.906 21170 21170 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:11.906 21170 21170 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:11.908 21170 21170 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:11.909 21170 21170 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:11.944 21170 21170 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:11.947 21170 21170 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:11.949 21170 21170 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:11.950 21170 21170 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:11.961 21170 21170 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:11.963 21170 21170 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 09:44:12.736  2527 20896 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:12.738  2527 11880 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:12.759  2527 21009 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-02 09:44:12.760  2527  2527 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-02 09:44:12.760  2527  2527 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-02 09:44:12.766  2527 21009 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-02 09:44:12.771  2527  3250 W GCoreFlp: No location to return for getLastLocation()
+12-02 09:44:12.805  2527 12007 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:12.806  2527 20897 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-02 09:44:12.860  2527  2527 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-02 09:44:13.020 21170 21170 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-02 09:44:11.968  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:13.022  1970  1987 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d6e77e
+12-02 09:44:13.030  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:13.059 21170 21170 D AndroidRuntime: Shutting down VM
+12-02 09:44:13.236  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:13.241  1631  1631 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-02 09:44:13.242 21195 21195 W Gralloc3: mapper 3.x is not supported
+12-02 09:44:13.247 21195 21195 D HostConnection: createUnique: call
+12-02 09:44:13.248 21195 21195 D HostConnection: HostConnection::get() New Host Connection established 0x7c5d488765a0, tid 21195
+12-02 09:44:13.249 21195 21195 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-02 09:44:13.249 21195 21195 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-02 09:44:13.249 21195 21195 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff8000 size 0x2000
+12-02 09:44:13.262 21195 21195 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-02 09:44:13.262 21195 21195 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe532000 size 0x8e8000
+12-02 09:44:13.393 20825 21203 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:44:13.399 20825 21203 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-02 09:44:13.399 20825 21203 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-02 09:44:13.399 20825 21203 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 09:44:13.401 20825 21203 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:44:13.561 21205 21205 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:13.548 21205 21205 W app_process: type=1400 audit(0.0:289): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:13.563 21205 21205 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:13.563 21205 21205 I AndroidRuntime: Using default boot image
+12-02 09:44:13.563 21205 21205 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:13.563 21205 21205 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:13.548 21205 21205 W app_process: type=1400 audit(0.0:290): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:13.548 21205 21205 W app_process: type=1400 audit(0.0:291): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:13.564 21205 21205 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:13.565 21205 21205 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:13.611 21205 21205 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:13.614 21205 21205 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:13.616 21205 21205 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:13.625 21205 21205 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:13.627 21205 21205 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-02 09:44:13.706  1733 21005 W audio_hw_generic: pcm_read failed cannot read stream data: I/O error
+12-02 09:44:13.884  1970  1997 I UsageStatsService: User[0] Flushing usage stats to disk
+12-02 09:44:13.927  1970  1997 E AppIdleHistory: Error writing app idle file for user 0
+12-02 09:44:14.336 21205 21205 D AndroidRuntime: Shutting down VM
+12-02 09:44:14.453 21221 21221 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 09:44:14.455 21221 21221 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-02 09:44:14.455 21221 21221 I AndroidRuntime: Using default boot image
+12-02 09:44:14.438 21221 21221 W app_process: type=1400 audit(0.0:292): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:14.438 21221 21221 W app_process: type=1400 audit(0.0:293): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6879 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-02 09:44:14.455 21221 21221 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-02 09:44:14.455 21221 21221 I AndroidRuntime: Leaving lock profiling enabled
+12-02 09:44:14.457 21221 21221 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-02 09:44:14.458 21221 21221 I app_process: Core platform API reporting enabled, enforcing=false
+12-02 09:44:14.495 21221 21221 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-02 09:44:14.498 21221 21221 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 09:44:14.501 21221 21221 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:14.501 21221 21221 I app_process: The ClassLoaderContext is a special shared library.
+12-02 09:44:14.510 21221 21221 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-02 09:44:14.512 21221 21221 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 09:44:14.532  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:15.706 21221 21221 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-02 09:44:15.706  1970  3684 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@31ec08
+12-02 09:44:15.708  1970  1970 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-02 09:44:15.713 21221 21221 D AndroidRuntime: Shutting down VM
+12-02 09:44:15.728 21221 21221 I app_process: WaitForGcToComplete blocked Background on None for 6.402ms
+12-02 09:44:15.897  1756  6079 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9334784
+12-02 09:44:15.905  1631  1631 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-02 09:44:15.905 21245 21245 W Gralloc3: mapper 3.x is not supported
+12-02 09:44:15.910 21245 21245 D HostConnection: createUnique: call
+12-02 09:44:15.910 21245 21245 D HostConnection: HostConnection::get() New Host Connection established 0x75ad437ce5a0, tid 21245
+12-02 09:44:15.911 21245 21245 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_2 
+12-02 09:44:15.912 21245 21245 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-02 09:44:15.912 21245 21245 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff8000 size 0x2000
+12-02 09:44:15.923 21245 21245 D eglCodecCommon: allocate: Ask for block of size 0x8e7000
+12-02 09:44:15.923 21245 21245 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe532000 size 0x8e8000
+12-02 09:44:16.043  1970  1997 E memtrack: Couldn't load memtrack module
+12-02 09:44:16.043  1970  1997 W android.os.Debug: failed to get memory consumption info: -1
+12-02 09:44:16.045 20825 21253 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+12-02 09:44:16.052 20825 21253 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-02 09:44:16.052 20825 21253 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3121)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2437)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2315)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1753)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1447)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:729)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:502)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$500(ModernMediaScanner.java:118)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:406)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:207)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:267)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:174)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:164)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:90)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.os.Looper.loop(Looper.java:214)
+12-02 09:44:16.052 20825 21253 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-02 09:44:16.054 20825 21253 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/overview-persistence.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }

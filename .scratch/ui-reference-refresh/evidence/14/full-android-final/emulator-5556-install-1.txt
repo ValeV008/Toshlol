@@ -1,0 +1,3 @@
+adb -s emulator-5556 install -r app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk
+Performing Streamed Install
+Success

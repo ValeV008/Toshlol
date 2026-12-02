@@ -1,6 +1,6 @@
 # 14: Integrated screenshot fidelity and Android 10 journeys
 
-Status: ready-for-agent
+Status: resolved
 
 Blocked by: 06, 07, 09, 10, 11, 12, 13
 
@@ -36,3 +36,9 @@ Prerequisite tickets: [06: By category summaries and activity drill-down](06-by-
 ## Delivery boundaries
 
 Implement the approved slice end to end, preserving prerequisites and existing working finance behavior. Reuse existing public boundaries and do small necessary prefactoring before changing the live journey; avoid broad rewrites and screen-specific test interfaces. Later capabilities belong to their owning tickets, and incomplete controls must not be exposed. Publication is documentation only and does not authorize implementation, migrations, installation, or release. Keep the previously implemented effort and its evidence unchanged.
+
+## Answer
+
+Integrated Android 10 verification passed on both AVDs (API 29, x86_64). The full unfiltered suite discovered and passed 148/148 tests: 79 on `emulator-5554` and 69 on `emulator-5556`, with 0 failures, errors, or skips. Python host-runner tests passed (15/15). `:app:testDebugUnitTest`, `:app:lintDebug`, `:app:ktlintCheck`, `:app:assembleDebug`, and `:app:assembleDebugAndroidTest` passed. Host-driven Overview process-restart checks passed for selected and empty selection on both devices. The integrated journey includes setup, Categories/Tags, Income/Expense/Transfer, Budgets, shared month/account selection, restart, and large-font verification; full suite also covers the combined repository and UI journeys.
+
+Evidence: [two-device suite result](../evidence/14/full-android-rerun/result.json), [emulator-5554 report](../evidence/14/full-android-rerun/TEST-emulator-5554.xml), [emulator-5556 report](../evidence/14/full-android-rerun/TEST-emulator-5556.xml), [restart result on emulator-5554](../evidence/14/overview-restart-5554/result.json), [restart result on emulator-5556](../evidence/14/overview-restart-5556/result.json). The first full run had one 15-second UI wait timeout in `createBudgetAndSeeExpenseProgressOnBudgetsAndOverview`; the isolated rerun passed (1/1), and the subsequent complete two-device rerun passed 148/148. No code change was needed. Manual TalkBack/Switch Access testing was not performed.

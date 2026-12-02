@@ -21,7 +21,7 @@ Approved plan: [ticket breakdown](ticket-plan.md). The user approved all 14 tick
 | [11: Reference Categories and Tags management](issues/11-reference-categories-and-tags-management.md) | 01 | resolved |
 | [12: Reference Transfer entry and related history](issues/12-reference-transfer-entry-and-related-history.md) | 01 | resolved |
 | [13: Reference setup, Settings, and data management](issues/13-reference-setup-settings-and-data-management.md) | 01 | resolved |
-| [14: Integrated screenshot fidelity and Android 10 journeys](issues/14-integrated-screenshot-fidelity-and-android-10-journeys.md) | 06, 07, 09, 10, 11, 12, 13 | ready-for-agent |
+| [14: Integrated screenshot fidelity and Android 10 journeys](issues/14-integrated-screenshot-fidelity-and-android-10-journeys.md) | 06, 07, 09, 10, 11, 12, 13 | resolved |
 
 ## Work frontier
 
@@ -100,3 +100,4 @@ Stories 1-6 and 92-100 apply to each relevant owning slice as shared requirement
 - Resolve a ticket only after its acceptance criteria and the complete [ticket completion checklist](../../docs/research/ai-ui-testing.md#ticket-completion) pass and its Answer records results/evidence. Use the confirmed public test boundaries and Android 10; do not add a manual TalkBack/Switch Access gate.
 - Work only on dependency-eligible tickets after implementation is separately instructed. On claim set Status: claimed; on completion append an Answer, set Status: resolved, and update this map/frontier. Retain canonical triage labels and direct blocking edges.
 - This map belongs to the new effort. Keep the already-implemented Personal Finance Design spec, tickets, map, and historical verification unchanged.
+

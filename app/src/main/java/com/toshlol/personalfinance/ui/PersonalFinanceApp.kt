@@ -521,7 +521,11 @@ internal fun ShowPersonalFinanceTopNavigation(
             areaLabel,
             color = Color.White,
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.weight(1f).testTag("current-area").semantics { stateDescription = "Current section" },
+            modifier =
+                Modifier.weight(1f).testTag("current-area").semantics {
+                    if (selectedArea == "Expenses" || selectedArea == "Income") heading()
+                    stateDescription = "Current section"
+                },
         )
         if (onBack != null) {
             TextButton(

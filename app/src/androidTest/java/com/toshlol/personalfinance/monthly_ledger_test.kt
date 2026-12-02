@@ -4,10 +4,15 @@ package com.toshlol.personalfinance
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -115,7 +120,7 @@ class MonthlyLedgerTest {
             device.executeShellCommand("settings put system font_scale 1.3")
             ui.awaitFontScale(1.3f) { composeRule.activity.resources.configuration.fontScale }
             composeRule.waitUntil(15_000L) {
-                composeRule.onAllNodesWithTag("ledger-heading-Income").fetchSemanticsNodes().size == 1
+                composeRule.onAllNodesWithTag("ledger-tab-by-date").fetchSemanticsNodes().size == 1
             }
             composeRule.onNodeWithTag("ledger-tab-by-date").performClick()
             composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
@@ -244,6 +249,7 @@ class MonthlyLedgerTest {
         composeRule.waitUntil(15_000L) {
             composeRule.onAllNodesWithText("EUR 5.00 this month").fetchSemanticsNodes().size == 1
         }
+        assertSingleLedgerTitle("Expenses")
         saveEvidenceScreenshot("expenses")
         ui.showText("EUR 5.00 this month")
         composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("EUR 5.00")
@@ -261,6 +267,8 @@ class MonthlyLedgerTest {
         composeRule.waitUntil(15_000L) {
             composeRule.onAllNodesWithText("EUR 7.00 this month").fetchSemanticsNodes().size == 1
         }
+        assertSingleLedgerTitle("Incomes")
+        composeRule.onAllNodesWithText("Income").assertCountEquals(0)
         saveEvidenceScreenshot("income")
         ui.showText("EUR 7.00 this month")
         composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("EUR 7.00")
@@ -286,6 +294,14 @@ class MonthlyLedgerTest {
         composeRule.onNodeWithTag("drawer-Expenses").performClick()
         ui.showText("EUR 5.00 this month")
         composeRule.onAllNodesWithText("-EUR 3.00 · Transfer out").assertCountEquals(1)
+    }
+
+    private fun assertSingleLedgerTitle(title: String): Unit {
+        composeRule
+            .onNodeWithTag("current-area")
+            .assertTextEquals(title)
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        composeRule.onAllNodes(hasText(title) and !hasTestTag("drawer-$title")).assertCountEquals(1)
     }
 
     private fun saveEvidenceScreenshot(name: String): Unit {

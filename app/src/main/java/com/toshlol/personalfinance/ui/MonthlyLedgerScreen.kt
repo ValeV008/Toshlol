@@ -29,7 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -102,7 +101,6 @@ fun MonthlyLedgerScreen(
 ): Unit {
     val month: YearMonth = runCatching { YearMonth.parse(state.selectedMonth) }.getOrDefault(YearMonth.now())
     val isExpense: Boolean = direction == TransactionDirection.EXPENSE
-    val heading: String = if (isExpense) "Expenses" else "Income"
     val accent: Color = if (isExpense) LedgerExpenseRed else LedgerIncomeGreen
     val selectedTransactions: List<FinanceTransaction> =
         state.monthlyOverview.transactions
@@ -141,7 +139,7 @@ fun MonthlyLedgerScreen(
             .referenceAccountDrawerGesture(state.isAccountDrawerOpen, actions.accountDrawerChanged),
     ) {
         Column(Modifier.fillMaxSize()) {
-            LedgerHeader(heading, month, accent, selectedAccountNames, totalMinor, state, actions)
+            LedgerHeader(month, accent, selectedAccountNames, totalMinor, state, actions)
             Column(
                 Modifier.weight(1f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(0.dp),
@@ -284,7 +282,6 @@ private fun LedgerCategoryDrillDown(
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
 private fun LedgerHeader(
-    heading: String,
     month: YearMonth,
     accent: Color,
     selectedAccountNames: String,
@@ -293,21 +290,6 @@ private fun LedgerHeader(
     actions: MonthlyLedgerActions,
 ): Unit {
     Column(Modifier.fillMaxWidth().background(accent).padding(horizontal = 18.dp, vertical = 8.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                heading,
-                Modifier.weight(1f).testTag("ledger-heading-$heading").semantics { heading() },
-                color = Color.White,
-                style = MaterialTheme.typography.headlineMedium,
-            )
-            TextButton(
-                onClick = { actions.accountDrawerChanged(true) },
-                modifier =
-                    Modifier.heightIn(min = 48.dp).testTag("open-account-drawer").semantics {
-                        contentDescription = "Open account selection"
-                    },
-            ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
-        }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton(
                 onClick = { actions.monthChanged(month.minusMonths(1).toString()) },
@@ -324,18 +306,29 @@ private fun LedgerHeader(
                 modifier = Modifier.testTag("ledger-next-month"),
             ) { Text("›", color = Color.White, fontSize = 28.sp) }
         }
-        Text(
-            selectedAccountNames,
-            Modifier.testTag("ledger-account-summary"),
-            color = Color.White,
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        Text(
-            "${state.currency} ${formatMoney(totalMinor, state.currency)} this month",
-            color = Color.White,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
-        )
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    selectedAccountNames,
+                    Modifier.testTag("ledger-account-summary"),
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    "${state.currency} ${formatMoney(totalMinor, state.currency)} this month",
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+                )
+            }
+            TextButton(
+                onClick = { actions.accountDrawerChanged(true) },
+                modifier =
+                    Modifier.heightIn(min = 48.dp).testTag("open-account-drawer").semantics {
+                        contentDescription = "Open account selection"
+                    },
+            ) { Text("◷", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+        }
     }
 }
 

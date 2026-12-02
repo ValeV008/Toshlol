@@ -1,4 +1,5 @@
 *.iml
+.env
 .gradle
 .gradle-install/
 /local.properties

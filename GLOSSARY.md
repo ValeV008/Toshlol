@@ -32,6 +32,9 @@ _Avoid_: Internal transaction
 A user-created place to hold money, such as a bank account, cash holding, or credit card, that a Transaction belongs to or a Transfer moves money between.
 _Avoid_: Wallet, balance
 
+**Account type**:
+An editable label for the kind of **Account**: Cash, Bank, Credit card, or Other. Changing it preserves the **Account** and its financial history.
+
 **Opening balance**:
 The signed amount in an Account at the start of a chosen date, before that date's recorded movements.
 _Avoid_: Starting amount
@@ -45,7 +48,7 @@ A user-created classification for either Income or Expense Transactions and thei
 _Avoid_: Type, bucket
 
 **Tag**:
-A reusable label for Transactions or Transaction split parts; a Tag associated with a Category can only be assigned where that Category is used.
+A reusable label for a **Transaction** or **Transaction split part**. An independent **Tag** can be used for either direction, while a **Tag** associated with a **Category** can only be used where that **Category** is used.
 _Avoid_: Label, keyword
 
 **Budget**:

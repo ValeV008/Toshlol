@@ -107,8 +107,43 @@ private fun BudgetListScreen(
         if (state.recurringBudgets.isEmpty() && legacyBudgets.isEmpty()) {
             Text("No Budgets for this month.", modifier = Modifier.testTag("budget-empty-state"))
         }
+        if (selectedMonth != null && state.recurringBudgets.isNotEmpty()) {
+            BudgetSpendHistory(state, selectedMonth)
+        }
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         OutlinedButton(onClick = actions.close, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back to overview") }
+    }
+}
+
+@Composable
+@Suppress("ktlint:standard:no-unit-return")
+private fun BudgetSpendHistory(state: TransactionsUiState, selectedMonth: YearMonth): Unit {
+    val months: List<YearMonth> = (0..11).map { selectedMonth.withMonth(1).minusMonths((11 - it).toLong()) }
+    val budgets = state.recurringBudgets
+    val monthly: List<Pair<YearMonth, Long>> = months.map { month ->
+        month to budgets.sumOf { budget ->
+            state.transactions.filter { transaction ->
+                transaction.direction == TransactionDirection.EXPENSE &&
+                    YearMonth.from(java.time.LocalDate.ofEpochDay(transaction.date)) == month &&
+                    transaction.accountId in budget.accountIds &&
+                    (budget.restrictions.categoryIds.isEmpty() || transaction.categoryId in budget.restrictions.categoryIds) &&
+                    (budget.restrictions.tagIds.isEmpty() || transaction.tagIds.any(budget.restrictions.tagIds::contains))
+            }.sumOf { it.amountMinor }
+        }
+    }
+    val maxAmount: Long = maxOf(monthly.maxOfOrNull { it.second } ?: 0L, budgets.sumOf { it.totals.limitMinor }, 1L)
+    Column(Modifier.fillMaxWidth().padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Budget spend history", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        Text("Monthly spending across your budgets", style = MaterialTheme.typography.bodyMedium)
+        Row(Modifier.fillMaxWidth().heightIn(min = 176.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
+            monthly.forEach { (month, spent) ->
+                val ratio: Float = (spent.toDouble() / maxAmount).toFloat().coerceIn(0f, 1f)
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
+                    Box(Modifier.fillMaxWidth().heightIn(min = 4.dp).weight(ratio.coerceAtLeast(0.025f)).background(if (month == selectedMonth) BudgetBlue else MaterialTheme.colorScheme.tertiary))
+                    Text(month.month.name.take(3), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                }
+            }
+        }
     }
 }
 

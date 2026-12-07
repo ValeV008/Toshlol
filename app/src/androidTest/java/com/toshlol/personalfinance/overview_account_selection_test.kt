@@ -8,11 +8,13 @@ import android.graphics.Bitmap
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertRangeInfoEquals
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -40,6 +42,7 @@ import com.toshlol.personalfinance.data.AppPreferences
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -56,6 +59,7 @@ import java.time.format.DateTimeFormatter
 class OverviewAccountSelectionTest {
     private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity> = createAndroidComposeRule()
     private val ui: FinanceUiDriver = FinanceUiDriver(composeRule)
+    private var budgetScopeExpenseId: String? = null
 
     @get:Rule
     val rules: RuleChain =
@@ -65,6 +69,16 @@ class OverviewAccountSelectionTest {
             .around(composeRule)
             .around(UiFailureArtifactsRule(composeRule))
 
+    @After
+    fun removeBudgetScopeExpense(): Unit {
+        val expenseId: String = budgetScopeExpenseId ?: return
+        val context: Context = ApplicationProvider.getApplicationContext()
+        runBlocking {
+            FinanceTestFixtures(AppDatabase.getInstance(context)).transactions.delete(expenseId)
+        }
+        budgetScopeExpenseId = null
+    }
+
     @Test
     fun selectAccountAndRetainMonthAcrossOverviewAndBudgetNavigation(): Unit {
         selectCashFromInitiallyEmptyDrawer()
@@ -72,20 +86,21 @@ class OverviewAccountSelectionTest {
     }
 
     private fun selectCashFromInitiallyEmptyDrawer(): Unit {
-        ui.showText("EUR 0.00")
         ui.showText("No activity for this month and Account selection.")
+        composeRule.onNodeWithTag("overview-closing-balance", useUnmergedTree = true).assertTextEquals("0.00 \u20AC")
         saveScreenshot("overview.png")
         val displayWidth: Float = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).displayWidth.toFloat()
         composeRule.onNodeWithTag("overview-root").performTouchInput {
             swipe(start = center.copy(x = displayWidth - 2f), end = center.copy(x = displayWidth * 0.45f), durationMillis = 450)
         }
         composeRule.onNodeWithContentDescription("Cash Account selection").assertIsOff().assertIsDisplayed()
-        ui.showText("Closing balance · EUR 1002.00")
+        ui.showText("1002.00 €")
+        composeRule.onAllNodesWithText("Closing balance", substring = true).assertCountEquals(0)
         saveScreenshot("overview-account-drawer.png")
         composeRule.onNodeWithContentDescription("Cash Account selection").performClick().assertIsOn()
-        composeRule.onNodeWithText("Close").performClick()
-        composeRule.onAllNodesWithText("EUR 1002.00", substring = true).assertCountEquals(2)
-        ui.showText("Income · EUR 2.00")
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        composeRule.onAllNodesWithText("1002.00 €", substring = true).assertCountEquals(2)
+        ui.showText("Income · 2.00 €")
         saveScreenshot("overview-selected-account.png")
     }
 
@@ -101,7 +116,7 @@ class OverviewAccountSelectionTest {
                     .ofPattern("MMMM yyyy"),
             ),
         )
-        composeRule.onAllNodesWithText("EUR 0.00").assertCountEquals(2)
+        composeRule.onNodeWithTag("overview-closing-balance", useUnmergedTree = true).assertTextEquals("0.00 \u20AC")
         ui.showText("No activity for this month and Account selection.")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").performClick()
@@ -114,7 +129,7 @@ class OverviewAccountSelectionTest {
                     .ofPattern("MMMM yyyy"),
             ),
         )
-        composeRule.onAllNodesWithText("EUR 0.00").assertCountEquals(2)
+        composeRule.onNodeWithTag("overview-closing-balance", useUnmergedTree = true).assertTextEquals("0.00 \u20AC")
     }
 
     @Test
@@ -143,7 +158,7 @@ class OverviewAccountSelectionTest {
         composeRule.onNodeWithContentDescription("Cash Account selection").assertIsOff()
         composeRule.onNodeWithContentDescription("Savings Account selection").assertIsOff()
         composeRule.onNodeWithTag("account-drawer-close").performClick()
-        ui.showText("EUR 0.00")
+        composeRule.onAllNodesWithText("0.00 \u20AC").assertCountEquals(4)
         val context: Context = ApplicationProvider.getApplicationContext()
         runBlocking {
             assertEquals(emptySet<String>(), AppPreferences(context).loadOverviewAccountIds())
@@ -170,7 +185,7 @@ class OverviewAccountSelectionTest {
         composeRule.onNodeWithContentDescription("Cash Account selection").assertIsOn()
         composeRule.onNodeWithTag("account-drawer-close").performClick()
         composeRule.onNodeWithText("Cash").assertIsDisplayed()
-        composeRule.onNodeWithText("EUR 0.00 this month").assertIsDisplayed()
+        composeRule.onNodeWithText("0.00 € this month").assertIsDisplayed()
         composeRule.onNodeWithText("No Expenses activity for this month and Account selection.").assertIsDisplayed()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Incomes").performClick()
@@ -179,13 +194,21 @@ class OverviewAccountSelectionTest {
         composeRule.onAllNodesWithText(formattedNextMonth).assertCountEquals(2)
         composeRule.onNodeWithTag("account-drawer-close").performClick()
         composeRule.onNodeWithText("Cash").assertIsDisplayed()
-        composeRule.onNodeWithText("EUR 0.00 this month").assertIsDisplayed()
+        composeRule.onNodeWithText("0.00 € this month").assertIsDisplayed()
         composeRule.onNodeWithText("No Income activity for this month and Account selection.").assertIsDisplayed()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").performClick()
         composeRule.onNodeWithContentDescription("Open account selection").performClick()
         composeRule.onNodeWithContentDescription("Cash Account selection").assertIsOn()
         composeRule.onNodeWithTag("account-drawer-close").performClick()
+    }
+
+    @Test
+    fun navigationDrawerHasExplicitCloseAction(): Unit {
+        ui.showOverview()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("navigation-drawer-close").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("navigation-drawer-close").assertIsNotDisplayed()
     }
 
     @Test
@@ -215,6 +238,7 @@ class OverviewAccountSelectionTest {
         saveScreenshot("account-editor-normal.png")
         ui.clickText("Back to Accounts")
         ui.clickText("Archive Cash")
+        composeRule.onNodeWithTag("archive-confirmation-confirm").performClick()
         composeRule.waitUntil(10_000L) {
             composeRule.onAllNodesWithTag("accounts-view-Archived").fetchSemanticsNodes().isNotEmpty()
         }
@@ -227,19 +251,25 @@ class OverviewAccountSelectionTest {
         composeRule.onNodeWithText("View Cash history").performClick()
         saveScreenshot("account-history-normal.png")
         composeRule.onNodeWithText("Read-only history").assertIsDisplayed()
-        composeRule.onNodeWithText("Income · +EUR 2.00").assertIsDisplayed()
-        composeRule.onNodeWithText("Back").performClick()
+        composeRule.onNodeWithText("Income · +2.00 €").assertIsDisplayed()
+        UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).pressBack()
+        composeRule.onNodeWithTag("accounts-view-Archived").assertIsDisplayed()
+        composeRule.onNodeWithText("View Cash history").assertIsDisplayed()
         composeRule.onNodeWithText("Back to overview").performClick()
         composeRule.onNodeWithTag("open-account-drawer").performClick()
         composeRule.onAllNodesWithContentDescription("Cash Account selection").assertCountEquals(0)
         composeRule.onNodeWithContentDescription("Savings Account selection").assertIsOff()
         composeRule.onNodeWithTag("account-drawer-close").performClick()
-        ui.showText("EUR 0.00")
+        composeRule.onAllNodesWithText("0.00 €").assertCountEquals(4)
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").performClick()
         composeRule.onNodeWithText("Travel").assertIsDisplayed()
-        composeRule.onNodeWithText("Accounts: Cash (Archived)").assertIsDisplayed()
-        composeRule.onNodeWithText("Spent  EUR 0.00").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Accounts: Cash (Archived)").assertCountEquals(0)
+        composeRule.onNodeWithText("150.00 €", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule
+            .onNodeWithText("Remaining  150.00 €", useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Overview").performClick()
         captureLargeFontAccountEvidence()
@@ -281,10 +311,12 @@ class OverviewAccountSelectionTest {
             composeRule.onAllNodesWithText("Household").fetchSemanticsNodes().isNotEmpty() &&
                 composeRule.onAllNodesWithTag("budget-editor").fetchSemanticsNodes().isEmpty()
         }
-        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
-        composeRule.onNodeWithText("Spent  EUR 0.00").assertIsDisplayed()
-        composeRule.onNodeWithText("Limit  EUR 1.00").assertIsDisplayed()
-        composeRule.onNodeWithText("Remaining  EUR 1.00").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Accounts: Cash").assertCountEquals(0)
+        composeRule.onNodeWithText("1.00 €", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule
+            .onNodeWithText("Remaining  1.00 €", useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
         val savedBudget: com.toshlol.personalfinance.data.RecurringBudgetProgress =
             runBlocking {
                 com.toshlol.personalfinance.data
@@ -310,8 +342,8 @@ class OverviewAccountSelectionTest {
             composeRule.onAllNodesWithText("Household updated").fetchSemanticsNodes().isNotEmpty() &&
                 composeRule.onAllNodesWithTag("budget-editor").fetchSemanticsNodes().isEmpty()
         }
-        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
-        composeRule.onNodeWithText("Limit  EUR 2.00").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Accounts: Cash").assertCountEquals(0)
+        composeRule.onNodeWithText("2.00 €", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         val updatedBudget: com.toshlol.personalfinance.data.RecurringBudgetProgress =
             runBlocking {
                 com.toshlol.personalfinance.data
@@ -330,6 +362,17 @@ class OverviewAccountSelectionTest {
         ui.showOverview()
         val context: Context = ApplicationProvider.getApplicationContext()
         val cashAccountId: String = accountId(context, "Cash")
+        runBlocking {
+            FinanceTestFixtures(AppDatabase.getInstance(context)).transactions.save(
+                TransactionDraft(
+                    accountId = cashAccountId,
+                    amountMinor = 2_500L,
+                    direction = TransactionDirection.EXPENSE,
+                    date = LocalDate.now().toEpochDay(),
+                    note = "Budget scope check",
+                ),
+            )
+        }
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").performClick()
         composeRule.onNodeWithTag("budget-add").performClick()
@@ -342,15 +385,6 @@ class OverviewAccountSelectionTest {
             composeRule.onAllNodesWithText("Travel").fetchSemanticsNodes().isNotEmpty() &&
                 composeRule.onAllNodesWithTag("budget-editor").fetchSemanticsNodes().isEmpty()
         }
-        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Open account selection").performClick()
-        saveScreenshot("budget-account-drawer.png")
-        composeRule.onNodeWithContentDescription("Cash Account selection").performClick().assertIsOn()
-        composeRule.onNodeWithTag("account-drawer-close").performClick()
-        composeRule.onNodeWithText("Accounts: Cash").assertIsDisplayed()
-        composeRule.onNodeWithText("Travel").assertIsDisplayed()
-        composeRule.onNodeWithText("Spent  EUR 0.00").assertIsDisplayed()
-        composeRule.onNodeWithText("Remaining  EUR 100.00").assertIsDisplayed()
         val savedBudget: com.toshlol.personalfinance.data.RecurringBudgetProgress =
             runBlocking {
                 com.toshlol.personalfinance.data
@@ -360,7 +394,21 @@ class OverviewAccountSelectionTest {
             }
         composeRule
             .onNodeWithTag("budget-progress-${savedBudget.id}")
-            .assertRangeInfoEquals(ProgressBarRangeInfo(0f, 0f..1f))
+            .assertRangeInfoEquals(ProgressBarRangeInfo(0.25f, 0f..1f))
+        composeRule.onNodeWithText("100.00 \u20AC").assertIsDisplayed()
+        composeRule.onNodeWithText("Remaining  75.00 \u20AC").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Accounts: Cash").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("Open account selection").performClick()
+        saveScreenshot("budget-account-drawer.png")
+        composeRule.onNodeWithContentDescription("Savings Account selection").performClick().assertIsOn()
+        composeRule.onNodeWithContentDescription("Cash Account selection").assertIsOff()
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        composeRule.onNodeWithText("Travel").assertIsDisplayed()
+        composeRule.onNodeWithText("100.00 \u20AC").assertIsDisplayed()
+        composeRule.onNodeWithText("Remaining  75.00 \u20AC").assertIsDisplayed()
+        composeRule
+            .onNodeWithTag("budget-progress-${savedBudget.id}")
+            .assertRangeInfoEquals(ProgressBarRangeInfo(0.25f, 0f..1f))
         composeRule.onAllNodesWithTag("open-account-drawer").assertCountEquals(0)
         composeRule.onNodeWithTag("budget-add").assertIsDisplayed()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
@@ -407,12 +455,22 @@ class OverviewAccountSelectionTest {
             composeRule.onNodeWithTag("account-drawer-close").performClick()
             composeRule.onNodeWithTag("open-navigation-drawer").performClick()
             composeRule.onNodeWithTag("drawer-Accounts").performClick()
+            if (composeRule.onAllNodesWithTag("navigation-drawer-close").fetchSemanticsNodes().isNotEmpty()) {
+                composeRule.onNodeWithTag("navigation-drawer-close").performClick()
+            }
+            composeRule.waitUntil(15_000L) {
+                composeRule.onAllNodesWithTag("accounts-view-Active").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("accounts-view-Active").performClick()
             saveScreenshot("accounts-active-large-font.png")
-            ui.clickText("Add Account")
+            composeRule.onNodeWithTag("accounts-add-account").performScrollTo().performClick()
             saveScreenshot("account-editor-large-font.png")
             ui.clickText("Back to Accounts")
             composeRule.onNodeWithTag("accounts-view-Archived").performClick()
             saveScreenshot("accounts-archived-large-font.png")
+            composeRule.waitUntil(15_000L) {
+                composeRule.onAllNodesWithText("View Cash history").fetchSemanticsNodes().isNotEmpty()
+            }
             ui.clickText("View Cash history")
             saveScreenshot("account-history-large-font.png")
         } finally {
@@ -442,7 +500,7 @@ class OverviewAccountSelectionTest {
                 val account: Account = fixtures.createFirstAccount()
                 fixtures.createAdditionalAccount("Savings")
                 val currentMonth: YearMonth = YearMonth.now()
-                fixtures.accounts.saveAccount(account.id, account.name, 100_000L, currentMonth.atDay(1).toEpochDay())
+                fixtures.accounts.saveAccount(account.id, account.name, account.type, 100_000L, currentMonth.atDay(1).toEpochDay())
                 fixtures.transactions.save(
                     TransactionDraft(
                         accountId = account.id,

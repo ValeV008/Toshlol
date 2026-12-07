@@ -42,8 +42,8 @@ class OverviewPersistenceHandoffTest {
             val month: YearMonth = YearMonth.from(today)
             val cash: Account = fixtures.createFirstAccount()
             val savings: Account = fixtures.createAdditionalAccount("Savings")
-            fixtures.accounts.saveAccount(cash.id, cash.name, 100_000L, month.atDay(1).toEpochDay())
-            fixtures.accounts.saveAccount(savings.id, savings.name, 500_000L, month.atDay(1).toEpochDay())
+            fixtures.accounts.saveAccount(cash.id, cash.name, cash.type, 100_000L, month.atDay(1).toEpochDay())
+            fixtures.accounts.saveAccount(savings.id, savings.name, savings.type, 500_000L, month.atDay(1).toEpochDay())
             fixtures.transactions.save(
                 TransactionDraft(
                     accountId = cash.id,

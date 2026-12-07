@@ -33,6 +33,7 @@ interface AccountRepository {
     suspend fun saveAccount(
         id: String,
         name: String,
+        type: AccountType,
         openingBalanceMinor: Long,
         openingBalanceDate: Long,
     ): Account

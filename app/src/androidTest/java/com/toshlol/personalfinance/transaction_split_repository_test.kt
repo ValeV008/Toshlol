@@ -713,7 +713,18 @@ class TransactionSplitRepositoryTest {
                 val before: List<FinanceTransaction> = fixtures.transactions.loadTransactions()
                 val first: FinanceTransaction = before.first { it.note == "First" }
                 val second: FinanceTransaction = before.first { it.note == "Second" }
-                fixtures.accounts.saveAccount(first.accountId, first.accountName, openingBalanceMinor = 0, openingBalanceDate = first.date)
+                val account: Account =
+                    fixtures.accounts
+                        .loadSetup()
+                        .accounts
+                        .single { it.id == first.accountId }
+                fixtures.accounts.saveAccount(
+                    account.id,
+                    account.name,
+                    account.type,
+                    openingBalanceMinor = 0,
+                    openingBalanceDate = first.date,
+                )
                 val categoryId: String =
                     fixtures.organization
                         .saveCategory(CategoryDraft(name = "Food", direction = first.direction))
@@ -880,7 +891,18 @@ class TransactionSplitRepositoryTest {
                 val repository: RoomTransactionRepository = RoomTransactionRepository(fixture.remote)
                 val first: FinanceTransaction = repository.loadTransactions().first { it.note == "First" }
                 val fixtures: FinanceTestFixtures = FinanceTestFixtures(fixture.remote)
-                fixtures.accounts.saveAccount(first.accountId, first.accountName, openingBalanceMinor = 0, openingBalanceDate = first.date)
+                val account: Account =
+                    fixtures.accounts
+                        .loadSetup()
+                        .accounts
+                        .single { it.id == first.accountId }
+                fixtures.accounts.saveAccount(
+                    account.id,
+                    account.name,
+                    account.type,
+                    openingBalanceMinor = 0,
+                    openingBalanceDate = first.date,
+                )
                 repository.editSplitPart(toEditDraft(first).copy(amountMinor = 4500), first.updatedAt)
                 val related: List<FinanceTransaction> = repository.loadRelatedParts(first.id)
                 val opened: FinanceTransaction = related.first { it.note == "Second" }

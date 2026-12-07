@@ -106,7 +106,7 @@ fun TransactionDetailsScreen(
             ) {
                 Spacer(Modifier.height(if (transaction.splitGroupId == null) 112.dp else 12.dp))
                 Text(
-                    "$currency ${formatMoney(transaction.amountMinor, currency)}",
+                    formatDisplayAmount(transaction.amountMinor, currency),
                     color = Color(0xFF171717),
                     fontSize = 64.sp,
                     lineHeight = 72.sp,
@@ -125,7 +125,7 @@ fun TransactionDetailsScreen(
                     }
                 } else if (transaction.splitGroupId != null) {
                     Text(
-                        "Part of split ${directionName.lowercase()} \u00B7 total $currency ${formatMoney(
+                        "Part of split ${directionName.lowercase()} \u00B7 total ${formatDisplayAmount(
                             sumSplitAmounts(relatedParts, FinanceTransaction::amountMinor),
                             currency,
                         )}",
@@ -149,7 +149,7 @@ fun TransactionDetailsScreen(
                                 part.note?.let { Text(it, color = DetailGray) }
                             }
                             Text(
-                                "$currency ${formatMoney(part.amountMinor, currency)}",
+                                formatDisplayAmount(part.amountMinor, currency),
                                 color = actionColor,
                             )
                         }

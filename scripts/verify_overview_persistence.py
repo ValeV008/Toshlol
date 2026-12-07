@@ -28,10 +28,10 @@ def get_texts(root):
 
 def assert_overview(root, selected):
     expected = {
-        "CLOSING BALANCE": "EUR 1002.00" if selected else "EUR 0.00",
-        "Income": "2.00" if selected else "0.00",
-        "Expenses": "0.00",
-        "Net": "2.00" if selected else "0.00",
+        "CLOSING BALANCE": "1002.00 \u20AC" if selected else "0.00 \u20AC",
+        "Income": "2.00 \u20AC" if selected else "0.00 \u20AC",
+        "Expenses": "0.00 \u20AC",
+        "Net": "2.00 \u20AC" if selected else "0.00 \u20AC",
     }
     parents = {child: parent for parent in root.iter() for child in parent}
     summary = find_overview_summary(root, parents, expected.keys())
@@ -65,10 +65,10 @@ def assert_no_selection_prompt(root):
 
 def assert_activity(root, selected):
     texts = get_texts(root)
-    expected = "Income \u00b7 EUR 2.00" if selected else EMPTY_ACTIVITY
+    expected = "Income \u00b7 2.00 \u20AC" if selected else EMPTY_ACTIVITY
     if expected not in texts:
         raise AssertionError(f"Expected activity {expected!r}; observed {texts}")
-    if "Income \u00b7 EUR 7.00" in texts or (not selected and "Income \u00b7 EUR 2.00" in texts):
+    if "Income \u00b7 7.00 \u20AC" in texts or (not selected and "Income \u00b7 2.00 \u20AC" in texts):
         raise AssertionError("Activity includes an unselected Account")
     assert_no_selection_prompt(root)
 

@@ -13,9 +13,11 @@ import com.toshlol.personalfinance.data.CategoryBudget
 import com.toshlol.personalfinance.data.CategoryDraft
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.FirstRunSnapshot
+import com.toshlol.personalfinance.data.RecurringBudgetDraft
 import com.toshlol.personalfinance.data.RoomAccountRepository
 import com.toshlol.personalfinance.data.RoomBudgetRepository
 import com.toshlol.personalfinance.data.RoomCategoryTagRepository
+import com.toshlol.personalfinance.data.RoomRecurringBudgetRepository
 import com.toshlol.personalfinance.data.RoomTransactionRepository
 import com.toshlol.personalfinance.data.RoomTransferRepository
 import com.toshlol.personalfinance.data.TagDraft
@@ -40,24 +42,48 @@ import java.util.UUID
 @RunWith(AndroidJUnit4::class)
 class AppDatabaseTest {
     @Test
-    fun saveOpeningBalanceAndDateRecalculatesPersistedBalance(): Unit =
+    fun changeAccountTypePreservesIdentityAndRelatedFinanceData(): Unit =
         runTest {
             val database: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
             try {
                 val fixtures: FinanceTestFixtures = FinanceTestFixtures(database)
                 val account: Account = fixtures.createFirstAccount()
+                val destination: Account = fixtures.createAdditionalAccount("Savings")
                 val openingDate: Long = LocalDate.now().toEpochDay()
                 val transactions: RoomTransactionRepository = RoomTransactionRepository(database)
                 transactions.save(TransactionDraft(null, account.id, 200, TransactionDirection.INCOME, openingDate - 1, null))
                 transactions.save(TransactionDraft(null, account.id, 120, TransactionDirection.INCOME, openingDate, null))
                 transactions.save(TransactionDraft(null, account.id, 70, TransactionDirection.EXPENSE, openingDate, null))
+                val transfers: RoomTransferRepository = RoomTransferRepository(database)
+                transfers.save(
+                    TransferDraft(
+                        sourceAccountId = account.id,
+                        destinationAccountId = destination.id,
+                        amountMinor = 50,
+                        date = openingDate,
+                    ),
+                )
+                val recurringBudgets: RoomRecurringBudgetRepository = RoomRecurringBudgetRepository(database)
+                val month: YearMonth = YearMonth.now()
+                val budget: com.toshlol.personalfinance.data.RecurringBudgetProgress =
+                    recurringBudgets
+                        .save(RecurringBudgetDraft(null, "Travel", 1000, setOf(account.id)), month)
+                        .single()
+                val expectedBalance: Long = 500L + 120L - 70L - 50L
                 val repository: RoomAccountRepository = RoomAccountRepository(database)
-                val edited: Account = repository.saveAccount(account.id, account.name, 500, openingDate)
-                assertEquals(550L, edited.balanceMinor)
+                val edited: Account = repository.saveAccount(account.id, account.name, AccountType.CREDIT_CARD, 500, openingDate)
+                assertEquals(account.id, edited.id)
+                assertEquals(AccountType.CREDIT_CARD, edited.type)
+                assertEquals(expectedBalance, edited.balanceMinor)
                 assertEquals(openingDate, edited.openingBalanceDate)
-                val reloaded: Account = repository.loadSetup().accounts.single()
+                assertEquals(3, transactions.loadTransactions().count { it.accountId == account.id })
+                assertEquals(1, transfers.loadTransfers().count { it.sourceAccountId == account.id })
+                assertEquals(budget.id, recurringBudgets.load(month).single().id)
+                assertEquals(setOf(account.id), recurringBudgets.load(month).single().accountIds)
+                val reloaded: Account = repository.loadSetup().accounts.single { it.id == account.id }
                 assertEquals(500L, reloaded.openingBalanceMinor)
-                assertEquals(550L, reloaded.balanceMinor)
+                assertEquals(AccountType.CREDIT_CARD, reloaded.type)
+                assertEquals(expectedBalance, reloaded.balanceMinor)
             } finally {
                 database.close()
             }

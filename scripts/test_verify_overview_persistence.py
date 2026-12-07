@@ -15,7 +15,7 @@ from verify_overview_persistence import (
 )
 
 
-def overview(balance="EUR 1002.00", income="2.00", expense="0.00", net="2.00"):
+def overview(balance="1002.00 \u20AC", income="2.00 \u20AC", expense="0.00 \u20AC", net="2.00 \u20AC"):
     root = ET.Element("hierarchy")
     for label, amount in (("CLOSING BALANCE", balance), ("Income", income), ("Expenses", expense), ("Net", net)):
         group = ET.SubElement(root, "node")
@@ -27,7 +27,7 @@ def overview(balance="EUR 1002.00", income="2.00", expense="0.00", net="2.00"):
 class OverviewPersistenceAssertionsTest(unittest.TestCase):
     def test_accepts_selected_and_empty_totals(self):
         assert_overview(overview(), True)
-        assert_overview(overview("EUR 0.00", "0.00", net="0.00"), False)
+        assert_overview(overview("0.00 \u20AC", "0.00 \u20AC", net="0.00 \u20AC"), False)
 
     def test_scopes_totals_to_summary_when_navigation_repeats_labels(self):
         for selected in (True, False):
@@ -36,7 +36,7 @@ class OverviewPersistenceAssertionsTest(unittest.TestCase):
                 navigation = ET.SubElement(root, "node")
                 for label in ("Overview", "Expenses", "Income"):
                     ET.SubElement(navigation, "node", text=label)
-                summary = overview() if selected else overview("EUR 0.00", "0.00", net="0.00")
+                summary = overview() if selected else overview("0.00 \u20AC", "0.00 \u20AC", net="0.00 \u20AC")
                 root.append(summary)
                 assert_overview(root, selected)
                 summary[1][1].set("text", "9.00")
@@ -44,14 +44,14 @@ class OverviewPersistenceAssertionsTest(unittest.TestCase):
                     assert_overview(root, selected)
 
     def test_rejects_all_accounts_fallback_and_wrong_period_flows(self):
-        for root in (overview("EUR 6009.00", "9.00", net="9.00"), overview(income="9.00"),
-                     overview(expense="3.00"), overview(net="9.00")):
+        for root in (overview("6009.00 \u20AC", "9.00 \u20AC", net="9.00 \u20AC"), overview(income="9.00 \u20AC"),
+                     overview(expense="3.00 \u20AC"), overview(net="9.00 \u20AC")):
             with self.subTest(xml=ET.tostring(root)), self.assertRaises(AssertionError):
                 assert_overview(root, True)
 
     def test_rejects_missing_summary_even_if_account_card_has_expected_balance(self):
-        root = overview("EUR 0.00")
-        ET.SubElement(root, "node", text="EUR 1002.00")
+        root = overview("0.00 \u20AC")
+        ET.SubElement(root, "node", text="1002.00 \u20AC")
         with self.assertRaises(AssertionError):
             assert_overview(root, True)
 
@@ -70,17 +70,17 @@ class OverviewPersistenceAssertionsTest(unittest.TestCase):
             assert_overview(overview(), False)
 
     def test_rejects_selection_prompt(self):
-        root = overview("EUR 0.00", "0.00", net="0.00")
+        root = overview("0.00 \u20AC", "0.00 \u20AC", net="0.00 \u20AC")
         ET.SubElement(root, "node", text="Select Accounts")
         with self.assertRaises(AssertionError):
             assert_overview(root, False)
 
     def test_requires_matching_activity_and_excludes_unselected_account(self):
-        root = ET.fromstring('<hierarchy><node text="Income · EUR 2.00" /></hierarchy>')
+        root = ET.fromstring('<hierarchy><node text="Income · 2.00 €" /></hierarchy>')
         assert_activity(root, True)
         with self.assertRaises(AssertionError):
             assert_activity(root, False)
-        ET.SubElement(root, "node", text="Income · EUR 7.00")
+        ET.SubElement(root, "node", text="Income · 7.00 €")
         with self.assertRaises(AssertionError):
             assert_activity(root, True)
 
@@ -118,7 +118,7 @@ class OverviewPersistenceLaunchTest(unittest.TestCase):
         self.runner = HostRunner("adb", "emulator-5554", Path(directory.name) / "evidence")
         self.launch = "Status: ok\n"
         self.runner.shell = Mock(side_effect=self.run_shell)
-        activity = ET.fromstring('<hierarchy><node text="Income &#183; EUR 2.00" /></hierarchy>')
+        activity = ET.fromstring('<hierarchy><node text="Income &#183; 2.00 €" /></hierarchy>')
         drawer = ET.fromstring('<hierarchy><node content-desc="Cash Account selection" checked="true" />'
                                '<node content-desc="Savings Account selection" checked="false" /></hierarchy>')
         self.runner.read_hierarchy = Mock(side_effect=[overview(), activity, drawer])
@@ -154,7 +154,7 @@ class OverviewPersistenceLaunchTest(unittest.TestCase):
 
     def test_launch_timeout_still_fails_if_persisted_ui_is_wrong_or_unavailable(self):
         self.launch = "Status: timeout\nLaunchState: UNKNOWN (-1)\n"
-        for root in (ET.fromstring("<hierarchy />"), overview("EUR 6009.00", "9.00", net="9.00")):
+        for root in (ET.fromstring("<hierarchy />"), overview("6009.00 \u20AC", "9.00 \u20AC", net="9.00 \u20AC")):
             self.runner.read_hierarchy = Mock(return_value=root)
             with self.subTest(xml=ET.tostring(root)), \
                     patch("verify_overview_persistence.time.monotonic", side_effect=[0, 0, 46]), \

@@ -343,7 +343,8 @@ private fun formatSplitRemaining(
                 (part.amount.toBigDecimalOrNull() ?: BigDecimal.ZERO)
         }
     val remaining: BigDecimal = BigDecimal.valueOf(originalMinor, digits) - total
-    return "${state.currency} ${remaining.toPlainString()} remaining from total ${formatMoney(originalMinor, state.currency)}"
+    val formattedRemaining: String = formatDisplayAmount(remaining.toPlainString(), state.currency)
+    return "$formattedRemaining remaining from total ${formatDisplayAmount(originalMinor, state.currency)}"
 }
 
 @Composable

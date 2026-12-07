@@ -4,6 +4,7 @@ package com.toshlol.personalfinance
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -70,16 +71,16 @@ class MonthlyLedgerTest {
         val foodRow = composeRule.onNodeWithTag("ledger-category-food")
         val homeRow = composeRule.onNodeWithTag("ledger-category-home")
         val uncategorizedRow = composeRule.onNodeWithTag("ledger-category-uncategorized")
-        foodRow.assertTextContains("EUR 7.00")
-        homeRow.assertTextContains("EUR 9.00")
-        uncategorizedRow.assertTextContains("EUR 5.00")
+        foodRow.assertTextContains("7.00 €")
+        homeRow.assertTextContains("9.00 €")
+        uncategorizedRow.assertTextContains("5.00 €")
         composeRule.onAllNodesWithText("Transfer out").assertCountEquals(0)
         assert(homeRow.fetchSemanticsNode().boundsInRoot.top < foodRow.fetchSemanticsNode().boundsInRoot.top)
         assert(foodRow.fetchSemanticsNode().boundsInRoot.top < uncategorizedRow.fetchSemanticsNode().boundsInRoot.top)
         saveEvidenceScreenshot("category-summary-normal")
         foodRow.performClick()
         composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
-        composeRule.onNodeWithTag("ledger-category-total").assertTextEquals("EUR 7.00")
+        composeRule.onNodeWithTag("ledger-category-total").assertTextEquals("7.00 €")
         ui.showText("Tagged lunch")
         saveEvidenceScreenshot("category-drill-down-normal")
         composeRule.onNodeWithText("Tagged lunch").performClick()
@@ -91,20 +92,20 @@ class MonthlyLedgerTest {
         composeRule.onNodeWithTag("ledger-category-back").performClick()
         composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Tag-Lunch").performClick()
-        composeRule.onNodeWithTag("ledger-category-food").assertTextContains("EUR 4.00")
+        composeRule.onNodeWithTag("ledger-category-food").assertTextContains("4.00 €")
         composeRule.onAllNodesWithTag("ledger-category-home").assertCountEquals(0)
         composeRule.onAllNodesWithTag("ledger-category-uncategorized").assertCountEquals(0)
         composeRule.onNodeWithTag("ledger-tab-by-date").performClick()
         composeRule.onAllNodesWithText("Transfer out").assertCountEquals(0)
         composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
-        composeRule.onNodeWithTag("ledger-category-food").assertTextContains("EUR 4.00")
+        composeRule.onNodeWithTag("ledger-category-food").assertTextContains("4.00 €")
         composeRule.onNodeWithTag("ledger-filter-Tag").performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Tag-all").performClick()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Incomes").performClick()
         composeRule.onNodeWithTag("ledger-tab-by-date").assertIsDisplayed()
         composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
-        composeRule.onNodeWithTag("ledger-category-salary").assertTextContains("EUR 6.50")
+        composeRule.onNodeWithTag("ledger-category-salary").assertTextContains("6.50 €")
         composeRule.onAllNodesWithText("Transfer in").assertCountEquals(0)
         composeRule.onNodeWithTag("ledger-category-salary").performClick()
         ui.showText("Salary source")
@@ -124,7 +125,7 @@ class MonthlyLedgerTest {
             }
             composeRule.onNodeWithTag("ledger-tab-by-date").performClick()
             composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
-            composeRule.onNodeWithTag("ledger-category-salary").assertTextContains("EUR 6.50")
+            composeRule.onNodeWithTag("ledger-category-salary").assertTextContains("6.50 €")
             saveEvidenceScreenshot("category-summary-large-font")
             composeRule.onNodeWithTag("ledger-category-salary").performClick()
             composeRule.onNodeWithTag("ledger-category-back").assertIsDisplayed()
@@ -247,53 +248,64 @@ class MonthlyLedgerTest {
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Expenses").performClick()
         composeRule.waitUntil(15_000L) {
-            composeRule.onAllNodesWithText("EUR 5.00 this month").fetchSemanticsNodes().size == 1
+            composeRule.onAllNodesWithText("5.00 € this month").fetchSemanticsNodes().size == 1
         }
         assertSingleLedgerTitle("Expenses")
+        composeRule.onNodeWithTag("ledger-account-summary").assertIsDisplayed()
+        composeRule.onNodeWithTag("ledger-month-total").assertIsDisplayed()
+        val totalBounds: Rect = composeRule.onNodeWithTag("ledger-month-total").fetchSemanticsNode().boundsInRoot
+        val accountsBounds: Rect = composeRule.onNodeWithTag("ledger-account-summary").fetchSemanticsNode().boundsInRoot
+        assert(totalBounds.left > accountsBounds.left)
+        composeRule.onNodeWithTag("ledger-previous-month").performClick()
+        composeRule.onNodeWithTag("ledger-month-total").assertTextContains("0.00", substring = true)
+        composeRule.onNodeWithTag("ledger-next-month").performClick()
+        composeRule.onNodeWithTag("ledger-month-total").assertTextContains("5.00", substring = true)
         saveEvidenceScreenshot("expenses")
-        ui.showText("EUR 5.00 this month")
-        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("EUR 5.00")
-        ui.showText("-EUR 3.00 · Transfer out")
+        ui.showText("5.00 € this month")
+        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("5.00 €")
+        ui.showText("-3.00 € · Transfer out")
         ui.showText("Food")
         ui.showText("Lunch")
         ui.showText("Cash", "ledger-day-${LocalDate.now().toEpochDay()}")
         composeRule.onNodeWithTag("ledger-filter-Category").performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Category-Food").performClick()
-        composeRule.onAllNodesWithText("-EUR 3.00 · Transfer out").assertCountEquals(0)
+        composeRule.onAllNodesWithText("-3.00 € · Transfer out").assertCountEquals(0)
         composeRule.onNodeWithTag("ledger-filter-Category").performClick()
         composeRule.onNodeWithTag("ledger-filter-option-Category-all").performClick()
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Incomes").performClick()
         composeRule.waitUntil(15_000L) {
-            composeRule.onAllNodesWithText("EUR 7.00 this month").fetchSemanticsNodes().size == 1
+            composeRule.onAllNodesWithText("7.00 € this month").fetchSemanticsNodes().size == 1
         }
         assertSingleLedgerTitle("Incomes")
+        composeRule.onNodeWithTag("ledger-account-summary").assertIsDisplayed()
+        composeRule.onNodeWithTag("ledger-month-total").assertIsDisplayed()
         composeRule.onAllNodesWithText("Income").assertCountEquals(0)
         saveEvidenceScreenshot("income")
-        ui.showText("EUR 7.00 this month")
-        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("EUR 7.00")
-        ui.showText("+EUR 3.00 · Transfer in")
+        ui.showText("7.00 € this month")
+        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextEquals("7.00 €")
+        ui.showText("+3.00 € · Transfer in")
         ui.showText("Salary")
         ui.showText("Savings", "ledger-day-${LocalDate.now().toEpochDay()}")
         ui.showText("Cash, Savings")
         composeRule.onNodeWithTag("open-account-drawer").performClick()
         composeRule.waitUntil(15_000L) {
-            composeRule.onAllNodesWithText("Close").fetchSemanticsNodes().size == 1
+            composeRule.onAllNodesWithTag("account-drawer-close").fetchSemanticsNodes().size == 1
         }
         saveEvidenceScreenshot("account-selection")
         composeRule.onNodeWithContentDescription("Savings Account selection").performClick()
-        composeRule.onNodeWithText("Close").performClick()
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
         ui.showText("No Income activity for this month and Account selection.")
         saveEvidenceScreenshot("empty-income")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Expenses").performClick()
-        ui.showText("EUR 5.00 this month")
-        ui.showText("-EUR 3.00 · Transfer out")
+        ui.showText("5.00 € this month")
+        ui.showText("-3.00 € · Transfer out")
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
         composeRule.onNodeWithTag("drawer-Budgets").assertIsDisplayed()
         composeRule.onNodeWithTag("drawer-Expenses").performClick()
-        ui.showText("EUR 5.00 this month")
-        composeRule.onAllNodesWithText("-EUR 3.00 · Transfer out").assertCountEquals(1)
+        ui.showText("5.00 € this month")
+        composeRule.onAllNodesWithText("-3.00 € · Transfer out").assertCountEquals(1)
     }
 
     private fun assertSingleLedgerTitle(title: String): Unit {

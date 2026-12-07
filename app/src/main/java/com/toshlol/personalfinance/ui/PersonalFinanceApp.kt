@@ -1,5 +1,6 @@
 ﻿package com.toshlol.personalfinance.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -124,7 +125,7 @@ data class AccountEditorActions(
     val openingBalanceChanged: (String) -> Unit,
     val openingDateChanged: (String) -> Unit,
     val newNameChanged: (String) -> Unit,
-    val newTypeChanged: (AccountType) -> Unit,
+    val typeChanged: (AccountType) -> Unit,
     val newOpeningBalanceChanged: (String) -> Unit,
     val newOpeningDateChanged: (String) -> Unit,
     val create: () -> Unit,
@@ -168,6 +169,11 @@ data class AccountHistoryActions(
     val screen: AccountHistoryScreenActions,
 )
 
+private enum class AccountHistoryOrigin {
+    OVERVIEW,
+    ACCOUNTS,
+}
+
 data class PersonalFinanceActions(
     val setup: SetupActions,
     val transactions: TransactionActions,
@@ -190,15 +196,62 @@ fun PersonalFinanceApp(
     actions: PersonalFinanceActions,
 ): Unit {
     var selectedTransactionDetailsId: String? by rememberSaveable { mutableStateOf(null) }
+    var accountHistoryOrigin: AccountHistoryOrigin by rememberSaveable { mutableStateOf(AccountHistoryOrigin.OVERVIEW) }
+    var selectedAccountsView: String by rememberSaveable { mutableStateOf("Active") }
     var isLedgerCategoryView: Boolean by rememberSaveable(transactionsState.selectedArea) { mutableStateOf(false) }
     var selectedLedgerCategoryKey: String? by rememberSaveable(transactionsState.selectedArea) { mutableStateOf(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
+    val isOverviewFullyVisible: Boolean =
+        uiState.isLoaded &&
+            uiState.isSetupComplete &&
+            transactionsState.isLoaded &&
+            !isAppBackHandled(
+                transactionsState,
+                selectedTransactionDetailsId,
+                selectedLedgerCategoryKey,
+                drawerState.isOpen,
+                isStateLoading = false,
+            )
+    BackHandler(
+        enabled = !isOverviewFullyVisible,
+    ) {
+        when {
+            !uiState.isSetupComplete -> Unit
+            !uiState.isLoaded -> Unit
+            !transactionsState.isLoaded -> Unit
+            drawerState.isOpen -> coroutineScope.launch { drawerState.close() }
+            transactionsState.isAccountDrawerOpen -> actions.navigation.accountDrawerChanged(false)
+            selectedTransactionDetailsId != null -> selectedTransactionDetailsId = null
+            selectedLedgerCategoryKey != null -> selectedLedgerCategoryKey = null
+            transactionsState.pendingDelete != null -> actions.transactions.deleteConfirmation.cancelDelete()
+            transactionsState.pendingTransferDeleteId != null -> actions.transfers.form.cancelDelete()
+            transactionsState.isDiscardConfirmationVisible -> actions.transactions.form.cancelDiscard()
+            transactionsState.transactionPicker != null -> actions.transactions.form.closePicker()
+            transactionsState.isNoteEditorVisible -> actions.transactions.form.closeNote()
+            transactionsState.transferPicker != null -> actions.transfers.form.closePicker()
+            transactionsState.accountHistoryAccountId != null -> {
+                actions.accountHistory.screen.back()
+                if (accountHistoryOrigin == AccountHistoryOrigin.ACCOUNTS) selectedAccountsView = "Archived"
+            }
+            transactionsState.isAccountEditorVisible -> actions.organizer.accounts.closeEditor()
+            transactionsState.isBudgetEditorVisible -> actions.budgets.closeEditor()
+            transactionsState.isOrganizerVisible -> actions.organizer.close()
+            transactionsState.isFormVisible -> actions.transactions.form.close()
+            transactionsState.isTransferFormVisible -> actions.transfers.form.close()
+            transactionsState.selectedArea != "Overview" -> actions.navigation.selectArea("Overview")
+        }
+    }
     ModalNavigationDrawer(
         drawerState = drawerState,
         gesturesEnabled = uiState.isSetupComplete && !(transactionsState.isOrganizerVisible && transactionsState.isSaving),
         drawerContent = {
-            ModalDrawerSheet {
+            BackHandler(enabled = drawerState.isOpen) { coroutineScope.launch { drawerState.close() } }
+            ModalDrawerSheet(
+                modifier = Modifier.fillMaxWidth(0.86f),
+                drawerContainerColor = Color.White,
+                drawerContentColor = Color.Black,
+            ) {
                 if (uiState.isSetupComplete) {
                     Column(Modifier.fillMaxSize()) {
                         val selectedArea: String =
@@ -207,7 +260,17 @@ fun PersonalFinanceApp(
                                 transactionsState.selectedArea == "Income" -> "Incomes"
                                 else -> transactionsState.selectedArea
                             }
-                        Text("Navigate", Modifier.padding(20.dp), style = MaterialTheme.typography.titleLarge)
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("Navigate", style = MaterialTheme.typography.titleLarge)
+                            TextButton(
+                                onClick = { coroutineScope.launch { drawerState.close() } },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("navigation-drawer-close"),
+                            ) { Text("Close") }
+                        }
                         listOf("Overview", "Expenses", "Incomes", "Budgets", "Categories & Tags", "Accounts").forEach { destination ->
                             TextButton(
                                 onClick = {
@@ -299,12 +362,25 @@ fun PersonalFinanceApp(
                         uiState.isSetupComplete && transactionsState.accountHistoryAccountId != null ->
                             AccountHistoryScreen(
                                 state = transactionsState.copy(currency = uiState.currency),
-                                actions = actions.accountHistory.screen.copy(editTransaction = { selectedTransactionDetailsId = it.id }),
+                                actions =
+                                    actions.accountHistory.screen.copy(
+                                        back = {
+                                            actions.accountHistory.screen.back()
+                                            if (accountHistoryOrigin == AccountHistoryOrigin.ACCOUNTS) selectedAccountsView = "Archived"
+                                        },
+                                        editTransaction = { selectedTransactionDetailsId = it.id },
+                                    ),
                             )
                         uiState.isSetupComplete && transactionsState.isOrganizerVisible ->
                             CategoryTagScreen(
                                 state = transactionsState,
-                                actions = actions.organizer,
+                                actions =
+                                    actions.organizer.copy(
+                                        close = {
+                                            actions.organizer.close()
+                                            actions.navigation.selectArea("Overview")
+                                        },
+                                    ),
                                 onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Budgets" ->
@@ -323,13 +399,19 @@ fun PersonalFinanceApp(
                                     AccountsScreenActions(
                                         back = { actions.navigation.selectArea("Overview") },
                                         monthChanged = actions.navigation.monthChanged,
-                                        openHistory = actions.accountHistory.open,
+                                        openHistory = { accountId: String ->
+                                            accountHistoryOrigin = AccountHistoryOrigin.ACCOUNTS
+                                            selectedAccountsView = "Archived"
+                                            actions.accountHistory.open(accountId)
+                                        },
                                         edit = actions.organizer.accounts.openEditor,
                                         archive = actions.organizer.accounts.archive,
                                         addAccount = actions.organizer.accounts.beginCreate,
                                         closeEditor = actions.organizer.accounts.closeEditor,
                                         accountEditor = actions.organizer.accounts,
                                     ),
+                                selectedView = selectedAccountsView,
+                                onSelectedViewChanged = { view: String -> selectedAccountsView = view },
                             )
                         uiState.isSetupComplete && transactionsState.selectedArea == "Transactions" ->
                             TransactionsScreen(
@@ -428,7 +510,10 @@ fun PersonalFinanceApp(
                                         delete = actions.transactions.delete,
                                         createTransfer = actions.transfers.create,
                                         editTransfer = actions.transfers.edit,
-                                        openAccountHistory = actions.accountHistory.open,
+                                        openAccountHistory = { accountId: String ->
+                                            accountHistoryOrigin = AccountHistoryOrigin.OVERVIEW
+                                            actions.accountHistory.open(accountId)
+                                        },
                                         monthChanged = actions.navigation.monthChanged,
                                         overviewAccountToggled = actions.navigation.overviewAccountToggled,
                                         accountDrawerChanged = actions.navigation.accountDrawerChanged,
@@ -485,6 +570,32 @@ fun PersonalFinanceApp(
         }
     }
 }
+
+private fun isAppBackHandled(
+    state: TransactionsUiState,
+    selectedTransactionDetailsId: String?,
+    selectedLedgerCategoryKey: String?,
+    isNavigationDrawerOpen: Boolean,
+    isStateLoading: Boolean,
+): Boolean =
+    isStateLoading ||
+        isNavigationDrawerOpen ||
+        state.isAccountDrawerOpen ||
+        selectedTransactionDetailsId != null ||
+        selectedLedgerCategoryKey != null ||
+        state.accountHistoryAccountId != null ||
+        state.isAccountEditorVisible ||
+        state.isBudgetEditorVisible ||
+        state.isOrganizerVisible ||
+        state.isFormVisible ||
+        state.isTransferFormVisible ||
+        state.pendingDelete != null ||
+        state.pendingTransferDeleteId != null ||
+        state.transactionPicker != null ||
+        state.transferPicker != null ||
+        state.isNoteEditorVisible ||
+        state.isDiscardConfirmationVisible ||
+        state.selectedArea != "Overview"
 
 internal data class SettingsActions(
     val openOrganizer: () -> Unit,

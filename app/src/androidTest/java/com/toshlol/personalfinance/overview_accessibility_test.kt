@@ -103,9 +103,8 @@ class OverviewAccessibilityTest {
 
     private fun assertBudgetContentDisplayed(): Unit {
         composeRule.onNodeWithText("Food").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Spent  EUR 70.00").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Limit  EUR 250.00").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Remaining  EUR 180.00").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("250.00 €").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Remaining  180.00 €").performScrollTo().assertIsDisplayed()
     }
 
     private fun openAccountDrawer(): Unit {

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -30,6 +31,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
 import com.toshlol.personalfinance.data.AccountType
 import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.FirstRunSnapshot
@@ -66,6 +68,14 @@ class FirstRunFlowTest {
         retainSelectedAndClearedOverviewSelectionAcrossRelaunches()
     }
 
+    @Test
+    fun keepsFirstRunSetupVisibleWhenAndroidBackIsPressed(): Unit {
+        waitForText("Set up your first account")
+        val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        device.pressBack()
+        composeRule.onNodeWithText("Set up your first account").assertIsDisplayed()
+    }
+
     private fun createFirstBankAccount(): Unit {
         waitForText("Set up your first account")
         composeRule.onNodeWithContentDescription("Currency").performClick()
@@ -83,7 +93,7 @@ class FirstRunFlowTest {
     }
 
     private fun assertCompletedSetupAndGetAccountId(): String {
-        ui.showText("EUR 0.00")
+        composeRule.onNodeWithTag("overview-closing-balance").assertTextEquals("0.00 €")
         ui.showText("No activity for this month and Account selection.")
         val actualSnapshot: FirstRunSnapshot =
             runBlocking {
@@ -114,7 +124,7 @@ class FirstRunFlowTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForText("Overview")
             assertInitialEmptyOverview()
-            ui.showText("EUR 0.00")
+            composeRule.onNodeWithTag("overview-closing-balance").assertTextEquals("0.00 €")
             ui.showText("No activity for this month and Account selection.")
             setOverviewAccountSelection("Checking", isSelected = true)
             composeRule.onNodeWithText("Set up your first account").assertDoesNotExist()
@@ -262,8 +272,10 @@ class FirstRunFlowTest {
     }
 
     private fun closeOverviewDrawer(): Unit {
-        composeRule.onNodeWithText("Close").performClick()
-        composeRule.waitUntil(WAIT_FOR_DRAWER_TIMEOUT_MILLIS) { composeRule.onAllNodesWithText("Close").fetchSemanticsNodes().isEmpty() }
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        composeRule.waitUntil(WAIT_FOR_DRAWER_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithTag("account-drawer-close").fetchSemanticsNodes().isEmpty()
+        }
     }
 
     private fun captureScreenshot(filename: String): Unit {

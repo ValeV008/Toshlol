@@ -4,7 +4,9 @@
     <application
         android:name=".PersonalFinanceApplication"
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="Toshlol"
+        android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.Toshlol">
         <activity

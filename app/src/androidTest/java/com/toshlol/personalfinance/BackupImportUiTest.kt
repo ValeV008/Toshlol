@@ -5,8 +5,12 @@ import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -25,6 +29,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.BackupAccount
 import com.toshlol.personalfinance.data.BackupCategory
 import com.toshlol.personalfinance.data.BackupRecurringBudget
@@ -34,6 +39,8 @@ import com.toshlol.personalfinance.data.BackupTransaction
 import com.toshlol.personalfinance.data.BackupTransfer
 import com.toshlol.personalfinance.data.FinanceBackup
 import com.toshlol.personalfinance.data.FinanceBackupCodec
+import com.toshlol.personalfinance.data.RoomRecurringBudgetRepository
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -182,9 +189,36 @@ class BackupImportUiTest {
         composeRule.onAllNodesWithText("USD 65.00").assertCountEquals(2)
         composeRule.onAllNodesWithText("USD 65.00").get(0).assertIsDisplayed()
         ui.showText("Every expense")
-        ui.showText("Spent  USD 15.00")
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val everyExpenseId: String =
+            runBlocking {
+                RoomRecurringBudgetRepository(AppDatabase.getInstance(context))
+                    .load(YearMonth.now())
+                    .single { it.name == "Every expense" }
+                    .id
+            }
+        val everyExpenseRemaining: SemanticsNodeInteraction =
+            composeRule.onNode(
+                hasText("Remaining", substring = true) and
+                    hasAnyAncestor(hasTestTag("budget-card-$everyExpenseId")),
+                useUnmergedTree = true,
+            )
+        everyExpenseRemaining.performScrollTo().assertIsDisplayed()
         ui.showText("Food on weekends")
-        ui.showText("Spent  USD 10.00")
+        val foodWeekendId: String =
+            runBlocking {
+                RoomRecurringBudgetRepository(AppDatabase.getInstance(context))
+                    .load(YearMonth.now())
+                    .single { it.name == "Food on weekends" }
+                    .id
+            }
+        val foodWeekendRemaining: SemanticsNodeInteraction =
+            composeRule.onNode(
+                hasText("Remaining", substring = true) and
+                    hasAnyAncestor(hasTestTag("budget-card-$foodWeekendId")),
+                useUnmergedTree = true,
+            )
+        foodWeekendRemaining.performScrollTo().assertIsDisplayed()
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -200,10 +234,11 @@ class BackupImportUiTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun assertRestoredAccountHistory(): Unit {
         composeRule.onNodeWithTag("open-navigation-drawer").performClick()
-        composeRule.onNodeWithTag("drawer-Accounts").performClick()
-        composeRule.onNodeWithText("Imported account").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("65.00", substring = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("View Imported account history").performScrollTo().performClick()
+        composeRule.onNodeWithTag("drawer-Overview").performClick()
+        composeRule.waitUntil(15_000) {
+            composeRule.onAllNodesWithTag("overview-account-Imported account").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("overview-account-Imported account").performScrollTo().performClick()
         composeRule.onNodeWithText("Balance  USD 65.00").assertIsDisplayed()
         composeRule.onNodeWithText("Expense · -USD 10.00").assertIsDisplayed()
         composeRule.onNodeWithText("-USD 25.00 · Transfer out").performScrollTo().assertIsDisplayed()

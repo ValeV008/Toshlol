@@ -9,7 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -17,9 +17,8 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertRangeInfoEquals
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.hasAnyDescendant
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -50,7 +49,6 @@ import org.junit.runner.RunWith
 import java.io.File
 import java.io.OutputStream
 import java.time.YearMonth
-import java.time.format.DateTimeFormatter
 
 @RunWith(AndroidJUnit4::class)
 class BudgetAccessibilityTest {
@@ -86,6 +84,30 @@ class BudgetAccessibilityTest {
 
     @Test
     @Suppress("ktlint:standard:no-unit-return")
+    fun showsFullProgressAndZeroRemainingAtTheLimit(): Unit {
+        val initialState: TransactionsUiState = createLargeFontBudgetState()
+        val state: TransactionsUiState =
+            initialState.copy(
+                recurringBudgets =
+                    initialState.recurringBudgets.map { budget ->
+                        budget.copy(totals = RecurringBudgetTotals(20_000L, 20_000L))
+                    },
+                isBudgetEditorVisible = false,
+            )
+        composeRule.setContent { LargeFontBudgetEditor(state) }
+        composeRule.onNodeWithTag("budget-card-title-household", useUnmergedTree = true).assertIsDisplayed()
+        composeRule.onNodeWithText("200.00 €", useUnmergedTree = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Remaining  0.00 €", useUnmergedTree = true).assertIsDisplayed()
+        composeRule
+            .onNodeWithTag("budget-progress-household", useUnmergedTree = true)
+            .assertRangeInfoEquals(ProgressBarRangeInfo(1f, 0f..1f))
+        composeRule.onAllNodesWithText("Accounts: Cash", useUnmergedTree = true).assertCountEquals(0)
+        composeRule.onAllNodesWithText("Categories: Groceries", useUnmergedTree = true).assertCountEquals(0)
+        composeRule.onAllNodesWithText("Tags: weekend", useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test
+    @Suppress("ktlint:standard:no-unit-return")
     fun showsRenamedCategoryAndTagNamesForSavedBudget(): Unit {
         val renamedState: TransactionsUiState =
             createLargeFontBudgetState().copy(
@@ -103,14 +125,8 @@ class BudgetAccessibilityTest {
                 isBudgetEditorVisible = false,
             )
         composeRule.setContent { LargeFontBudgetEditor(renamedState) }
-        composeRule
-            .onNodeWithText("Categories: Pantry (Archived)", useUnmergedTree = true)
-            .performScrollTo()
-            .assertIsDisplayed()
-        composeRule
-            .onNodeWithText("Tags: holiday (Archived), Occasion (Archived)", useUnmergedTree = true)
-            .performScrollTo()
-            .assertIsDisplayed()
+        composeRule.onAllNodesWithText("Categories: Pantry (Archived)", useUnmergedTree = true).assertCountEquals(0)
+        composeRule.onAllNodesWithText("Tags: holiday (Archived), Occasion (Archived)", useUnmergedTree = true).assertCountEquals(0)
         composeRule.onNodeWithTag("budget-card-household").performClick()
         composeRule
             .onNodeWithText("Selected: Pantry (Archived)", useUnmergedTree = true)
@@ -272,15 +288,11 @@ class BudgetAccessibilityTest {
     @Suppress("ktlint:standard:no-unit-return")
     private fun assertBudgetCardAtLargeFont(): Unit {
         composeRule.onNodeWithTag("budget-card-title-household", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        composeRule
-            .onNodeWithTag("budget-card-household", useUnmergedTree = true)
-            .assert(hasAnyDescendant(hasText(YearMonth.now().format(DateTimeFormatter.ofPattern("MMMM yyyy")))))
-        composeRule.onNodeWithText("Accounts: Cash", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Categories: Groceries", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Tags: holiday (Archived), weekend", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Spent  EUR 225.00", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Limit  EUR 200.00", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Overspent  EUR 25.00", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("200.00 €", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Overspent  25.00 €", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        composeRule.onAllNodesWithText("Accounts: Cash", useUnmergedTree = true).assertCountEquals(0)
+        composeRule.onAllNodesWithText("Categories: Groceries", useUnmergedTree = true).assertCountEquals(0)
+        composeRule.onAllNodesWithText("Tags: holiday (Archived), weekend", useUnmergedTree = true).assertCountEquals(0)
         composeRule
             .onNodeWithTag("budget-progress-household", useUnmergedTree = true)
             .performScrollTo()

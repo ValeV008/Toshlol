@@ -75,7 +75,7 @@ class FinanceUiDriver(
             .assertIsOff()
             .performClick()
             .assertIsOn()
-        clickText("Close")
+        rule.onNodeWithTag("account-drawer-close").performClick()
     }
 
     fun showText(

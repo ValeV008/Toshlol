@@ -218,7 +218,11 @@ private fun OverviewSummaryCard(
     ) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("CLOSING BALANCE", color = Color(0xFF686B70), style = MaterialTheme.typography.labelLarge)
-            Text("$currency ${formatMoney(projection.closingBalanceMinor, currency)}", style = MaterialTheme.typography.headlineLarge)
+            Text(
+                formatDisplayAmount(projection.closingBalanceMinor, currency),
+                Modifier.testTag("overview-closing-balance"),
+                style = MaterialTheme.typography.headlineLarge,
+            )
             OverviewSummaryAmounts(projection, currency, useStackedActions)
         }
     }
@@ -260,10 +264,10 @@ private fun OverviewBudgetSection(
         modifier = Modifier.semantics { heading() }.testTag("overview-budget-heading"),
     )
     recurringBudgets.forEach { budget ->
-        BudgetProgressCard(budget.toBudgetProgressCardState(state.categories, state.tags), state.accounts, state.currency)
+        BudgetProgressCard(budget.toBudgetProgressCardState(), state.currency)
     }
     budgets.forEach { budget ->
-        BudgetProgressCard(budget.toBudgetProgressCardState(), state.accounts, state.currency)
+        BudgetProgressCard(budget.toBudgetProgressCardState(), state.currency)
     }
 }
 
@@ -394,7 +398,12 @@ private fun SummaryAmount(
 ) {
     Column(modifier) {
         Text(label, color = Color(0xFF686B70), style = MaterialTheme.typography.labelMedium)
-        Text(formatMoney(amountMinor, currency), color = color, style = MaterialTheme.typography.titleMedium)
+        Text(
+            formatDisplayAmount(amountMinor, currency),
+            Modifier.testTag("overview-summary-${label.lowercase()}-amount"),
+            color = color,
+            style = MaterialTheme.typography.titleMedium,
+        )
     }
 }
 
@@ -416,7 +425,7 @@ private fun AccountCard(
                 Text(account.name, style = MaterialTheme.typography.titleMedium)
                 Text(account.type.label + if (account.isArchived) " · Archived" else "", style = MaterialTheme.typography.bodySmall)
             }
-            Text("$currency ${formatMoney(balanceMinor, currency)}", style = MaterialTheme.typography.titleMedium)
+            Text(formatDisplayAmount(balanceMinor, currency), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -447,7 +456,7 @@ private fun ActivityCard(
                     Text(
                         "${transaction.direction.name.lowercase().replaceFirstChar(
                             Char::uppercase,
-                        )} · ${state.currency} ${formatMoney(transaction.amountMinor, state.currency)}",
+                        )} · ${formatDisplayAmount(transaction.amountMinor, state.currency)}",
                     )
                 }
                 Text(
@@ -465,7 +474,7 @@ private fun ActivityCard(
                         }.all { !it.isArchived }
                 TextButton(onClick = {
                     actions.editTransfer(transfer)
-                }, enabled = canEdit) { Text("Transfer · ${state.currency} ${formatMoney(transfer.amountMinor, state.currency)}") }
+                }, enabled = canEdit) { Text("Transfer · ${formatDisplayAmount(transfer.amountMinor, state.currency)}") }
                 Text("$date · ${transfer.sourceAccountName} → ${transfer.destinationAccountName}")
             }
         }
@@ -490,3 +499,13 @@ internal fun formatMoney(
         .valueOf(amountMinor, fractionDigits)
         .toPlainString()
 }
+
+internal fun formatDisplayAmount(
+    amountMinor: Long,
+    currency: String,
+): String = formatDisplayAmount(formatMoney(amountMinor, currency), currency)
+
+internal fun formatDisplayAmount(
+    amount: String,
+    currency: String,
+): String = if (currency == "EUR") "$amount €" else "$currency $amount"

@@ -43,6 +43,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -81,6 +82,11 @@ private enum class ClassificationTab(
     TAGS("Tags", "No Tags yet."),
 }
 
+private enum class ClassificationArchiveType {
+    CATEGORY,
+    TAG,
+}
+
 @Composable
 fun CategoryTagScreen(
     state: TransactionsUiState,
@@ -88,6 +94,7 @@ fun CategoryTagScreen(
     onOpenDrawer: () -> Unit,
 ): Unit {
     var tab: ClassificationTab by rememberSaveable { mutableStateOf(ClassificationTab.CATEGORIES) }
+    var pendingArchive: PendingClassificationArchive? by remember { mutableStateOf(null) }
     BackHandler { actions.close() }
     Column(Modifier.fillMaxSize().background(classificationPage).testTag("classification-screen")) {
         ShowPersonalFinanceTopNavigation("Categories & Tags", onOpenDrawer, onBack = actions.close, enabled = !state.isSaving)
@@ -98,7 +105,22 @@ fun CategoryTagScreen(
             }
         }
         key(tab) {
-            RenderClassificationList(state, actions, tab, Modifier.weight(1f))
+            RenderClassificationList(
+                state,
+                actions.copy(
+                    categories =
+                        actions.categories.copy(archive = { id: String ->
+                            pendingArchive =
+                                PendingClassificationArchive(ClassificationArchiveType.CATEGORY, id)
+                        }),
+                    tags =
+                        actions.tags.copy(archive = { id: String ->
+                            pendingArchive = PendingClassificationArchive(ClassificationArchiveType.TAG, id)
+                        }),
+                ),
+                tab,
+                Modifier.weight(1f),
+            )
         }
         state.error?.let { error: String ->
             Text(
@@ -113,7 +135,34 @@ fun CategoryTagScreen(
             )
         }
     }
+    pendingArchive?.let { pending: PendingClassificationArchive ->
+        val itemName: String? =
+            when (pending.type) {
+                ClassificationArchiveType.CATEGORY -> state.categories.firstOrNull { it.id == pending.id && !it.archived }?.name
+                ClassificationArchiveType.TAG -> state.tags.firstOrNull { it.id == pending.id && !it.archived }?.name
+            }
+        if (itemName == null) {
+            pendingArchive = null
+        } else {
+            ConfirmArchiveDialog(
+                itemName = itemName,
+                onDismiss = { pendingArchive = null },
+                onConfirm = {
+                    pendingArchive = null
+                    when (pending.type) {
+                        ClassificationArchiveType.CATEGORY -> actions.categories.archive(pending.id)
+                        ClassificationArchiveType.TAG -> actions.tags.archive(pending.id)
+                    }
+                },
+            )
+        }
+    }
 }
+
+private data class PendingClassificationArchive(
+    val type: ClassificationArchiveType,
+    val id: String,
+)
 
 @Composable
 private fun RenderClassificationTabs(
@@ -163,9 +212,24 @@ private fun RenderClassificationList(
                 }
             }
             ClassificationTab.TAGS -> {
+                val visibleTags: List<FinanceTag> =
+                    state.tags.filter { tag: FinanceTag ->
+                        tag.categoryId == null ||
+                            state.categories.any { category: FinanceCategory ->
+                                category.id == tag.categoryId && category.direction == state.categoryDirection
+                            }
+                    }
+                item {
+                    RenderDirectionControl(
+                        selectedDirection = state.categoryDirection,
+                        isEnabled = !state.isSaving,
+                        testTagPrefix = "tag-direction",
+                        onSelect = actions.categories.directionChanged,
+                    )
+                }
                 item { renderTagEditorCard(state, actions.tags) }
-                if (state.tags.isEmpty()) item { RenderEmptyClassification(tab.emptyMessage) }
-                items(state.tags, key = FinanceTag::id) { tag: FinanceTag ->
+                if (visibleTags.isEmpty()) item { RenderEmptyClassification(getEmptyTagMessage(state)) }
+                items(visibleTags, key = FinanceTag::id) { tag: FinanceTag ->
                     renderTagRow(tag, state.categories, actions.tags, isEnabled = !state.isSaving)
                 }
             }
@@ -178,6 +242,13 @@ private fun getEmptyCategoryMessage(state: TransactionsUiState): String =
         ClassificationTab.CATEGORIES.emptyMessage
     } else {
         "No ${getDirectionLabel(state.categoryDirection)} Categories yet."
+    }
+
+private fun getEmptyTagMessage(state: TransactionsUiState): String =
+    if (state.tags.isEmpty()) {
+        ClassificationTab.TAGS.emptyMessage
+    } else {
+        "No ${getDirectionLabel(state.categoryDirection)} Tags yet."
     }
 
 private fun getDirectionLabel(direction: TransactionDirection): String = direction.name.lowercase().replaceFirstChar(Char::uppercase)
@@ -228,25 +299,12 @@ private fun renderCategoryEditorCard(
                 colors = getClassificationInputColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Text("Direction", style = MaterialTheme.typography.titleMedium)
-            FlowRow(
-                Modifier.fillMaxWidth().selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(classificationSpacing),
-            ) {
-                TransactionDirection.entries.forEach { direction: TransactionDirection ->
-                    renderClassificationRadioChoice(
-                        label = getDirectionLabel(direction),
-                        isSelected = state.categoryDirection == direction,
-                        onSelected = { actions.directionChanged(direction) },
-                        enabled = !isEditing && !state.isSaving,
-                        modifier =
-                            Modifier
-                                .widthIn(
-                                    min = classificationDirectionOptionWidth,
-                                ).testTag("category-direction-${direction.name}"),
-                    )
-                }
-            }
+            RenderDirectionControl(
+                selectedDirection = state.categoryDirection,
+                isEnabled = !isEditing && !state.isSaving,
+                testTagPrefix = "category-direction",
+                onSelect = actions.directionChanged,
+            )
             RenderClassificationEditorActions(
                 saveLabel = if (isEditing) "Save category" else "Add category",
                 cancelLabel = if (isEditing) "Cancel Category edit" else null,
@@ -275,7 +333,7 @@ private fun renderCategoryRow(
             Modifier.fillMaxWidth().padding(horizontal = classificationPadding, vertical = classificationSpacing),
         ) {
             Text(
-                "${category.name} $classificationLabelSeparator ${category.direction.name.lowercase()}${if (category.archived) " $classificationLabelSeparator Archived" else ""}",
+                "${category.name}${if (category.archived) " $classificationLabelSeparator Archived" else ""}",
                 style = MaterialTheme.typography.titleMedium,
             )
             RenderClassificationRowActions(
@@ -296,7 +354,10 @@ private fun renderTagEditorCard(
     val keyboardController: SoftwareKeyboardController? = LocalSoftwareKeyboardController.current
     val isEditing: Boolean = state.editingTagId != null
     val availableCategories: List<FinanceCategory> =
-        state.categories.filter { category: FinanceCategory -> !category.archived || category.id == state.tagCategoryId }
+        state.categories.filter { category: FinanceCategory ->
+            (category.direction == state.categoryDirection && !category.archived) ||
+                (isEditing && category.id == state.tagCategoryId)
+        }
     Card(
         Modifier.fillMaxWidth().testTag("tag-editor"),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -453,9 +514,38 @@ private fun getClassificationInputColors(): TextFieldColors =
     )
 
 private fun describeCategoryAssociation(category: FinanceCategory): String {
-    val direction: String = category.direction.name.lowercase()
     val archiveLabel: String = if (category.archived) " (Archived)" else ""
-    return "${category.name} Category $classificationLabelSeparator $direction$archiveLabel"
+    return "${category.name} Category$archiveLabel"
+}
+
+@Composable
+@OptIn(ExperimentalLayoutApi::class)
+private fun RenderDirectionControl(
+    selectedDirection: TransactionDirection,
+    isEnabled: Boolean,
+    testTagPrefix: String,
+    onSelect: (TransactionDirection) -> Unit,
+): Unit {
+    Column(Modifier.fillMaxWidth().padding(horizontal = classificationPadding, vertical = classificationSpacing)) {
+        Text("Direction", style = MaterialTheme.typography.titleMedium)
+        FlowRow(
+            Modifier.fillMaxWidth().selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(classificationSpacing),
+        ) {
+            TransactionDirection.entries.forEach { direction: TransactionDirection ->
+                renderClassificationRadioChoice(
+                    label = getDirectionLabel(direction),
+                    isSelected = selectedDirection == direction,
+                    onSelected = { onSelect(direction) },
+                    enabled = isEnabled,
+                    modifier =
+                        Modifier
+                            .widthIn(min = classificationDirectionOptionWidth)
+                            .testTag("$testTagPrefix-${direction.name}"),
+                )
+            }
+        }
+    }
 }
 
 @Composable

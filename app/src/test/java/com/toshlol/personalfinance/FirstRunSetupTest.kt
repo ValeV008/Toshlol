@@ -25,7 +25,8 @@ class FirstRunSetupTest {
             setup.createFirstAccount("EUR", "Cash", AccountType.CASH)
             val accountManagement: AccountManagement = AccountManagement(repository)
             val secondAccount: Account = accountManagement.createAccount(NewAccountDraft("Savings", AccountType.BANK, 2500L, 10L))
-            val updatedAccount: Account = accountManagement.saveDetails(AccountDetailsDraft(secondAccount.id, "Savings", 4000L, 20L))
+            val updatedAccount: Account =
+                accountManagement.saveDetails(AccountDetailsDraft(secondAccount.id, "Savings", AccountType.BANK, 4000L, 20L))
             assertEquals(4000L, updatedAccount.balanceMinor)
             assertEquals(20L, updatedAccount.openingBalanceDate)
             assertEquals(updatedAccount, accountManagement.loadAccounts().last())
@@ -89,6 +90,7 @@ internal class InMemoryAccountRepository : AccountRepository {
     override suspend fun saveAccount(
         id: String,
         name: String,
+        type: AccountType,
         openingBalanceMinor: Long,
         openingBalanceDate: Long,
     ): Account {
@@ -102,6 +104,7 @@ internal class InMemoryAccountRepository : AccountRepository {
                         ) {
                             account.copy(
                                 name = name,
+                                type = type,
                                 openingBalanceMinor = openingBalanceMinor,
                                 openingBalanceDate = openingBalanceDate,
                                 balanceMinor = openingBalanceMinor,

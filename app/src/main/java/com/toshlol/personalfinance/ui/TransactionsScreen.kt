@@ -106,7 +106,7 @@ fun TransactionsScreen(
                         Text(
                             "${transaction.direction.name.lowercase().replaceFirstChar(
                                 Char::uppercase,
-                            )} · ${state.currency} ${formatMoney(transaction.amountMinor, state.currency)}",
+                            )} · ${formatDisplayAmount(transaction.amountMinor, state.currency)}",
                         )
                     }
                     Text(
@@ -137,7 +137,7 @@ fun TransactionsScreen(
                             actions.editTransfer(transfer)
                         }, enabled = isTransferEditable) {
                             Text(
-                                "$direction · ${state.currency} ${formatMoney(transfer.amountMinor, state.currency)} · $context",
+                                "$direction · ${formatDisplayAmount(transfer.amountMinor, state.currency)} · $context",
                             )
                         }
                         Text("${LocalDate.ofEpochDay(transfer.date)} · ${transfer.sourceAccountName} → ${transfer.destinationAccountName}")

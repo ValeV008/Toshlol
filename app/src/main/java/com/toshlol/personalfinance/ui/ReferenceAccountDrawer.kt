@@ -1,5 +1,6 @@
 package com.toshlol.personalfinance.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
@@ -48,6 +50,7 @@ fun ReferenceAccountDrawer(
     state: TransactionsUiState,
     actions: ReferenceAccountDrawerActions,
 ): Unit {
+    BackHandler { actions.close() }
     val activeAccounts: List<Account> = state.accounts.filterNot(Account::isArchived)
     val areAllAccountsSelected: Boolean = activeAccounts.isNotEmpty() && activeAccounts.all { it.id in state.selectedOverviewAccountIds }
     val selectedMonth: YearMonth = parseSelectedMonth(state.selectedMonth)
@@ -108,11 +111,14 @@ fun ReferenceAccountDrawer(
             }
             activeAccounts.forEach { account ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(account.name, style = MaterialTheme.typography.titleMedium)
-                        val closingBalance: Long = state.monthlyOverview.closingBalancesMinor[account.id] ?: 0L
-                        Text("Closing balance · ${state.currency} ${formatMoney(closingBalance, state.currency)}")
-                    }
+                    Text(account.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    val closingBalance: Long = state.monthlyOverview.closingBalancesMinor[account.id] ?: 0L
+                    Text(
+                        formatDisplayAmount(closingBalance, state.currency),
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.weight(1f),
+                    )
                     Switch(
                         checked = account.id in state.selectedOverviewAccountIds,
                         onCheckedChange = { actions.accountToggled(account.id) },

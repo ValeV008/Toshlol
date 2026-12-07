@@ -72,7 +72,7 @@ data class TransactionsUiState(
     val openingBalanceAmount: String = "0.00",
     val openingBalanceDate: String = LocalDate.now().toString(),
     val newAccountName: String = "",
-    val newAccountType: com.toshlol.personalfinance.data.AccountType = com.toshlol.personalfinance.data.AccountType.BANK,
+    val accountTypeDraft: com.toshlol.personalfinance.data.AccountType = com.toshlol.personalfinance.data.AccountType.BANK,
     val newAccountOpeningBalance: String = "0.00",
     val newAccountOpeningDate: String = LocalDate.now().toString(),
     val accounts: List<Account> = emptyList(),
@@ -263,7 +263,7 @@ class TransactionsViewModel(
                 isAccountEditorVisible = true,
                 editingAccountId = null,
                 newAccountName = "",
-                newAccountType = com.toshlol.personalfinance.data.AccountType.BANK,
+                accountTypeDraft = com.toshlol.personalfinance.data.AccountType.BANK,
                 newAccountOpeningBalance = "0.00",
                 newAccountOpeningDate = LocalDate.now().toString(),
                 error = null,
@@ -729,6 +729,7 @@ class TransactionsViewModel(
             state.copy(
                 editingAccountId = account.id,
                 accountNameDraft = account.name,
+                accountTypeDraft = account.type,
                 openingBalanceAmount = formatAmount(account.openingBalanceMinor, state.currency),
                 openingBalanceDate = LocalDate.ofEpochDay(account.openingBalanceDate).toString(),
                 error = null,
@@ -747,7 +748,13 @@ class TransactionsViewModel(
                 val accountId: String = state.editingAccountId ?: state.accountId
                 val account: Account =
                     accountManagement.saveDetails(
-                        AccountDetailsDraft(accountId, state.accountNameDraft, openingMinor, openingDate.toEpochDay()),
+                        AccountDetailsDraft(
+                            accountId,
+                            state.accountNameDraft,
+                            state.accountTypeDraft,
+                            openingMinor,
+                            openingDate.toEpochDay(),
+                        ),
                     )
                 val transactions: List<FinanceTransaction> = repository.loadTransactions()
                 val accounts: List<Account> = accountManagement.loadAccounts()
@@ -758,6 +765,7 @@ class TransactionsViewModel(
                         accountName = primaryAccountName,
                         editingAccountId = account.id,
                         accountNameDraft = account.name,
+                        accountTypeDraft = account.type,
                         openingBalanceAmount = formatAmount(account.openingBalanceMinor, state.currency),
                         openingBalanceDate = LocalDate.ofEpochDay(account.openingBalanceDate).toString(),
                         accounts = accounts,
@@ -791,9 +799,9 @@ class TransactionsViewModel(
     }
 
     @Suppress("ktlint:standard:no-unit-return")
-    fun updateNewAccountType(value: com.toshlol.personalfinance.data.AccountType): Unit {
+    fun updateAccountTypeDraft(value: com.toshlol.personalfinance.data.AccountType): Unit {
         mutableUiState.value =
-            uiState.value.copy(newAccountType = value, error = null)
+            uiState.value.copy(accountTypeDraft = value, error = null)
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -821,7 +829,7 @@ class TransactionsViewModel(
             try {
                 val account: Account =
                     accountManagement.createAccount(
-                        NewAccountDraft(state.newAccountName, state.newAccountType, amountMinor, date.toEpochDay()),
+                        NewAccountDraft(state.newAccountName, state.accountTypeDraft, amountMinor, date.toEpochDay()),
                     )
                 mutableUiState.value =
                     uiState.value.copy(

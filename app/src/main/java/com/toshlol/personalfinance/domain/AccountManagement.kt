@@ -7,6 +7,7 @@ import com.toshlol.personalfinance.data.AccountType
 data class AccountDetailsDraft(
     val id: String,
     val name: String,
+    val type: AccountType,
     val openingBalanceMinor: Long,
     val openingBalanceDate: Long,
 )
@@ -25,7 +26,7 @@ class AccountManagement(
 
     suspend fun saveDetails(draft: AccountDetailsDraft): Account {
         require(draft.name.isNotBlank()) { "Enter an account name." }
-        return repository.saveAccount(draft.id, draft.name, draft.openingBalanceMinor, draft.openingBalanceDate)
+        return repository.saveAccount(draft.id, draft.name, draft.type, draft.openingBalanceMinor, draft.openingBalanceDate)
     }
 
     suspend fun createAccount(draft: NewAccountDraft): Account {

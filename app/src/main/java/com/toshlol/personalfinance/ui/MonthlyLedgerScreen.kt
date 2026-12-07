@@ -250,7 +250,7 @@ private fun LedgerCategoryRow(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(summary.name, Modifier.weight(1f), color = Color(0xFF292B2F), style = MaterialTheme.typography.titleMedium)
             Text(
-                "${state.currency} ${formatMoney(summary.amountMinor, state.currency)}",
+                formatDisplayAmount(summary.amountMinor, state.currency),
                 color = accent,
                 style = MaterialTheme.typography.titleMedium,
             )
@@ -271,7 +271,7 @@ private fun LedgerCategoryDrillDown(
         TextButton(onClick = onBack, modifier = Modifier.testTag("ledger-category-back")) { Text("Categories") }
         Text(summary.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
         Text(
-            "${state.currency} ${formatMoney(summary.amountMinor, state.currency)}",
+            formatDisplayAmount(summary.amountMinor, state.currency),
             Modifier.testTag("ledger-category-total"),
             color = if (isExpense) LedgerExpenseAmount else LedgerIncomeGreen,
         )
@@ -306,6 +306,7 @@ private fun LedgerHeader(
                 modifier = Modifier.testTag("ledger-next-month"),
             ) { Text("›", color = Color.White, fontSize = 28.sp) }
         }
+        val isLargeFont: Boolean = LocalDensity.current.fontScale >= 1.2f
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
@@ -314,11 +315,21 @@ private fun LedgerHeader(
                     color = Color.White,
                     style = MaterialTheme.typography.bodyLarge,
                 )
+                if (isLargeFont) {
+                    Text(
+                        "${formatDisplayAmount(totalMinor, state.currency)} this month",
+                        Modifier.testTag("ledger-month-total").padding(top = 4.dp, bottom = 8.dp),
+                        color = Color.White,
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+            }
+            if (!isLargeFont) {
                 Text(
-                    "${state.currency} ${formatMoney(totalMinor, state.currency)} this month",
+                    "${formatDisplayAmount(totalMinor, state.currency)} this month",
+                    Modifier.testTag("ledger-month-total").padding(horizontal = 8.dp),
                     color = Color.White,
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
                 )
             }
             TextButton(
@@ -405,7 +416,7 @@ private fun LedgerDayRows(
             )
             Spacer(Modifier.width(12.dp))
             Text(
-                "${state.currency} ${formatMoney(day.transactionSubtotalMinor, state.currency)}",
+                formatDisplayAmount(day.transactionSubtotalMinor, state.currency),
                 Modifier.testTag("ledger-day-subtotal-${day.date.toEpochDay()}"),
                 color = LedgerSecondary,
                 style = MaterialTheme.typography.titleMedium,
@@ -461,7 +472,7 @@ private fun LedgerTransactionRow(
             if (transaction.splitGroupId != null) TransactionSplitMarker()
             Spacer(Modifier.width(12.dp))
             Text(
-                "${state.currency} ${formatMoney(transaction.amountMinor, state.currency)}",
+                formatDisplayAmount(transaction.amountMinor, state.currency),
                 color = amountColor,
                 style = MaterialTheme.typography.titleMedium,
             )
@@ -494,7 +505,7 @@ private fun LedgerTransferRow(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    "$sign${state.currency} ${formatMoney(transfer.amountMinor, state.currency)} \u00B7 $label",
+                    "$sign${formatDisplayAmount(transfer.amountMinor, state.currency)} \u00B7 $label",
                     color = Color(0xFF34363A),
                     style = MaterialTheme.typography.titleMedium,
                 )

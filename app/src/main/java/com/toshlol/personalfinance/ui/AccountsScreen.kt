@@ -77,9 +77,11 @@ data class AccountsScreenActions(
 fun AccountsScreen(
     state: TransactionsUiState,
     actions: AccountsScreenActions,
+    selectedView: String,
+    onSelectedViewChanged: (String) -> Unit,
 ): Unit {
     val selectedMonth: YearMonth = parseSelectedMonth(state.selectedMonth)
-    var selectedView: String by rememberSaveable { mutableStateOf("Active") }
+    var pendingArchiveAccountId: String? by rememberSaveable { mutableStateOf(null) }
     Column(Modifier.fillMaxSize().background(accountsPageGray)) {
         ShowAccountMonthHeader(
             title = if (state.isAccountEditorVisible) getAccountEditorTitle(state) else "Accounts",
@@ -103,7 +105,7 @@ fun AccountsScreen(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("Active", "Archived").forEach { view: String ->
                         TextButton(
-                            onClick = { selectedView = view },
+                            onClick = { onSelectedViewChanged(view) },
                             modifier =
                                 Modifier.testTag("accounts-view-$view").semantics {
                                     stateDescription = if (selectedView == view) "Selected" else "Not selected"
@@ -129,14 +131,28 @@ fun AccountsScreen(
                         account = account,
                         balanceMinor = state.monthlyOverview.closingBalancesMinor[account.id] ?: 0L,
                         currency = state.currency,
-                        actions = actions,
+                        actions = actions.copy(archive = { id: String -> pendingArchiveAccountId = id }),
                     )
                 }
                 if (selectedView == "Active") {
-                    Button(onClick = actions.addAccount, modifier = Modifier.fillMaxWidth()) { Text("Add Account") }
+                    Button(
+                        onClick = actions.addAccount,
+                        modifier = Modifier.fillMaxWidth().testTag("accounts-add-account"),
+                    ) { Text("Add Account") }
                 }
             }
         }
+    }
+    val pendingAccount: Account? = state.accounts.firstOrNull { it.id == pendingArchiveAccountId && !it.isArchived }
+    pendingAccount?.let { account: Account ->
+        ConfirmArchiveDialog(
+            itemName = account.name,
+            onDismiss = { pendingArchiveAccountId = null },
+            onConfirm = {
+                pendingArchiveAccountId = null
+                actions.archive(account.id)
+            },
+        )
     }
 }
 
@@ -161,16 +177,17 @@ private fun ShowAccountManagementCard(
             Text(account.name, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text("Type \u00B7 ${account.type.label}")
             if (account.isArchived) Text("Archived")
-            Text("Balance \u00B7 $currency ${formatMoney(balanceMinor, currency)}", style = MaterialTheme.typography.titleMedium)
+            Text("Balance \u00B7 ${formatDisplayAmount(balanceMinor, currency)}", style = MaterialTheme.typography.titleMedium)
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(accountActionSpacing),
                 verticalArrangement = Arrangement.spacedBy(accountActionSpacing),
             ) {
-                TextButton(onClick = { actions.openHistory(account.id) }) { Text("View ${account.name} history") }
                 if (!account.isArchived) {
                     TextButton(onClick = { actions.edit(account.id) }) { Text("Edit ${account.name}") }
                     TextButton(onClick = { actions.archive(account.id) }) { Text("Archive ${account.name}") }
+                } else {
+                    TextButton(onClick = { actions.openHistory(account.id) }) { Text("View ${account.name} history") }
                 }
             }
         }
@@ -212,18 +229,18 @@ private fun ShowAccountEditor(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (isCreating) {
+            if (state.editingAccountId == null || state.accounts.firstOrNull { it.id == state.editingAccountId }?.isArchived == false) {
                 Column(verticalArrangement = Arrangement.spacedBy(accountTypeItemSpacing)) {
                     Text("Account type", style = MaterialTheme.typography.titleMedium)
                     AccountType.entries.forEach { type: AccountType ->
                         Row(
                             Modifier.fillMaxWidth().semantics {
-                                stateDescription = if (state.newAccountType == type) "Selected" else "Not selected"
+                                stateDescription = if (state.accountTypeDraft == type) "Selected" else "Not selected"
                             },
                         ) {
                             RadioButton(
-                                selected = state.newAccountType == type,
-                                onClick = { actions.accountEditor.newTypeChanged(type) },
+                                selected = state.accountTypeDraft == type,
+                                onClick = { actions.accountEditor.typeChanged(type) },
                                 modifier = Modifier.semantics { contentDescription = "Account type ${type.label}" },
                             )
                             Text(type.label, modifier = Modifier.padding(top = accountTypeLabelTopPadding))

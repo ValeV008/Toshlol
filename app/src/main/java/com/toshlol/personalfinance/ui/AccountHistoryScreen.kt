@@ -145,7 +145,7 @@ private fun ShowAccountHistorySummary(
             verticalArrangement = Arrangement.spacedBy(historyBalanceItemSpacing),
         ) {
             Text("${formatMonthLabel(month)} closing balance", style = MaterialTheme.typography.titleMedium)
-            Text("Balance  $currency ${formatMoney(closingBalanceMinor, currency)}", style = MaterialTheme.typography.headlineMedium)
+            Text("Balance  ${formatDisplayAmount(closingBalanceMinor, currency)}", style = MaterialTheme.typography.headlineMedium)
             if (account.isArchived) {
                 Text("Archived")
                 Text("Read-only history")
@@ -187,7 +187,7 @@ private fun ShowTransactionHistoryActivity(
     val sign: String = if (isIncome) "+" else "-"
     val label: String = if (isIncome) "Income" else "Expense"
     val color: Color = if (isIncome) historyIncomeGreen else historyExpenseRed
-    val title: String = "$label \u00B7 $sign${content.currency} ${formatMoney(transaction.amountMinor, content.currency)}"
+    val title: String = "$label \u00B7 $sign${formatDisplayAmount(transaction.amountMinor, content.currency)}"
     if (transaction.splitGroupId != null) TransactionSplitMarker()
     if (account.isArchived) {
         Text(title, color = color, style = MaterialTheme.typography.titleMedium)
@@ -223,7 +223,7 @@ private fun ShowTransferHistoryActivity(
     val sign: String = if (isOutgoing) "-" else "+"
     val label: String = if (isOutgoing) "Transfer out" else "Transfer in"
     val otherAccountName: String = if (isOutgoing) transfer.destinationAccountName else transfer.sourceAccountName
-    val title: String = "$sign${content.currency} ${formatMoney(transfer.amountMinor, content.currency)} \u00B7 $label"
+    val title: String = "$sign${formatDisplayAmount(transfer.amountMinor, content.currency)} \u00B7 $label"
     val canEdit: Boolean = !account.isArchived && otherAccount?.isArchived == false
     if (canEdit) {
         TextButton(onClick = { content.actions.editTransfer(transfer) }) { Text(title, style = MaterialTheme.typography.titleMedium) }

@@ -96,14 +96,13 @@ private fun BudgetListScreen(
         Text("All budgets", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
         state.recurringBudgets.forEach { budget ->
             BudgetProgressCard(
-                state = budget.toBudgetProgressCardState(state.categories, state.tags),
-                accounts = state.accounts,
+                state = budget.toBudgetProgressCardState(),
                 currency = state.currency,
                 onEdit = { actions.edit(budget) },
             )
         }
         legacyBudgets.forEach { budget ->
-            BudgetProgressCard(budget.toBudgetProgressCardState(), state.accounts, state.currency)
+            BudgetProgressCard(budget.toBudgetProgressCardState(), state.currency)
         }
         if (state.recurringBudgets.isEmpty() && legacyBudgets.isEmpty()) {
             Text("No Budgets for this month.", modifier = Modifier.testTag("budget-empty-state"))

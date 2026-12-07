@@ -129,7 +129,7 @@ class TransactionSplitAccessibilityTest {
             }
         }
         composeRule.onNodeWithTag("transaction-detail-Note").performScrollTo().assertTextContains("First part with a longer Note")
-        composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("EUR 60.00", substring = true)
+        composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("60.00 €", substring = true)
         composeRule.onNodeWithTag("related-part-second").performScrollTo().assertIsDisplayed()
         capture("expense-related-details-large")
     }
@@ -184,7 +184,7 @@ class TransactionSplitAccessibilityTest {
             .performScrollTo()
             .assertIsDisplayed()
             .assertHeightIsAtLeast(48.dp)
-        composeRule.onNodeWithTag("split-remaining").performScrollTo().assertTextContains("EUR 0.00 remaining", substring = true)
+        composeRule.onNodeWithTag("split-remaining").performScrollTo().assertTextContains("0.00 € remaining", substring = true)
         capture("${direction.name.lowercase()}-creation-large-bottom")
         composeRule.onNodeWithTag("split-part-1-amount").performScrollTo().performClick()
         composeRule.onNodeWithTag("amount-key-1").assertIsDisplayed().assertHeightIsAtLeast(48.dp)

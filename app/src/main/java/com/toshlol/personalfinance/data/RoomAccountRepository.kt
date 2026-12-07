@@ -67,6 +67,7 @@ class RoomAccountRepository(
     override suspend fun saveAccount(
         id: String,
         name: String,
+        type: AccountType,
         openingBalanceMinor: Long,
         openingBalanceDate: Long,
     ): Account =
@@ -83,6 +84,7 @@ class RoomAccountRepository(
                 database.accountDao().saveAccount(
                     account.copy(
                         name = trimmedName,
+                        type = type.name,
                         openingBalanceMinor = openingBalanceMinor,
                         openingBalanceDate = openingBalanceDate,
                         updatedAt = currentTime(),

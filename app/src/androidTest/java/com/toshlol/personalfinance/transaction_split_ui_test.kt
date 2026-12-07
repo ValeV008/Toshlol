@@ -70,33 +70,40 @@ class TransactionSplitUiTest {
         composeRule.onNodeWithTag("split-save").performClick()
         ui.showText("Enter a positive amount for every part.", "split-parts")
         fillPart(1, "2000", "Household", "Home note")
-        composeRule.onNodeWithTag("split-remaining").performScrollTo().assertTextContains("EUR 0.00 remaining", substring = true)
+        composeRule.onNodeWithTag("split-remaining").performScrollTo().assertTextContains("0.00 € remaining", substring = true)
         capture("expense-creation-complete")
         composeRule.onNodeWithTag("split-save").performClick()
         composeRule.waitUntil(15000) { composeRule.onAllNodesWithTag("transaction-split-form").fetchSemanticsNodes().isEmpty() }
         composeRule.onNodeWithTag("transaction-details-edit").assertIsDisplayed()
         composeRule.onNodeWithTag("transaction-details-delete").assertIsDisplayed()
         composeRule.onNodeWithTag("transaction-detail-Note").performScrollTo().assertTextContains("Food note")
-        composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("EUR 60.00", substring = true)
+        composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("60.00 €", substring = true)
         val parts: List<FinanceTransaction> = loadParts(TransactionDirection.EXPENSE)
         assertEquals(listOf(2000L, 4000L), parts.map { it.amountMinor }.sorted())
         val relatedId: String = parts.first { it.note == "Home note" }.id
         composeRule.onNodeWithTag("related-part-$relatedId").performScrollTo().performClick()
-        composeRule.onNodeWithTag("transaction-detail-amount").assertIsDisplayed().assertTextContains("EUR 20.00")
+        composeRule.onNodeWithTag("transaction-detail-amount").assertIsDisplayed().assertTextContains("20.00 €")
         capture("expense-part-details-top")
         composeRule.onNodeWithTag("transaction-detail-Note").performScrollTo().assertTextContains("Home note")
         capture("expense-related-details")
         composeRule.onNodeWithContentDescription("Back").performClick()
         composeRule.onAllNodesWithContentDescription("Transaction split part", useUnmergedTree = true).assertCountEquals(2)
         ui.showText("Home note")
-        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextContains("EUR 60.00")
+        composeRule.onNodeWithTag("ledger-day-subtotal-${LocalDate.now().toEpochDay()}").assertTextContains("60.00 €")
         capture("expense-marked-rows")
         composeRule.onNodeWithTag("ledger-tab-by-category").performClick()
-        composeRule.onNodeWithTag("ledger-category-groceries").assertTextContains("EUR 40.00")
-        composeRule.onNodeWithTag("ledger-category-household").assertTextContains("EUR 20.00")
+        composeRule.onNodeWithTag("ledger-category-groceries").assertTextContains("40.00 €")
+        composeRule.onNodeWithTag("ledger-category-household").assertTextContains("20.00 €")
         capture("part-category-summary")
         openArea("Budgets")
-        ui.showText("EUR 40.00", "budgets-screen", substring = true)
+        val budgetId: String =
+            runBlocking {
+                RoomRecurringBudgetRepository(AppDatabase.getInstance(ApplicationProvider.getApplicationContext()))
+                    .load(YearMonth.now())
+                    .single { it.name == "Groceries" }
+                    .id
+            }
+        composeRule.onNodeWithTag("budget-card-$budgetId").assertTextContains("Remaining  60.00 €")
         capture("part-budget-cards")
     }
 
@@ -116,11 +123,11 @@ class TransactionSplitUiTest {
         fillPart(1, "2000", null, "Second income")
         composeRule.onNodeWithTag("split-add-part").performScrollTo().performClick()
         composeRule.onNodeWithContentDescription("Remove part 3").performScrollTo().performClick()
-        composeRule.onNodeWithTag("split-remaining").performScrollTo().assertTextContains("EUR 0.00 remaining", substring = true)
+        composeRule.onNodeWithTag("split-remaining").performScrollTo().assertTextContains("0.00 € remaining", substring = true)
         capture("income-creation-complete")
         composeRule.onNodeWithTag("split-save").performClick()
         composeRule.waitUntil(15000) { composeRule.onAllNodesWithTag("transaction-split-form").fetchSemanticsNodes().isEmpty() }
-        composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("EUR 60.00", substring = true)
+        composeRule.onNodeWithTag("split-combined-total").performScrollTo().assertTextContains("60.00 €", substring = true)
         capture("income-related-details")
         composeRule.onNodeWithContentDescription("Back").performClick()
         ui.showText("First income")

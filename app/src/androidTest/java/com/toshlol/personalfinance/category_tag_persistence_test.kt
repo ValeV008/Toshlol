@@ -25,6 +25,7 @@ import com.toshlol.personalfinance.data.TransactionSplitDraft
 import com.toshlol.personalfinance.data.TransactionSplitPartDraft
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,6 +35,35 @@ import java.time.YearMonth
 @RunWith(AndroidJUnit4::class)
 class CategoryTagPersistenceTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
+
+    @Test
+    fun independentTagRenameAndArchivePreserveOneIdentity(): Unit =
+        runBlocking {
+            val databaseName: String = "independent-tag-${System.nanoTime()}.db"
+            context.deleteDatabase(databaseName)
+            val database: AppDatabase = openDatabase(databaseName)
+            try {
+                val repository: RoomCategoryTagRepository = RoomCategoryTagRepository(database)
+                repository.saveCategory(CategoryDraft(name = "Expense", direction = TransactionDirection.EXPENSE))
+                repository.saveCategory(CategoryDraft(name = "Income", direction = TransactionDirection.INCOME))
+                val independentTag: FinanceTag = repository.saveTag(TagDraft(name = "Reusable", categoryId = null)).tags.single()
+                repository.saveTag(TagDraft(independentTag.id, "Reusable - income", categoryId = null))
+                repository.archiveTag(independentTag.id)
+                val persistedSnapshot: CategoryTagSnapshot = repository.load()
+                val archivedTag: FinanceTag = persistedSnapshot.tags.single()
+                assertEquals(independentTag.id, archivedTag.id)
+                assertEquals("Reusable - income", archivedTag.name)
+                assertNull(archivedTag.categoryId)
+                assertTrue(archivedTag.archived)
+                assertEquals(
+                    setOf(TransactionDirection.EXPENSE, TransactionDirection.INCOME),
+                    persistedSnapshot.categories.map(FinanceCategory::direction).toSet(),
+                )
+            } finally {
+                database.close()
+                context.deleteDatabase(databaseName)
+            }
+        }
 
     @Test
     fun classificationNamesArchivesAndBudgetReferencesPersistAfterDatabaseReopen(): Unit =

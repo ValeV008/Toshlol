@@ -252,7 +252,7 @@ class MainActivity : ComponentActivity() {
                                             openingBalanceChanged = transactionsViewModel::updateOpeningBalanceAmount,
                                             openingDateChanged = transactionsViewModel::updateOpeningBalanceDate,
                                             newNameChanged = transactionsViewModel::updateNewAccountName,
-                                            newTypeChanged = transactionsViewModel::updateNewAccountType,
+                                            typeChanged = transactionsViewModel::updateAccountTypeDraft,
                                             newOpeningBalanceChanged = transactionsViewModel::updateNewAccountOpeningBalance,
                                             newOpeningDateChanged = transactionsViewModel::updateNewAccountOpeningDate,
                                             create = transactionsViewModel::createAccount,

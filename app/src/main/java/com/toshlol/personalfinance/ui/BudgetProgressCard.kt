@@ -3,6 +3,7 @@ package com.toshlol.personalfinance.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -11,23 +12,17 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.CategoryBudget
 import com.toshlol.personalfinance.data.FinanceCategory
 import com.toshlol.personalfinance.data.FinanceTag
 import com.toshlol.personalfinance.data.RecurringBudgetProgress
-import java.time.format.DateTimeFormatter
-
-internal data class BudgetScopeSummary(
-    val categories: String? = null,
-    val tags: String? = null,
-)
 
 internal data class BudgetProgressCardState(
     val title: String,
@@ -35,18 +30,12 @@ internal data class BudgetProgressCardState(
     val spentMinor: Long,
     val limitMinor: Long,
     val isOverBudget: Boolean,
-    val subtitle: String? = null,
     val titleTestTag: String? = null,
-    val scopeSummary: BudgetScopeSummary? = null,
-    val month: String? = null,
     val progressTestTag: String? = null,
     val cardTestTag: String? = null,
 )
 
-internal fun RecurringBudgetProgress.toBudgetProgressCardState(
-    categories: List<FinanceCategory>,
-    tags: List<FinanceTag>,
-): BudgetProgressCardState =
+internal fun RecurringBudgetProgress.toBudgetProgressCardState(): BudgetProgressCardState =
     BudgetProgressCardState(
         title = name,
         accountIds = accountIds,
@@ -56,12 +45,6 @@ internal fun RecurringBudgetProgress.toBudgetProgressCardState(
         titleTestTag = "budget-card-title-$id",
         cardTestTag = "budget-card-$id",
         progressTestTag = "budget-progress-$id",
-        month = month.format(DateTimeFormatter.ofPattern("MMMM yyyy")),
-        scopeSummary =
-            BudgetScopeSummary(
-                categories = formatBudgetCategoryNames(restrictions.categoryIds, categories),
-                tags = formatBudgetTagNames(restrictions.tagIds, tags),
-            ),
     )
 
 internal fun CategoryBudget.toBudgetProgressCardState(): BudgetProgressCardState =
@@ -71,16 +54,12 @@ internal fun CategoryBudget.toBudgetProgressCardState(): BudgetProgressCardState
         spentMinor = spentMinor,
         limitMinor = limitMinor,
         isOverBudget = isOverBudget,
-        month = month.format(DateTimeFormatter.ofPattern("MMMM yyyy")),
-        subtitle = "Legacy monthly Budget",
-        scopeSummary = BudgetScopeSummary(categories = categoryName + if (isCategoryArchived) " (Archived)" else ""),
     )
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
 internal fun BudgetProgressCard(
     state: BudgetProgressCardState,
-    accounts: List<Account>,
     currency: String,
     onEdit: (() -> Unit)? = null,
 ): Unit {
@@ -91,16 +70,12 @@ internal fun BudgetProgressCard(
             .then(onEdit?.let { edit -> Modifier.clickable(role = Role.Button, onClick = edit) } ?: Modifier)
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = cardModifier) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            val titleModifier: Modifier =
-                state.titleTestTag?.let { Modifier.testTag(it) } ?: Modifier
-            Text(state.title, style = MaterialTheme.typography.titleMedium, modifier = titleModifier.semantics { heading() })
-            state.month?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-            state.subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-            Text("Accounts: ${formatBudgetAccountNames(state.accountIds, accounts)}", style = MaterialTheme.typography.bodyMedium)
-            state.scopeSummary?.categories?.let { Text("Categories: $it", style = MaterialTheme.typography.bodyMedium) }
-            state.scopeSummary?.tags?.let { Text("Tags: $it", style = MaterialTheme.typography.bodyMedium) }
-            Text("Spent  $currency ${formatMoney(state.spentMinor, currency)}")
-            Text("Limit  $currency ${formatMoney(state.limitMinor, currency)}")
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                val titleModifier: Modifier =
+                    Modifier.weight(1f).then(state.titleTestTag?.let { Modifier.testTag(it) } ?: Modifier)
+                Text(state.title, style = MaterialTheme.typography.titleMedium, modifier = titleModifier.semantics { heading() })
+                Text(formatDisplayAmount(state.limitMinor, currency), style = MaterialTheme.typography.titleMedium)
+            }
             val progress: Float = (state.spentMinor.toDouble() / state.limitMinor.coerceAtLeast(1L)).coerceIn(0.0, 1.0).toFloat()
             LinearProgressIndicator(
                 progress = { progress },
@@ -110,25 +85,13 @@ internal fun BudgetProgressCard(
                         .then(state.progressTestTag?.let { Modifier.testTag(it) } ?: Modifier),
             )
             if (state.isOverBudget) {
-                Text("Over budget", color = MaterialTheme.colorScheme.error)
-                Text("Remaining  $currency ${formatMoney(state.limitMinor - state.spentMinor, currency)}")
-                Text("Overspent  $currency ${formatMoney(state.spentMinor - state.limitMinor, currency)}")
+                Text("Overspent  ${formatDisplayAmount(state.spentMinor - state.limitMinor, currency)}")
             } else {
-                Text("Remaining  $currency ${formatMoney(state.limitMinor - state.spentMinor, currency)}")
+                Text("Remaining  ${formatDisplayAmount(state.limitMinor - state.spentMinor, currency)}")
             }
         }
     }
 }
-
-private fun formatBudgetAccountNames(
-    accountIds: Set<String>,
-    accounts: List<Account>,
-): String =
-    accountIds
-        .sorted()
-        .mapNotNull { accountId -> accounts.firstOrNull { it.id == accountId } }
-        .joinToString(", ") { account -> account.name + if (account.isArchived) " (Archived)" else "" }
-        .ifEmpty { "No Accounts" }
 
 internal fun formatBudgetCategoryNames(
     categoryIds: Set<String>,

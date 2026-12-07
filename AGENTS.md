@@ -1,6 +1,6 @@
 ## Agent skills
 
-- For implementation work in this repository, use the repo-local [`implement` skill](.agents/skills/implement/SKILL.md) instead of any user-level or plugin version. It adds this repository's required-check failure handling to the implementation workflow.
+- Use the repo-local [`implement` skill](.agents/skills/implement/SKILL.md) for individual implementation tasks and [`implement-spec`](.agents/skills/implement-spec/SKILL.md) to coordinate implementation across a spec's tickets. These repository copies take precedence over user-level and plugin versions.
 
 ### Coding guidelines
 

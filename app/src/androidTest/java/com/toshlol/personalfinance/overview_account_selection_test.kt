@@ -5,6 +5,7 @@ package com.toshlol.personalfinance
 import android.app.Instrumentation
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.assertRangeInfoEquals
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -77,6 +79,27 @@ class OverviewAccountSelectionTest {
             FinanceTestFixtures(AppDatabase.getInstance(context)).transactions.delete(expenseId)
         }
         budgetScopeExpenseId = null
+    }
+
+    @Test
+    fun navigationDrawerActionsUseDarkText(): Unit {
+        ui.showOverview()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        assertNoYellowDrawerPixels("navigation-drawer-close")
+        assertNoYellowDrawerPixels("drawer-Expenses")
+        assertNoYellowDrawerPixels("drawer-Settings")
+    }
+
+    private fun assertNoYellowDrawerPixels(tag: String): Unit {
+        val pixels = composeRule.onNodeWithTag(tag).captureToImage().toPixelMap()
+        val hasYellowPixel: Boolean =
+            (0 until pixels.height).any { row ->
+                (0 until pixels.width).any { column ->
+                    val color = pixels[column, row]
+                    color.red > 0.8f && color.green > 0.65f && color.blue < 0.5f
+                }
+            }
+        assertTrue("Expected dark drawer text for $tag", !hasYellowPixel)
     }
 
     @Test

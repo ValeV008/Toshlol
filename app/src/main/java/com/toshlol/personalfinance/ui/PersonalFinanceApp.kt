@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -202,6 +203,7 @@ fun PersonalFinanceApp(
     var selectedLedgerCategoryKey: String? by rememberSaveable(transactionsState.selectedArea) { mutableStateOf(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
+    val navigationDrawerButtonColors = ButtonDefaults.textButtonColors(contentColor = Color.Black)
     val isOverviewFullyVisible: Boolean =
         uiState.isLoaded &&
             uiState.isSetupComplete &&
@@ -268,6 +270,7 @@ fun PersonalFinanceApp(
                             Text("Navigate", style = MaterialTheme.typography.titleLarge)
                             TextButton(
                                 onClick = { coroutineScope.launch { drawerState.close() } },
+                                colors = navigationDrawerButtonColors,
                                 modifier = Modifier.heightIn(min = 48.dp).testTag("navigation-drawer-close"),
                             ) { Text("Close") }
                         }
@@ -281,6 +284,7 @@ fun PersonalFinanceApp(
                                         else -> actions.navigation.selectArea(destination)
                                     }
                                 },
+                                colors = navigationDrawerButtonColors,
                                 modifier =
                                     Modifier.fillMaxWidth().testTag("drawer-$destination").semantics {
                                         stateDescription = if (selectedArea == destination) "Current section" else "Section"
@@ -293,6 +297,7 @@ fun PersonalFinanceApp(
                                 coroutineScope.launch { drawerState.close() }
                                 actions.navigation.selectArea("Settings")
                             },
+                            colors = navigationDrawerButtonColors,
                             modifier =
                                 Modifier.fillMaxWidth().testTag("drawer-Settings").semantics {
                                     stateDescription = if (selectedArea == "Settings") "Current section" else "Section"

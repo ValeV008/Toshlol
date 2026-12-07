@@ -31,6 +31,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.AccountType
 import com.toshlol.personalfinance.data.FinanceCategory
+import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.FinanceTag
 import com.toshlol.personalfinance.data.RecurringBudgetProgress
 import com.toshlol.personalfinance.data.RecurringBudgetRestrictions
@@ -44,11 +45,13 @@ import com.toshlol.personalfinance.ui.viewmodel.BudgetEditorScope
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertTrue
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import java.io.File
 import java.io.OutputStream
 import java.time.YearMonth
+import java.time.LocalDate
 
 @RunWith(AndroidJUnit4::class)
 class BudgetAccessibilityTest {
@@ -80,6 +83,36 @@ class BudgetAccessibilityTest {
         composeRule.onNodeWithText("No Budgets for this month.").performScrollTo().assertIsDisplayed()
         composeRule.waitForIdle()
         saveScreenEvidence("budget-empty-large-font.png", captureComposeRoot = true)
+    }
+
+    @Test
+    @Suppress("ktlint:standard:no-unit-return")
+    fun histogramBarHeightReflectsMonthlySpending(): Unit {
+        val month: YearMonth = YearMonth.of(2026, 12)
+        val initialState: TransactionsUiState = createLargeFontBudgetState()
+        val budget: RecurringBudgetProgress =
+            initialState.recurringBudgets.single().copy(
+                month = month,
+                accountIds = setOf("cash"),
+                totals = RecurringBudgetTotals(10_000L, 0L),
+                restrictions = RecurringBudgetRestrictions(),
+            )
+        val state: TransactionsUiState =
+            initialState.copy(
+                budgetMonth = month.toString(),
+                selectedMonth = month.toString(),
+                recurringBudgets = listOf(budget),
+                isBudgetEditorVisible = false,
+                transactions =
+                    listOf(
+                        createHistoryTransaction("low", "cash", 1_000L, LocalDate.of(2026, 1, 15)),
+                        createHistoryTransaction("high", "cash", 5_000L, LocalDate.of(2026, 2, 15)),
+                    ),
+            )
+        composeRule.setContent { LargeFontBudgetEditor(state) }
+        val lowerSpendHeight: Float = composeRule.onNodeWithTag("budget-history-spent-2026-01").performScrollTo().fetchSemanticsNode().boundsInRoot.height
+        val higherSpendHeight: Float = composeRule.onNodeWithTag("budget-history-spent-2026-02").performScrollTo().fetchSemanticsNode().boundsInRoot.height
+        assertTrue("Higher monthly spending should create a taller bar", higherSpendHeight > lowerSpendHeight)
     }
 
     @Test
@@ -377,6 +410,28 @@ class BudgetAccessibilityTest {
             .performClick()
         composeRule.onNodeWithText("Choose at least one Account.").assertDoesNotExist()
     }
+
+    private fun createHistoryTransaction(
+        id: String,
+        accountId: String,
+        amountMinor: Long,
+        date: LocalDate,
+    ): FinanceTransaction =
+        FinanceTransaction(
+            id = id,
+            accountId = accountId,
+            accountName = "Cash",
+            amountMinor = amountMinor,
+            direction = TransactionDirection.EXPENSE,
+            date = date.toEpochDay(),
+            categoryId = null,
+            categoryName = null,
+            tagIds = emptyList(),
+            tagNames = emptyList(),
+            note = null,
+            createdAt = 1L,
+            updatedAt = 1L,
+        )
 
     @Suppress("ktlint:standard:no-unit-return")
     private fun saveScreenEvidence(

@@ -120,7 +120,7 @@ private fun BudgetListScreen(
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
 private fun BudgetSpendHistory(state: TransactionsUiState, selectedMonth: YearMonth): Unit {
-    val months: List<YearMonth> = (0..11).map { selectedMonth.withMonth(1).minusMonths((11 - it).toLong()) }
+    val months: List<YearMonth> = (0..11).map { selectedMonth.minusMonths((11 - it).toLong()) }
     val budgets = state.recurringBudgets
     val monthly: List<BudgetHistoryMonth> = months.map { month ->
         BudgetHistoryMonth(
@@ -146,7 +146,14 @@ private fun BudgetSpendHistory(state: TransactionsUiState, selectedMonth: YearMo
                 val limitRatio: Float = (history.limitMinor.toDouble() / maxAmount).toFloat().coerceIn(0f, 1f)
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
                     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().heightIn(min = 128.dp)) {
-                        Box(Modifier.fillMaxWidth().fillMaxHeight(spendRatio.coerceAtLeast(0.025f)).align(Alignment.BottomCenter).background(if (history.month == selectedMonth) BudgetBlue else MaterialTheme.colorScheme.tertiary))
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .fillMaxHeight(spendRatio.coerceAtLeast(0.025f))
+                                .align(Alignment.BottomCenter)
+                                .background(if (history.month == selectedMonth) BudgetBlue else MaterialTheme.colorScheme.tertiary)
+                                .testTag("budget-history-spent-${history.month}"),
+                        )
                         Box(Modifier.fillMaxWidth().heightIn(min = 2.dp).fillMaxHeight(limitRatio.coerceIn(0.025f, 1f)).align(Alignment.BottomCenter)) {
                             Box(Modifier.fillMaxWidth().height(2.dp).align(Alignment.TopCenter).background(MaterialTheme.colorScheme.onSurfaceVariant))
                         }

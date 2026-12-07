@@ -140,7 +140,7 @@ private fun BudgetSpendHistory(state: TransactionsUiState, selectedMonth: YearMo
     Column(Modifier.fillMaxWidth().padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Budget spend history", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
         Text("Monthly spending across your budgets", style = MaterialTheme.typography.bodyMedium)
-        Row(Modifier.fillMaxWidth().heightIn(min = 176.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.fillMaxWidth().height(176.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
             monthly.forEach { history ->
                 val spendRatio: Float = (history.spentMinor.toDouble() / maxAmount).toFloat().coerceIn(0f, 1f)
                 val limitRatio: Float = (history.limitMinor.toDouble() / maxAmount).toFloat().coerceIn(0f, 1f)

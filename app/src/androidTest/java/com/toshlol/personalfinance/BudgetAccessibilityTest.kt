@@ -31,8 +31,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.toshlol.personalfinance.data.Account
 import com.toshlol.personalfinance.data.AccountType
 import com.toshlol.personalfinance.data.FinanceCategory
-import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.FinanceTag
+import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.RecurringBudgetProgress
 import com.toshlol.personalfinance.data.RecurringBudgetRestrictions
 import com.toshlol.personalfinance.data.RecurringBudgetTotals
@@ -43,15 +43,15 @@ import com.toshlol.personalfinance.ui.BudgetsScreen
 import com.toshlol.personalfinance.ui.theme.ToshlolTheme
 import com.toshlol.personalfinance.ui.viewmodel.BudgetEditorScope
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import org.junit.Assert.assertTrue
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import java.io.File
 import java.io.OutputStream
-import java.time.YearMonth
 import java.time.LocalDate
+import java.time.YearMonth
 
 @RunWith(AndroidJUnit4::class)
 class BudgetAccessibilityTest {
@@ -110,8 +110,18 @@ class BudgetAccessibilityTest {
                     ),
             )
         composeRule.setContent { LargeFontBudgetEditor(state) }
-        val lowerSpendHeight: Float = composeRule.onNodeWithTag("budget-history-spent-2026-01").performScrollTo().fetchSemanticsNode().boundsInRoot.height
-        val higherSpendHeight: Float = composeRule.onNodeWithTag("budget-history-spent-2026-02").performScrollTo().fetchSemanticsNode().boundsInRoot.height
+        val lowerSpendHeight: Float =
+            composeRule
+                .onNodeWithTag("budget-history-spent-2026-01")
+                .performScrollTo()
+                .fetchSemanticsNode()
+                .boundsInRoot.height
+        val higherSpendHeight: Float =
+            composeRule
+                .onNodeWithTag("budget-history-spent-2026-02")
+                .performScrollTo()
+                .fetchSemanticsNode()
+                .boundsInRoot.height
         assertTrue("Higher monthly spending should create a taller bar", higherSpendHeight > lowerSpendHeight)
     }
 

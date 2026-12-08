@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -47,10 +48,13 @@ import org.junit.Test
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
 class BackupImportUiTest {
     private companion object {
+        const val BACKUP_FIXTURE_NAME: String = "backup_for_tests.json"
         const val BACKUP_DOCUMENT_NAME_TIMESTAMP_MODULUS: Long = 100_000L
         const val DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS: Long = 10_000L
         const val DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS: Long = 30_000L
@@ -79,6 +83,45 @@ class BackupImportUiTest {
         assertRestoredAccountHistory()
         openSettings()
         confirmResetPreservingCancellation()
+    }
+
+    @Test
+    @Suppress("ktlint:standard:no-unit-return")
+    fun importedBackupForTestsRendersMonthlyBudgetHistory(): Unit {
+        createCashAccount()
+        openSettingsAndCapture()
+        val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        composeRule.onNodeWithText("Import Backup (Overwrite)").performScrollTo().performClick()
+        composeRule.onNodeWithText("Overwrite local data?").assertIsDisplayed()
+        composeRule.onNodeWithText("Choose Backup").performClick()
+        assertDocumentPickerOpen(device, "Overwrite import did not open the document picker")
+        val fixtureName: String = createBackupFixtureDocument()
+        selectBackupFromDownloads(device, fixtureName)
+        waitForBackupStatus("Successfully imported data")
+        composeRule.onAllNodesWithText("Data management result").assertCountEquals(0)
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithTag("open-navigation-drawer").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Budgets").performClick()
+        selectBudgetHistoryMonth(YearMonth.of(2026, 12))
+        composeRule.waitUntil(DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithTag("budget-history-spent-2026-01").fetchSemanticsNodes().isNotEmpty()
+        }
+        val januaryHeight: Float =
+            composeRule
+                .onNodeWithTag("budget-history-spent-2026-01")
+                .fetchSemanticsNode()
+                .boundsInRoot.height
+        val marchHeight: Float =
+            composeRule
+                .onNodeWithTag("budget-history-spent-2026-03")
+                .fetchSemanticsNode()
+                .boundsInRoot.height
+        assertTrue("Imported transactions should produce amount-scaled histogram bars", marchHeight > januaryHeight)
+        composeRule.onNodeWithTag("budget-history-spent-2026-12").performScrollTo()
+        saveTestScreenshot("backup-import-evidence", "imported-budget-history.png", composeRule.onNodeWithTag("budget-history-chart"))
     }
 
     @Suppress("ktlint:standard:no-unit-return")
@@ -140,11 +183,14 @@ class BackupImportUiTest {
         composeRule.onNodeWithText("Choose Backup").performClick()
         assertDocumentPickerOpen(device, "Confirmed Overwrite did not open the Android document picker")
         selectBackupFromDownloads(device)
-        waitForBackupStatus("Backup overwrite completed successfully.", substring = true)
+        waitForBackupStatus("Successfully imported data")
     }
 
     @Suppress("ktlint:standard:no-unit-return")
-    private fun selectBackupFromDownloads(device: UiDevice): Unit {
+    private fun selectBackupFromDownloads(
+        device: UiDevice,
+        documentName: String = backupDocumentName,
+    ): Unit {
         val rootsButton: UiObject2? = device.wait(Until.findObject(By.desc("Show roots")), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
         assertTrue("Android document picker did not show storage locations", rootsButton != null)
         rootsButton!!.click()
@@ -174,8 +220,8 @@ class BackupImportUiTest {
             "Android document picker closed while selecting Downloads",
             device.wait(Until.hasObject(By.pkg("com.android.documentsui")), DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS),
         )
-        val backupDocument: UiObject2? = device.wait(Until.findObject(By.text(backupDocumentName)), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
-        assertTrue("Replacement Backup was not visible in Android Documents", backupDocument != null)
+        val backupDocument: UiObject2? = device.wait(Until.findObject(By.text(documentName)), DOCUMENT_PICKER_WAIT_TIMEOUT_MILLIS)
+        assertTrue("Backup file $documentName was not visible in Android Documents", backupDocument != null)
         backupDocument!!.click()
     }
 
@@ -402,4 +448,48 @@ class BackupImportUiTest {
             requireNotNull(output).write(FinanceBackupCodec.encode(backup).toByteArray())
         }
     }
+
+    private fun createBackupFixtureDocument(): String {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val fixtureName: String = "backup-for-tests-${System.currentTimeMillis() % BACKUP_DOCUMENT_NAME_TIMESTAMP_MODULUS}.json"
+        val values: ContentValues =
+            ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, fixtureName)
+                put(MediaStore.MediaColumns.MIME_TYPE, "application/json")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, "Download")
+            }
+        val destination: Uri = requireNotNull(context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values))
+        val testAssets = InstrumentationRegistry.getInstrumentation().context.assets
+        check(BACKUP_FIXTURE_NAME in testAssets.list("").orEmpty()) {
+            "Required test fixture $BACKUP_FIXTURE_NAME is missing from the repository root."
+        }
+        testAssets.open(BACKUP_FIXTURE_NAME).use { input ->
+            context.contentResolver.openOutputStream(destination).use { output -> input.copyTo(requireNotNull(output)) }
+        }
+        return fixtureName
+    }
+
+    private fun selectBudgetHistoryMonth(targetMonth: YearMonth) {
+        val monthFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
+        var currentMonth: YearMonth = readSelectedBudgetMonth(monthFormatter)
+        while (currentMonth != targetMonth) {
+            val oldMonth: YearMonth = currentMonth
+            composeRule
+                .onNodeWithTag(if (currentMonth > targetMonth) "budget-previous-month" else "budget-next-month")
+                .performClick()
+            composeRule.waitUntil(DOCUMENT_PICKER_RESULT_WAIT_TIMEOUT_MILLIS) { readSelectedBudgetMonth(monthFormatter) != oldMonth }
+            currentMonth = readSelectedBudgetMonth(monthFormatter)
+        }
+    }
+
+    private fun readSelectedBudgetMonth(formatter: DateTimeFormatter): YearMonth =
+        YearMonth.parse(
+            composeRule
+                .onNodeWithTag("budget-selected-month")
+                .fetchSemanticsNode()
+                .config[SemanticsProperties.Text]
+                .single()
+                .text,
+            formatter,
+        )
 }

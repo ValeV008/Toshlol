@@ -29,13 +29,17 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -63,6 +67,7 @@ import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
 import kotlinx.coroutines.launch
 
 internal val NavigationBlue: Color = Color(0xFF2878B8)
+internal const val BACKUP_IMPORT_SUCCESS_MESSAGE: String = "Successfully imported data"
 
 data class LedgerNavigationActions(
     val selectArea: (String) -> Unit = {},
@@ -203,6 +208,12 @@ fun PersonalFinanceApp(
     var selectedLedgerCategoryKey: String? by rememberSaveable(transactionsState.selectedArea) { mutableStateOf(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
+    val backupSnackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(actions.backupStatus) {
+        if (actions.backupStatus == BACKUP_IMPORT_SUCCESS_MESSAGE) {
+            backupSnackbarHostState.showSnackbar(BACKUP_IMPORT_SUCCESS_MESSAGE)
+        }
+    }
     val navigationDrawerButtonColors = ButtonDefaults.textButtonColors(contentColor = Color.Black)
     val isOverviewFullyVisible: Boolean =
         uiState.isLoaded &&
@@ -569,6 +580,10 @@ fun PersonalFinanceApp(
                             transactionsState,
                             actions.transfers.form,
                         )
+                        SnackbarHost(
+                            hostState = backupSnackbarHostState,
+                            modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
+                        )
                     }
                 }
             }
@@ -774,7 +789,7 @@ private fun SettingsActionButton(
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
 internal fun BackupStatusNotice(message: String): Unit {
-    if (message.isBlank()) return
+    if (message.isBlank() || message == BACKUP_IMPORT_SUCCESS_MESSAGE) return
     Card(
         modifier =
             Modifier

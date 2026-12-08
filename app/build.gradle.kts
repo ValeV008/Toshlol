@@ -40,6 +40,21 @@ tasks.matching { it.name == "packageRelease" }.configureEach {
     dependsOn(validateReleaseSigning)
 }
 
+val backupTestFixture: File = rootProject.file("backup_for_tests.json")
+val generatedBackupTestAssets: File =
+    layout.buildDirectory
+        .dir("generated/androidTest/backup-fixture-assets")
+        .get()
+        .asFile
+val stageBackupTestFixture by tasks.registering(Copy::class) {
+    from(backupTestFixture)
+    into(generatedBackupTestAssets)
+    onlyIf { backupTestFixture.isFile }
+}
+tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach {
+    dependsOn(stageBackupTestFixture)
+}
+
 android {
     namespace = "com.toshlol.personalfinance"
     compileSdk = 37
@@ -95,6 +110,11 @@ android {
         .getByName("androidTest")
         .assets.directories
         .add("$projectDir/schemas")
+    sourceSets
+        .getByName("androidTest")
+        .assets
+        .directories
+        .add(generatedBackupTestAssets.path)
 }
 
 ksp {

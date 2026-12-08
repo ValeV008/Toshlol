@@ -6,11 +6,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
@@ -36,7 +36,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.toshlol.personalfinance.data.CategoryBudget
+import com.toshlol.personalfinance.data.FinanceTransaction
+import com.toshlol.personalfinance.data.RecurringBudgetProgress
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.ui.viewmodel.TransactionsUiState
 import java.time.YearMonth
@@ -119,33 +122,46 @@ private fun BudgetListScreen(
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
-private fun BudgetSpendHistory(state: TransactionsUiState, selectedMonth: YearMonth): Unit {
+private fun BudgetSpendHistory(
+    state: TransactionsUiState,
+    selectedMonth: YearMonth,
+): Unit {
     val months: List<YearMonth> = (0..11).map { selectedMonth.minusMonths((11 - it).toLong()) }
     val budgets = state.recurringBudgets
-    val monthly: List<BudgetHistoryMonth> = months.map { month ->
-        BudgetHistoryMonth(
-            month = month,
-            limitMinor = budgets.sumOf { it.totals.limitMinor },
-            spentMinor = budgets.sumOf { budget ->
-            state.transactions.filter { transaction ->
-                transaction.direction == TransactionDirection.EXPENSE &&
-                    YearMonth.from(java.time.LocalDate.ofEpochDay(transaction.date)) == month &&
-                    transaction.accountId in budget.accountIds &&
-                    (budget.restrictions.categoryIds.isEmpty() || transaction.categoryId in budget.restrictions.categoryIds) &&
-                    (budget.restrictions.tagIds.isEmpty() || transaction.tagIds.any(budget.restrictions.tagIds::contains))
-            }.sumOf { it.amountMinor }
-        })
-    }
+    val monthly: List<BudgetHistoryMonth> =
+        months.map { month ->
+            BudgetHistoryMonth(
+                month = month,
+                limitMinor = budgets.sumOf { it.totals.limitMinor },
+                spentMinor =
+                    budgets.sumOf { budget ->
+                        state.transactions
+                            .filter { transaction -> isTransactionCountedInBudgetHistory(transaction, budget, month) }
+                            .sumOf { it.amountMinor }
+                    },
+            )
+        }
     val maxAmount: Long = maxOf(monthly.maxOfOrNull { it.spentMinor } ?: 0L, budgets.sumOf { it.totals.limitMinor }, 1L)
     Column(Modifier.fillMaxWidth().padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Budget spend history", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
         Text("Monthly spending across your budgets", style = MaterialTheme.typography.bodyMedium)
-        Row(Modifier.fillMaxWidth().height(176.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(176.dp)
+                .testTag("budget-history-chart"),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
             monthly.forEach { history ->
                 val spendRatio: Float = (history.spentMinor.toDouble() / maxAmount).toFloat().coerceIn(0f, 1f)
                 val limitRatio: Float = (history.limitMinor.toDouble() / maxAmount).toFloat().coerceIn(0f, 1f)
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
-                    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().heightIn(min = 128.dp)) {
+                Column(
+                    Modifier.weight(1f).fillMaxHeight(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Bottom,
+                ) {
+                    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).heightIn(min = 128.dp)) {
                         Box(
                             Modifier
                                 .fillMaxWidth()
@@ -154,18 +170,53 @@ private fun BudgetSpendHistory(state: TransactionsUiState, selectedMonth: YearMo
                                 .background(if (history.month == selectedMonth) BudgetBlue else MaterialTheme.colorScheme.tertiary)
                                 .testTag("budget-history-spent-${history.month}"),
                         )
-                        Box(Modifier.fillMaxWidth().heightIn(min = 2.dp).fillMaxHeight(limitRatio.coerceIn(0.025f, 1f)).align(Alignment.BottomCenter)) {
-                            Box(Modifier.fillMaxWidth().height(2.dp).align(Alignment.TopCenter).background(MaterialTheme.colorScheme.onSurfaceVariant))
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(
+                                    min = 2.dp,
+                                ).fillMaxHeight(limitRatio.coerceIn(0.025f, 1f))
+                                .align(Alignment.BottomCenter),
+                        ) {
+                            Box(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .height(
+                                        2.dp,
+                                    ).align(Alignment.TopCenter)
+                                    .background(MaterialTheme.colorScheme.onSurfaceVariant),
+                            )
                         }
                     }
-                    Text(history.month.month.name.take(3), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    Text(
+                        history.month.month.name
+                            .take(3),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontSize = 9.sp,
+                        maxLines = 1,
+                    )
                 }
             }
         }
     }
 }
 
-private data class BudgetHistoryMonth(val month: YearMonth, val limitMinor: Long, val spentMinor: Long)
+private data class BudgetHistoryMonth(
+    val month: YearMonth,
+    val limitMinor: Long,
+    val spentMinor: Long,
+)
+
+private fun isTransactionCountedInBudgetHistory(
+    transaction: FinanceTransaction,
+    budget: RecurringBudgetProgress,
+    month: YearMonth,
+): Boolean =
+    transaction.direction == TransactionDirection.EXPENSE &&
+        YearMonth.from(java.time.LocalDate.ofEpochDay(transaction.date)) == month &&
+        transaction.accountId in budget.accountIds &&
+        (budget.restrictions.categoryIds.isEmpty() || transaction.categoryId in budget.restrictions.categoryIds) &&
+        (budget.restrictions.tagIds.isEmpty() || transaction.tagIds.any(budget.restrictions.tagIds::contains))
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")

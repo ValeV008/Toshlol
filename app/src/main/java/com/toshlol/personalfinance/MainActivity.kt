@@ -29,6 +29,7 @@ import com.toshlol.personalfinance.data.RoomLocalDataResetter
 import com.toshlol.personalfinance.ui.AccountEditorActions
 import com.toshlol.personalfinance.ui.AccountHistoryActions
 import com.toshlol.personalfinance.ui.AccountHistoryScreenActions
+import com.toshlol.personalfinance.ui.BACKUP_IMPORT_SUCCESS_MESSAGE
 import com.toshlol.personalfinance.ui.BudgetActions
 import com.toshlol.personalfinance.ui.BudgetScopeActions
 import com.toshlol.personalfinance.ui.CategoryActions
@@ -114,11 +115,7 @@ class MainActivity : ComponentActivity() {
                                         is BackupImportOutcome.Success -> {
                                             viewModel.refresh()
                                             transactionsViewModel.refresh()
-                                            val totals: String =
-                                                outcome.report.counts.entries.joinToString { (entity, count) ->
-                                                    "${entity.name.lowercase()}: ${count.inserted} added, ${count.updated} updated, ${count.unchanged} unchanged"
-                                                }
-                                            "Backup ${importMode.name.lowercase()} completed successfully. $totals"
+                                            BACKUP_IMPORT_SUCCESS_MESSAGE
                                         }
                                         is BackupImportOutcome.Failure -> "Backup import failed: ${outcome.failures.joinToString {
                                             it.message

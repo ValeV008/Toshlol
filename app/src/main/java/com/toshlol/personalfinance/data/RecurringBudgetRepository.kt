@@ -9,7 +9,6 @@ import androidx.room.Query
 import androidx.room.Upsert
 import androidx.room.withTransaction
 import java.io.IOException
-import java.time.LocalDate
 import java.time.YearMonth
 import java.util.UUID
 
@@ -262,28 +261,39 @@ class RoomRecurringBudgetRepository(
             database.transactionDao().loadAllTransactionTags().groupBy(TransactionTagCrossRef::transactionId).mapValues { entry ->
                 entry.value.map(TransactionTagCrossRef::tagId).toSet()
             }
-        val expenses: List<TransactionEntity> =
-            database.transactionDao().loadAll().filter { transaction ->
-                transaction.direction == TransactionDirection.EXPENSE.name &&
-                    YearMonth.from(LocalDate.ofEpochDay(transaction.date)) == month
+        val transactions: List<BudgetSpendingTransaction> =
+            database.transactionDao().loadAll().map { transaction ->
+                BudgetSpendingTransaction(
+                    accountId = transaction.accountId,
+                    amountMinor = transaction.amountMinor,
+                    isExpense = transaction.direction == TransactionDirection.EXPENSE.name,
+                    date = transaction.date,
+                    categoryId = transaction.categoryId,
+                    tagIds = tagIdsByTransaction[transaction.id].orEmpty(),
+                )
             }
+        val definitions: List<BudgetSpendingDefinition> =
+            budgets.map { budget ->
+                BudgetSpendingDefinition(
+                    id = budget.id,
+                    accountIds = accountIdsByBudget.getValue(budget.id),
+                    limitMinor = budget.limitMinor,
+                    categoryIds = categoryIdsByBudget.getValue(budget.id),
+                    tagIds = tagIdsByBudget.getValue(budget.id),
+                )
+            }
+        val spentByBudgetId: Map<String, Long> =
+            BudgetSpending.calculate(transactions, definitions, listOf(month)).single().spentByBudgetId
         return budgets.map { budget ->
             val accountIds: Set<String> = accountIdsByBudget.getValue(budget.id)
             val categoryIds: Set<String> = categoryIdsByBudget.getValue(budget.id)
             val tagIds: Set<String> = tagIdsByBudget.getValue(budget.id)
-            val spentMinor: Long =
-                expenses
-                    .filter { transaction ->
-                        transaction.accountId in accountIds &&
-                            (categoryIds.isEmpty() || transaction.categoryId in categoryIds) &&
-                            (tagIds.isEmpty() || tagIdsByTransaction[transaction.id].orEmpty().any(tagIds::contains))
-                    }.sumOf(TransactionEntity::amountMinor)
             RecurringBudgetProgress(
                 id = budget.id,
                 name = budget.name,
                 month = month,
                 accountIds = accountIds,
-                totals = RecurringBudgetTotals(budget.limitMinor, spentMinor),
+                totals = RecurringBudgetTotals(budget.limitMinor, spentByBudgetId.getValue(budget.id)),
                 createdAt = budget.createdAt,
                 updatedAt = budget.updatedAt,
                 restrictions = RecurringBudgetRestrictions(categoryIds, tagIds),

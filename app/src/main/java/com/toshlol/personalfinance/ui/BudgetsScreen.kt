@@ -37,6 +37,10 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.toshlol.personalfinance.data.BudgetSpending
+import com.toshlol.personalfinance.data.BudgetSpendingDefinition
+import com.toshlol.personalfinance.data.BudgetSpendingPeriod
+import com.toshlol.personalfinance.data.BudgetSpendingTransaction
 import com.toshlol.personalfinance.data.CategoryBudget
 import com.toshlol.personalfinance.data.FinanceTransaction
 import com.toshlol.personalfinance.data.RecurringBudgetProgress
@@ -127,21 +131,22 @@ private fun BudgetSpendHistory(
     selectedMonth: YearMonth,
 ): Unit {
     val months: List<YearMonth> = (0..11).map { selectedMonth.minusMonths((11 - it).toLong()) }
-    val budgets = state.recurringBudgets
-    val monthly: List<BudgetHistoryMonth> =
-        months.map { month ->
-            BudgetHistoryMonth(
-                month = month,
-                limitMinor = budgets.sumOf { it.totals.limitMinor },
-                spentMinor =
-                    budgets.sumOf { budget ->
-                        state.transactions
-                            .filter { transaction -> isTransactionCountedInBudgetHistory(transaction, budget, month) }
-                            .sumOf { it.amountMinor }
-                    },
+    val budgets: List<RecurringBudgetProgress> = state.recurringBudgets
+    val definitions: List<BudgetSpendingDefinition> =
+        budgets.map { budget ->
+            BudgetSpendingDefinition(
+                id = budget.id,
+                accountIds = budget.accountIds,
+                limitMinor = budget.totals.limitMinor,
+                categoryIds = budget.restrictions.categoryIds,
+                tagIds = budget.restrictions.tagIds,
             )
         }
-    val maxAmount: Long = maxOf(monthly.maxOfOrNull { it.spentMinor } ?: 0L, budgets.sumOf { it.totals.limitMinor }, 1L)
+    val transactions: List<BudgetSpendingTransaction> =
+        state.transactions.map(FinanceTransaction::toBudgetSpendingTransaction)
+    val monthly: List<BudgetSpendingPeriod> = BudgetSpending.calculate(transactions, definitions, months)
+    val maxAmount: Long =
+        maxOf(monthly.maxOfOrNull { period -> maxOf(period.spentMinor, period.limitMinor) } ?: 0L, 1L)
     Column(Modifier.fillMaxWidth().padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Budget spend history", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
         Text("Monthly spending across your budgets", style = MaterialTheme.typography.bodyMedium)
@@ -201,22 +206,15 @@ private fun BudgetSpendHistory(
     }
 }
 
-private data class BudgetHistoryMonth(
-    val month: YearMonth,
-    val limitMinor: Long,
-    val spentMinor: Long,
-)
-
-private fun isTransactionCountedInBudgetHistory(
-    transaction: FinanceTransaction,
-    budget: RecurringBudgetProgress,
-    month: YearMonth,
-): Boolean =
-    transaction.direction == TransactionDirection.EXPENSE &&
-        YearMonth.from(java.time.LocalDate.ofEpochDay(transaction.date)) == month &&
-        transaction.accountId in budget.accountIds &&
-        (budget.restrictions.categoryIds.isEmpty() || transaction.categoryId in budget.restrictions.categoryIds) &&
-        (budget.restrictions.tagIds.isEmpty() || transaction.tagIds.any(budget.restrictions.tagIds::contains))
+private fun FinanceTransaction.toBudgetSpendingTransaction(): BudgetSpendingTransaction =
+    BudgetSpendingTransaction(
+        accountId = accountId,
+        amountMinor = amountMinor,
+        isExpense = direction == TransactionDirection.EXPENSE,
+        date = date,
+        categoryId = categoryId,
+        tagIds = tagIds.toSet(),
+    )
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")

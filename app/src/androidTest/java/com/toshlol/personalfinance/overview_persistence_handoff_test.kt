@@ -64,7 +64,9 @@ class OverviewPersistenceHandoffTest {
             )
             val expectedAccountIds: Set<String> = if (isSelected) setOf(cash.id) else emptySet()
             AppPreferences(context).saveOverviewAccountIds(expectedAccountIds)
+            AppPreferences(context).saveAccountDisplayOrder(listOf(savings.id, cash.id))
             assertEquals(expectedAccountIds, AppPreferences(context).loadOverviewAccountIds())
+            assertEquals(listOf(savings.id, cash.id), AppPreferences(context).loadAccountDisplayOrder())
         }
     }
 }

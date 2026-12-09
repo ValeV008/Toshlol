@@ -54,6 +54,9 @@ val stageBackupTestFixture by tasks.registering(Copy::class) {
 tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach {
     dependsOn(stageBackupTestFixture)
 }
+tasks.matching { it.name in setOf("generateDebugAndroidTestLintModel", "lintAnalyzeDebugAndroidTest") }.configureEach {
+    dependsOn(stageBackupTestFixture)
+}
 
 android {
     namespace = "com.toshlol.personalfinance"

@@ -5,8 +5,11 @@ package com.toshlol.personalfinance
 import android.app.Instrumentation
 import android.content.Context
 import android.graphics.Bitmap
+import android.net.Uri
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -39,8 +42,17 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import com.toshlol.personalfinance.data.Account
+import com.toshlol.personalfinance.data.AccountType
 import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.AppPreferences
+import com.toshlol.personalfinance.data.BackupDocumentWriter
+import com.toshlol.personalfinance.data.BackupImportMode
+import com.toshlol.personalfinance.data.BackupImportOutcome
+import com.toshlol.personalfinance.data.FinanceBackup
+import com.toshlol.personalfinance.data.FinanceBackupCodec
+import com.toshlol.personalfinance.data.RoomAccountRepository
+import com.toshlol.personalfinance.data.RoomBackupExporter
+import com.toshlol.personalfinance.data.RoomBackupImporter
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
 import kotlinx.coroutines.runBlocking
@@ -59,6 +71,13 @@ import java.time.format.DateTimeFormatter
 
 @RunWith(AndroidJUnit4::class)
 class OverviewAccountSelectionTest {
+    private companion object {
+        const val ACCOUNT_REORDER_DRAG_STEP_PX: Float = 60f
+        const val ACCOUNT_REORDER_DRAG_STEP_COUNT: Int = 24
+        const val ACCOUNT_REORDER_RETURN_DRAG_STEP_COUNT: Int = 48
+        const val ACCOUNT_REORDER_DRAG_DURATION_MS: Long = 900L
+    }
+
     private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity> = createAndroidComposeRule()
     private val ui: FinanceUiDriver = FinanceUiDriver(composeRule)
     private var budgetScopeExpenseId: String? = null
@@ -131,7 +150,7 @@ class OverviewAccountSelectionTest {
         composeRule.waitUntil(15_000L) {
             composeRule.onAllNodesWithTag("previous-month").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("previous-month").performClick()
+        composeRule.onNodeWithTag("previous-month").performScrollTo().performClick()
         val selectedMonth: YearMonth = YearMonth.now().minusMonths(1)
         ui.showText(
             selectedMonth.format(
@@ -160,11 +179,14 @@ class OverviewAccountSelectionTest {
         val context: Context = ApplicationProvider.getApplicationContext()
         val initialPreferences: AppPreferences = AppPreferences(context)
         val accountId: String = accountId(context, "Cash")
+        val expectedAccountOrder: List<String> = listOf("account-one", "account-two")
         runBlocking {
             initialPreferences.saveOverviewAccountIds(setOf(accountId))
             assertEquals(setOf(accountId), AppPreferences(context).loadOverviewAccountIds())
             initialPreferences.saveOverviewAccountIds(emptySet())
             assertEquals(emptySet<String>(), AppPreferences(context).loadOverviewAccountIds())
+            initialPreferences.saveAccountDisplayOrder(expectedAccountOrder)
+            assertEquals(expectedAccountOrder, AppPreferences(context).loadAccountDisplayOrder())
         }
     }
 
@@ -186,6 +208,277 @@ class OverviewAccountSelectionTest {
         runBlocking {
             assertEquals(emptySet<String>(), AppPreferences(context).loadOverviewAccountIds())
         }
+    }
+
+    @Test
+    fun reorderAccountsByLongPressAndDrag(): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        prepareAccountsForReordering(context)
+        ui.showOverview()
+        openAccountDrawer()
+        val accountIds: AccountDrawerReorderIds = AccountDrawerReorderIds(accountId(context, "Cash"), accountId(context, "Savings"))
+        verifyDragFeedbackAndCancellation(accountIds)
+        dragAccountToLastPosition(accountIds.cashAccountId)
+        verifyLastPositionAndEdgeScroll(accountIds.cashAccountId)
+        dragAccountToFirstPosition(accountIds)
+        verifyFirstPositionAndSwitch(accountIds)
+        verifyReorderedAccountOrderAcrossAreas(accountIds)
+    }
+
+    private data class AccountDrawerReorderIds(
+        val cashAccountId: String,
+        val savingsAccountId: String,
+    )
+
+    private fun prepareAccountsForReordering(context: Context): Unit {
+        runBlocking {
+            val database: AppDatabase = AppDatabase.getInstance(context)
+            val accounts: RoomAccountRepository = RoomAccountRepository(database)
+            listOf("Checking", "Brokerage", "Credit", "Investments", "Emergency", "Travel").forEach { accountName: String ->
+                accounts.createAccount(accountName, AccountType.BANK, 0L, LocalDate.now().toEpochDay())
+            }
+            AppPreferences(context).saveOverviewAccountIds(setOf(accountId(context, "Cash")))
+            AppPreferences(context).clearAccountDisplayOrder()
+        }
+    }
+
+    private fun verifyDragFeedbackAndCancellation(accountIds: AccountDrawerReorderIds): Unit {
+        val cashAccountName: SemanticsNodeInteraction = accountNameNode(accountIds.cashAccountId)
+        cashAccountName.performScrollTo().assertIsDisplayed()
+        val cashAccountRow: SemanticsNodeInteraction = composeRule.onNodeWithTag("account-drawer-row-${accountIds.cashAccountId}")
+        val initialCashRowHeight: Float = cashAccountRow.fetchSemanticsNode().boundsInRoot.height
+        cashAccountName.performTouchInput {
+            down(center)
+            advanceEventTime(viewConfiguration.longPressTimeoutMillis)
+            moveBy(Offset(1f, 1f))
+        }
+        composeRule.onNodeWithText("Drop here").assertIsDisplayed()
+        assertTrue(
+            "Dragging should visibly separate the picked-up Account",
+            cashAccountRow.fetchSemanticsNode().boundsInRoot.height > initialCashRowHeight,
+        )
+        composeRule.activityRule.scenario.onActivity { activity: MainActivity -> activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.onRoot().performTouchInput { cancel() }
+        openAccountDrawer()
+        waitForAccountSelection("Cash")
+        assertAccountBefore(accountIds.cashAccountId, accountIds.savingsAccountId, "Canceling a drag should restore the saved order")
+        cashAccountName.performTouchInput {
+            down(center)
+            up()
+        }
+        assertAccountBefore(accountIds.cashAccountId, accountIds.savingsAccountId, "Tapping an Account name should not reorder it")
+    }
+
+    private fun dragAccountToLastPosition(draggedAccountId: String): Unit {
+        val initialCloseTop: Float =
+            composeRule
+                .onNodeWithTag("account-drawer-close")
+                .fetchSemanticsNode()
+                .boundsInRoot.top
+        accountNameNode(draggedAccountId).assertWidthIsAtLeast(48.dp).performTouchInput {
+            down(center)
+            advanceEventTime(viewConfiguration.longPressTimeoutMillis)
+            repeat(ACCOUNT_REORDER_DRAG_STEP_COUNT) { moveBy(Offset(0f, ACCOUNT_REORDER_DRAG_STEP_PX), delayMillis = 50L) }
+            advanceEventTime(ACCOUNT_REORDER_DRAG_DURATION_MS)
+            up()
+        }
+        composeRule.waitUntil(5_000L) {
+            accountTop(accountIdByName("Brokerage")) < accountTop(draggedAccountId)
+        }
+        val finalCloseTop: Float =
+            composeRule
+                .onNodeWithTag("account-drawer-close")
+                .fetchSemanticsNode()
+                .boundsInRoot.top
+        assertTrue("Edge auto-scroll should move the drawer header", finalCloseTop < initialCloseTop)
+    }
+
+    private fun verifyLastPositionAndEdgeScroll(draggedAccountId: String): Unit {
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        openAccountDrawer()
+        waitForAccountSelection("Brokerage")
+        listOf("Savings", "Checking", "Brokerage", "Credit", "Investments", "Emergency", "Travel").forEach { name: String ->
+            assertTrue("$name should remain above the dropped Account", accountTop(accountIdByName(name)) < accountTop(draggedAccountId))
+        }
+    }
+
+    private fun dragAccountToFirstPosition(accountIds: AccountDrawerReorderIds): Unit {
+        accountNameNode(accountIds.cashAccountId).performScrollTo().performTouchInput {
+            down(center.copy(x = center.x * 1.9f))
+            advanceEventTime(viewConfiguration.longPressTimeoutMillis)
+            repeat(ACCOUNT_REORDER_RETURN_DRAG_STEP_COUNT) { moveBy(Offset(0f, -ACCOUNT_REORDER_DRAG_STEP_PX), delayMillis = 50L) }
+            advanceEventTime(ACCOUNT_REORDER_DRAG_DURATION_MS)
+            up()
+        }
+        composeRule.waitUntil(5_000L) { accountTop(accountIds.cashAccountId) < accountTop(accountIds.savingsAccountId) }
+    }
+
+    private fun verifyFirstPositionAndSwitch(accountIds: AccountDrawerReorderIds): Unit {
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        openAccountDrawer()
+        waitForAccountSelection("Cash")
+        accountNameNode(accountIds.cashAccountId).performScrollTo()
+        assertAccountBefore(accountIds.cashAccountId, accountIds.savingsAccountId, "The last Account should persist at the first position")
+        composeRule.onNodeWithContentDescription("Cash Account selection").performClick().assertIsOff()
+        assertAccountBefore(accountIds.cashAccountId, accountIds.savingsAccountId, "Changing the switch should not change drawer order")
+        composeRule.onNodeWithContentDescription("Cash Account selection").performClick().assertIsOn()
+    }
+
+    private fun verifyReorderedAccountOrderAcrossAreas(accountIds: AccountDrawerReorderIds): Unit {
+        listOf("Expenses", "Incomes", "Budgets").forEach { area: String ->
+            composeRule.onNodeWithTag("account-drawer-close").performClick()
+            composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+            composeRule.onNodeWithTag("drawer-$area").performClick()
+            val destinationTag: String = if (area == "Budgets") "current-area" else "ledger-tab-by-date"
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag(destinationTag).fetchSemanticsNodes().isNotEmpty() &&
+                    composeRule.onAllNodesWithContentDescription("Open account selection").fetchSemanticsNodes().isNotEmpty()
+            }
+            if (area == "Budgets") composeRule.onNodeWithTag(destinationTag).assertTextEquals(area)
+            composeRule.onNodeWithContentDescription("Open account selection").performClick()
+            composeRule.waitUntil(10_000L) {
+                composeRule.onAllNodesWithTag("account-drawer-close").fetchSemanticsNodes().isNotEmpty()
+            }
+            accountNameNode(accountIds.cashAccountId).performScrollTo().assertIsDisplayed()
+            assertAccountBefore(accountIds.cashAccountId, accountIds.savingsAccountId, "Cash should remain before Savings on $area")
+        }
+    }
+
+    private fun openAccountDrawer(): Unit {
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+    }
+
+    private fun accountIdByName(accountName: String): String {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        return accountId(context, accountName)
+    }
+
+    private fun waitForAccountSelection(accountName: String): Unit {
+        composeRule.waitUntil(5_000L) {
+            composeRule.onAllNodesWithContentDescription("$accountName Account selection").fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun accountNameNode(accountId: String): SemanticsNodeInteraction = composeRule.onNodeWithTag("account-drawer-name-$accountId")
+
+    private fun accountTop(accountId: String): Float = accountNameNode(accountId).fetchSemanticsNode().boundsInRoot.top
+
+    private fun assertAccountBefore(
+        firstAccountId: String,
+        secondAccountId: String,
+        message: String,
+    ): Unit = assertTrue(message, accountTop(firstAccountId) < accountTop(secondAccountId))
+
+    @Test
+    fun newlyCreatedAccountsAreAppendedAfterExistingCustomOrder(): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val database: AppDatabase = AppDatabase.getInstance(context)
+        val accounts: RoomAccountRepository = RoomAccountRepository(database)
+        val initialAccounts: List<Account> = runBlocking { accounts.loadSetup().accounts }
+        val cashAccount: Account = initialAccounts.single { account: Account -> account.name == "Cash" }
+        val savingsAccount: Account = initialAccounts.single { account: Account -> account.name == "Savings" }
+        runBlocking { AppPreferences(context).saveAccountDisplayOrder(emptyList()) }
+        ui.showOverview()
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        runBlocking { AppPreferences(context).saveAccountDisplayOrder(listOf(savingsAccount.id, cashAccount.id)) }
+        val travelAccount: Account = runBlocking { accounts.createAccount("Travel", AccountType.BANK, 0L, LocalDate.now().toEpochDay()) }
+        composeRule.activityRule.scenario.recreate()
+        ui.showOverview()
+        composeRule.onNodeWithTag("open-account-drawer").performClick()
+        val expectedAccountIds: List<String> = listOf(savingsAccount.id, cashAccount.id, travelAccount.id)
+        val actualAccountTops: List<Float> =
+            expectedAccountIds.map { accountId: String ->
+                composeRule
+                    .onNodeWithTag("account-drawer-name-$accountId")
+                    .fetchSemanticsNode()
+                    .boundsInRoot.top
+            }
+        assertTrue("New Accounts should be added after the saved order", actualAccountTops == actualAccountTops.sorted())
+    }
+
+    @Test
+    fun archivedAccountsStayHiddenAndReturnToTheirSavedPosition(): Unit {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val database: AppDatabase = AppDatabase.getInstance(context)
+        val accounts: RoomAccountRepository = RoomAccountRepository(database)
+        val accountIds: ArchivedAccountOrderIds = prepareArchivedAccountOrder(context, accounts)
+        verifySingleAccountDrawer()
+        archiveLastActiveAccountAndVerifyEmptyDrawer(accounts, accountIds.cashAccountId)
+        restoreArchivedAccounts(database)
+        verifyRestoredAccountOrder(accountIds)
+    }
+
+    private data class ArchivedAccountOrderIds(
+        val cashAccountId: String,
+        val savingsAccountId: String,
+        val travelAccountId: String,
+    )
+
+    private fun prepareArchivedAccountOrder(
+        context: Context,
+        accounts: RoomAccountRepository,
+    ): ArchivedAccountOrderIds {
+        val initialAccounts: List<Account> = runBlocking { accounts.loadSetup().accounts }
+        val cashAccount: Account = initialAccounts.single { account: Account -> account.name == "Cash" }
+        val savingsAccount: Account = initialAccounts.single { account: Account -> account.name == "Savings" }
+        val travelAccount: Account =
+            runBlocking {
+                val createdAccount: Account = accounts.createAccount("Travel", AccountType.BANK, 0L, LocalDate.now().toEpochDay())
+                AppPreferences(context).saveAccountDisplayOrder(listOf(savingsAccount.id, createdAccount.id, cashAccount.id))
+                accounts.archiveAccount(savingsAccount.id)
+                accounts.archiveAccount(createdAccount.id)
+                createdAccount
+            }
+        return ArchivedAccountOrderIds(cashAccount.id, savingsAccount.id, travelAccount.id)
+    }
+
+    private fun verifySingleAccountDrawer(): Unit {
+        composeRule.activityRule.scenario.recreate()
+        ui.showOverview()
+        openAccountDrawer()
+        composeRule.onNodeWithContentDescription("Cash Account selection").assertIsDisplayed()
+        composeRule.onAllNodesWithContentDescription("Savings Account selection").assertCountEquals(0)
+        composeRule.onAllNodesWithContentDescription("Travel Account selection").assertCountEquals(0)
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+    }
+
+    private fun archiveLastActiveAccountAndVerifyEmptyDrawer(
+        accounts: RoomAccountRepository,
+        cashAccountId: String,
+    ): Unit {
+        runBlocking { accounts.archiveAccount(cashAccountId) }
+        composeRule.activityRule.scenario.recreate()
+        ui.showOverview()
+        openAccountDrawer()
+        composeRule.onNodeWithText("No active Accounts").assertIsDisplayed()
+        composeRule.onAllNodesWithContentDescription("Cash Account selection").assertCountEquals(0)
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+    }
+
+    private fun restoreArchivedAccounts(database: AppDatabase): Unit {
+        runBlocking {
+            var backupContents: String = ""
+            val documentWriter: BackupDocumentWriter = BackupDocumentWriter { _, contents -> backupContents = contents }
+            RoomBackupExporter(database, documentWriter).exportTo(Uri.parse("content://account-reorder-test/backup.json"))
+            val backup: FinanceBackup = FinanceBackupCodec.decode(backupContents)
+            val restoredBackup: FinanceBackup = backup.copy(accounts = backup.accounts.map { account -> account.copy(archived = false) })
+            val importOutcome: BackupImportOutcome =
+                RoomBackupImporter(database).import(
+                    FinanceBackupCodec.encode(restoredBackup).toByteArray(),
+                    BackupImportMode.OVERWRITE,
+                )
+            assertTrue("The backup fixture should restore archived accounts", importOutcome is BackupImportOutcome.Success)
+        }
+        composeRule.activityRule.scenario.recreate()
+        ui.showOverview()
+        openAccountDrawer()
+    }
+
+    private fun verifyRestoredAccountOrder(accountIds: ArchivedAccountOrderIds): Unit {
+        val orderedAccountIds: List<String> = listOf(accountIds.savingsAccountId, accountIds.travelAccountId, accountIds.cashAccountId)
+        val orderedAccountTop: List<Float> = orderedAccountIds.map { accountId: String -> accountTop(accountId) }
+        assertTrue("Restored Accounts should return in their saved order", orderedAccountTop == orderedAccountTop.sorted())
     }
 
     @Test

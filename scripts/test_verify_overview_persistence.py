@@ -92,7 +92,9 @@ class OverviewPersistenceAssertionsTest(unittest.TestCase):
 
     def test_checks_both_drawer_switches(self):
         root = ET.fromstring('<hierarchy><node content-desc="Cash Account selection" checked="true" />'
-                             '<node content-desc="Savings Account selection" checked="false" /></hierarchy>')
+                             '<node content-desc="Savings Account selection" checked="false" />'
+                             '<node text="Savings" bounds="[0,10][100,50]" />'
+                             '<node text="Cash" bounds="[0,60][100,100]" /></hierarchy>')
         assert_drawer(root, True)
         with self.assertRaises(AssertionError):
             assert_drawer(root, False)
@@ -102,6 +104,14 @@ class OverviewPersistenceAssertionsTest(unittest.TestCase):
         root[0].set("checked", "false")
         root[1].set("checked", "false")
         assert_drawer(root, False)
+
+    def test_requires_reordered_accounts_to_remain_after_process_restart(self):
+        root = ET.fromstring('<hierarchy><node content-desc="Cash Account selection" checked="true" />'
+                             '<node content-desc="Savings Account selection" checked="false" />'
+                             '<node text="Cash" bounds="[0,10][100,50]" />'
+                             '<node text="Savings" bounds="[0,60][100,100]" /></hierarchy>')
+        with self.assertRaisesRegex(AssertionError, "reordered Savings above Cash"):
+            assert_drawer(root, True)
 
     def test_requires_exactly_one_successful_seed_test(self):
         assert_instrumentation_passed("INSTRUMENTATION_CODE: -1\n\nOK (1 test)\n")
@@ -120,7 +130,9 @@ class OverviewPersistenceLaunchTest(unittest.TestCase):
         self.runner.shell = Mock(side_effect=self.run_shell)
         activity = ET.fromstring('<hierarchy><node text="Income &#183; 2.00 €" /></hierarchy>')
         drawer = ET.fromstring('<hierarchy><node content-desc="Cash Account selection" checked="true" />'
-                               '<node content-desc="Savings Account selection" checked="false" /></hierarchy>')
+                               '<node content-desc="Savings Account selection" checked="false" />'
+                               '<node text="Savings" bounds="[0,10][100,50]" />'
+                               '<node text="Cash" bounds="[0,60][100,100]" /></hierarchy>')
         self.runner.read_hierarchy = Mock(side_effect=[overview(), activity, drawer])
         self.runner.capture_screenshot = Mock()
 

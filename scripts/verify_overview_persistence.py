@@ -78,6 +78,16 @@ def assert_drawer(root, selected):
         switches = [node for node in root.iter("node") if node.get("content-desc") == f"{account} Account selection"]
         if len(switches) != 1 or switches[0].get("checked") != str(checked).lower():
             raise AssertionError(f"Expected {account} switch checked={checked}")
+    account_bounds = {}
+    for node in root.iter("node"):
+        account_name = node.get("text")
+        if account_name in ("Cash", "Savings") and node.get("bounds"):
+            account_bounds[account_name] = node.get("bounds")
+    if set(account_bounds) != {"Cash", "Savings"}:
+        raise AssertionError(f"Expected Cash and Savings names in account drawer; observed {get_texts(root)}")
+    top_positions = {name: int(re.search(r"\[\d+,(\d+)\]", bounds).group(1)) for name, bounds in account_bounds.items()}
+    if top_positions["Savings"] >= top_positions["Cash"]:
+        raise AssertionError(f"Expected reordered Savings above Cash after process restart; observed {top_positions}")
 
 
 def assert_instrumentation_passed(output):

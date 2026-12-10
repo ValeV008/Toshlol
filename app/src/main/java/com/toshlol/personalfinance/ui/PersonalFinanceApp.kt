@@ -78,6 +78,7 @@ data class LedgerNavigationActions(
     val overviewAccountToggled: (String) -> Unit = {},
     val accountDrawerChanged: (Boolean) -> Unit = {},
     val overviewAllAccountsToggled: () -> Unit = {},
+    val accountOrderChanged: (List<String>) -> Unit = {},
 )
 
 data class SetupActions(
@@ -168,6 +169,7 @@ data class BudgetActions(
     val overviewAccountToggled: (String) -> Unit = {},
     val overviewAllAccountsToggled: () -> Unit = {},
     val openNavigationDrawer: () -> Unit = {},
+    val accountOrderChanged: (List<String>) -> Unit = {},
 )
 
 data class AccountHistoryActions(
@@ -464,6 +466,7 @@ fun PersonalFinanceApp(
                                     actions.navigation.overviewAccountToggled,
                                     actions.navigation.accountDrawerChanged,
                                     actions.navigation.overviewAllAccountsToggled,
+                                    accountOrderChanged = actions.navigation.accountOrderChanged,
                                 ),
                                 isLedgerCategoryView,
                                 selectedLedgerCategoryKey,
@@ -492,6 +495,7 @@ fun PersonalFinanceApp(
                                     actions.navigation.overviewAccountToggled,
                                     actions.navigation.accountDrawerChanged,
                                     actions.navigation.overviewAllAccountsToggled,
+                                    accountOrderChanged = actions.navigation.accountOrderChanged,
                                 ),
                                 isLedgerCategoryView,
                                 selectedLedgerCategoryKey,
@@ -535,6 +539,7 @@ fun PersonalFinanceApp(
                                         accountDrawerChanged = actions.navigation.accountDrawerChanged,
                                         openNavigationDrawer = { coroutineScope.launch { drawerState.open() } },
                                         overviewAllAccountsToggled = actions.navigation.overviewAllAccountsToggled,
+                                        accountOrderChanged = actions.navigation.accountOrderChanged,
                                     ),
                             )
                         else ->

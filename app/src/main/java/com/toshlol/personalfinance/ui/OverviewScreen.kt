@@ -69,6 +69,7 @@ data class OverviewScreenActions(
     val accountDrawerChanged: (Boolean) -> Unit,
     val openNavigationDrawer: () -> Unit = {},
     val overviewAllAccountsToggled: () -> Unit = {},
+    val accountOrderChanged: (List<String>) -> Unit = {},
 )
 
 private data class OverviewScreenContentState(
@@ -162,6 +163,7 @@ private fun OverviewScreenScaffold(
                 monthChanged = actions.monthChanged,
                 accountToggled = actions.overviewAccountToggled,
                 allAccountsToggled = actions.overviewAllAccountsToggled,
+                accountOrderChanged = actions.accountOrderChanged,
             ),
         )
     }

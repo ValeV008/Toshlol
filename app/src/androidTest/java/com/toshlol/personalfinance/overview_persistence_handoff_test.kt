@@ -10,7 +10,10 @@ import com.toshlol.personalfinance.data.AppDatabase
 import com.toshlol.personalfinance.data.AppPreferences
 import com.toshlol.personalfinance.data.TransactionDirection
 import com.toshlol.personalfinance.data.TransactionDraft
+import com.toshlol.personalfinance.ui.viewmodel.TransactionsViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -64,9 +67,35 @@ class OverviewPersistenceHandoffTest {
             )
             val expectedAccountIds: Set<String> = if (isSelected) setOf(cash.id) else emptySet()
             AppPreferences(context).saveOverviewAccountIds(expectedAccountIds)
-            AppPreferences(context).saveAccountDisplayOrder(listOf(savings.id, cash.id))
+            saveAccountOrderThroughViewModel(context, listOf(savings.id, cash.id))
             assertEquals(expectedAccountIds, AppPreferences(context).loadOverviewAccountIds())
             assertEquals(listOf(savings.id, cash.id), AppPreferences(context).loadAccountDisplayOrder())
+        }
+    }
+
+    private suspend fun saveAccountOrderThroughViewModel(
+        context: Context,
+        accountIds: List<String>,
+    ): Unit {
+        val application: PersonalFinanceApplication = context.applicationContext as PersonalFinanceApplication
+        val viewModel: TransactionsViewModel =
+            TransactionsViewModel(
+                application.transactionRepository,
+                application.firstRunSetup,
+                application.accountManagement,
+                application.categoryTagRepository,
+                application.budgetRepository,
+                application.recurringBudgetRepository,
+                application.transferManagement,
+                application.appPreferences,
+            )
+        viewModel.refresh()
+        withTimeout(15_000L) {
+            while (!viewModel.uiState.value.isLoaded) delay(50L)
+        }
+        viewModel.updateAccountDisplayOrder(accountIds)
+        withTimeout(15_000L) {
+            while (application.appPreferences.loadAccountDisplayOrder() != accountIds) delay(50L)
         }
     }
 }

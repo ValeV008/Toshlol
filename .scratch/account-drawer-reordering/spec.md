@@ -1,6 +1,6 @@
 ﻿# Account drawer reordering
 
-Status: implementation in progress; full connected-suite check is blocked by failures in unrelated existing flows.
+Status: implementation complete; the required full connected-suite check remains blocked by six unrelated failures reproduced on base commit `395f711`.
 
 ## User goal
 
@@ -43,5 +43,5 @@ The previous account-reordering implementation was removed by resetting the bran
 - Passed: account reordering, cancellation, edge auto-scroll, persistence, switch independence, cross-screen order, new-account append, archived-account hiding/restoration, and one-account/empty-list coverage in `OverviewAccountSelectionTest` on both API 29 emulators.
 - Passed: archived-account restoration focused test after setting the account active through `RoomBackupImporter` with `OVERWRITE` mode.
 - Passed: 16 Python host-runner tests; `:app:testDebugUnitTest`, `:app:lintDebug`, `:app:ktlintCheck`, `:app:assembleDebug`, and `:app:assembleDebugAndroidTest`; host-driven process-stop/relaunch persistence checks.
-- Blocked: unfiltered `:app:connectedDebugAndroidTest --console=plain` completed 163 tests on each emulator but failed in unrelated backup import, integrated navigation, ledger, and transaction-flow tests. Compact emulator: 8 failures (155/163 passed); compact_2: 1 failure (162/163 passed). The account reordering test class passed on both.
-- Preserved full-suite reports and outputs under `build/verification-evidence/20261209-203705/`.
+- Blocked: final unfiltered `:app:connectedDebugAndroidTest --console=plain` completed all 163 tests on each emulator. `emulator-5554` had six failures (the integrated navigation test, both `MonthlyLedgerTest` failures, and three `TransactionFlowTest` failures); `emulator-5556` had zero failures. All six failures were reproduced on base commit `395f711`. The account reordering tests passed on both, and `OverviewAccessibilityTest#largeFontDrawerSelectionPreservesActivityOrder` passed on both after its direct-state fixture was updated with account IDs.
+- Final full-suite reports and logs are preserved under `build/verification-evidence/account-reordering-final-20261210/`. The earlier run under `build/verification-evidence/20261209-203705/` predates the final ViewModel-backed persistence verification and is superseded by this run.

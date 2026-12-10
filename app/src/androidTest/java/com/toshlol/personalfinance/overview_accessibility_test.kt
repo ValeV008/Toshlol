@@ -198,6 +198,7 @@ class OverviewAccessibilityTest {
             isLoaded = true,
             selectedMonth = month.toString(),
             accounts = accounts,
+            accountDisplayOrder = accounts.map(Account::id),
             budgets = listOf(CategoryBudget("food-budget", "food", "Food", false, month, 25_000L, 7_000L)),
             transactions =
                 listOf(

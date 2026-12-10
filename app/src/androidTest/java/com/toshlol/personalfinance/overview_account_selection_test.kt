@@ -245,18 +245,24 @@ class OverviewAccountSelectionTest {
     private fun verifyDragFeedbackAndCancellation(accountIds: AccountDrawerReorderIds): Unit {
         val cashAccountName: SemanticsNodeInteraction = accountNameNode(accountIds.cashAccountId)
         cashAccountName.performScrollTo().assertIsDisplayed()
+        val distanceToSavings: Float =
+            accountTop(accountIds.savingsAccountId) - accountTop(accountIds.cashAccountId) + ACCOUNT_REORDER_DRAG_STEP_PX
         val cashAccountRow: SemanticsNodeInteraction = composeRule.onNodeWithTag("account-drawer-row-${accountIds.cashAccountId}")
         val initialCashRowHeight: Float = cashAccountRow.fetchSemanticsNode().boundsInRoot.height
         cashAccountName.performTouchInput {
             down(center)
             advanceEventTime(viewConfiguration.longPressTimeoutMillis)
             moveBy(Offset(1f, 1f))
+            moveBy(Offset(0f, distanceToSavings), delayMillis = 100L)
         }
         composeRule.onNodeWithText("Drop here").assertIsDisplayed()
         assertTrue(
             "Dragging should visibly separate the picked-up Account",
             cashAccountRow.fetchSemanticsNode().boundsInRoot.height > initialCashRowHeight,
         )
+        composeRule.waitUntil(5_000L) {
+            accountTop(accountIds.savingsAccountId) < accountTop(accountIds.cashAccountId)
+        }
         composeRule.activityRule.scenario.onActivity { activity: MainActivity -> activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.onRoot().performTouchInput { cancel() }
         openAccountDrawer()

@@ -128,6 +128,7 @@ data class TransactionsUiState(
     val budgetScope: BudgetEditorScope = BudgetEditorScope(),
     val selectedMonth: String = YearMonth.now().toString(),
     val selectedOverviewAccountIds: Set<String> = emptySet(),
+    val accountDisplayOrder: List<String> = emptyList(),
     val isAccountDrawerOpen: Boolean = false,
     val selectedAccountId: String? = null,
     val selectedCategoryId: String? = null,
@@ -190,6 +191,9 @@ class TransactionsViewModel(
                 val selectedMonth: YearMonth = runCatching { YearMonth.parse(uiState.value.selectedMonth) }.getOrDefault(YearMonth.now())
                 val recurringBudgets: List<RecurringBudgetProgress> = recurringBudgetRepository.load(selectedMonth)
                 val savedSelectedAccountIds: Set<String> = preferences.loadOverviewAccountIds()
+                val savedAccountDisplayOrder: List<String> = preferences.loadAccountDisplayOrder()
+                val accountDisplayOrder: List<String> = appendMissingAccountIds(savedAccountDisplayOrder, accounts)
+                if (accountDisplayOrder != savedAccountDisplayOrder) preferences.saveAccountDisplayOrder(accountDisplayOrder)
                 val activeAccountIds: Set<String> = accounts.filterNot(Account::isArchived).map(Account::id).toSet()
                 val selectedAccountIds: Set<String> = savedSelectedAccountIds.intersect(activeAccountIds)
                 if (selectedAccountIds != savedSelectedAccountIds) preferences.saveOverviewAccountIds(selectedAccountIds)
@@ -214,6 +218,7 @@ class TransactionsViewModel(
                         accounts = accounts,
                         transfers = transfers,
                         selectedOverviewAccountIds = selectedAccountIds,
+                        accountDisplayOrder = accountDisplayOrder,
                         transactionAccountId =
                             lastTransactionAccountId?.takeIf { id -> accounts.any { it.id == id && !it.isArchived } }
                                 ?: accounts.firstOrNull { !it.isArchived }?.id,
@@ -304,6 +309,14 @@ class TransactionsViewModel(
             }
         mutableUiState.value = state.copy(selectedOverviewAccountIds = selectedAccountIds)
         viewModelScope.launch { preferences.saveOverviewAccountIds(selectedAccountIds) }
+    }
+
+    fun updateAccountDisplayOrder(accountIds: List<String>): Unit {
+        val state: TransactionsUiState = uiState.value
+        val updatedOrder: List<String> = appendMissingAccountIds(accountIds, state.accounts)
+        if (updatedOrder == state.accountDisplayOrder) return
+        mutableUiState.value = state.copy(accountDisplayOrder = updatedOrder)
+        viewModelScope.launch { preferences.saveAccountDisplayOrder(updatedOrder) }
     }
 
     fun setAccountDrawerOpen(isOpen: Boolean) {
@@ -831,9 +844,13 @@ class TransactionsViewModel(
                     accountManagement.createAccount(
                         NewAccountDraft(state.newAccountName, state.accountTypeDraft, amountMinor, date.toEpochDay()),
                     )
+                val accounts: List<Account> = accountManagement.loadAccounts()
+                val accountDisplayOrder: List<String> = appendMissingAccountIds(uiState.value.accountDisplayOrder, accounts)
+                if (accountDisplayOrder != uiState.value.accountDisplayOrder) preferences.saveAccountDisplayOrder(accountDisplayOrder)
                 mutableUiState.value =
                     uiState.value.copy(
-                        accounts = accountManagement.loadAccounts(),
+                        accounts = accounts,
+                        accountDisplayOrder = accountDisplayOrder,
                         editingAccountId = account.id,
                         accountNameDraft = account.name,
                         openingBalanceAmount = formatAmount(account.openingBalanceMinor, state.currency),
@@ -1408,6 +1425,14 @@ class TransactionsViewModel(
         runCatching {
             Currency.getInstance(currency).defaultFractionDigits.coerceAtLeast(0)
         }.getOrDefault(2)
+
+    private fun appendMissingAccountIds(
+        savedOrder: List<String>,
+        accounts: List<Account>,
+    ): List<String> {
+        val allAccountIds: List<String> = accounts.map(Account::id)
+        return (savedOrder.filter { it in allAccountIds }.distinct() + allAccountIds.filterNot { it in savedOrder }).distinct()
+    }
 
     private fun java.math.BigDecimal.longValueExactOrNull(): Long? = runCatching { longValueExact() }.getOrNull()
 }

@@ -62,6 +62,7 @@ data class MonthlyLedgerActions(
     val overviewAccountToggled: (String) -> Unit,
     val accountDrawerChanged: (Boolean) -> Unit,
     val overviewAllAccountsToggled: () -> Unit = {},
+    val accountOrderChanged: (List<String>) -> Unit = {},
 )
 
 private data class LedgerDayActivity(
@@ -176,6 +177,7 @@ fun MonthlyLedgerScreen(
                     monthChanged = actions.monthChanged,
                     accountToggled = actions.overviewAccountToggled,
                     allAccountsToggled = actions.overviewAllAccountsToggled,
+                    accountOrderChanged = actions.accountOrderChanged,
                 ),
             )
         }

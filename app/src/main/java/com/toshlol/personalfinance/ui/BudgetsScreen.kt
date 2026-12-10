@@ -79,6 +79,7 @@ fun BudgetsScreen(
                     monthChanged = actions.monthChanged,
                     accountToggled = actions.overviewAccountToggled,
                     allAccountsToggled = actions.overviewAllAccountsToggled,
+                    accountOrderChanged = actions.accountOrderChanged,
                 ),
             )
         }

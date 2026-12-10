@@ -1,7 +1,6 @@
 package com.toshlol.personalfinance.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
@@ -52,8 +50,6 @@ private val OverviewYellow: Color = Color(0xFFFFD23F)
 private val PageGray: Color = Color(0xFFF1F2F4)
 private val IncomeGreen: Color = Color(0xFF24834A)
 private val ExpenseRed: Color = Color(0xFFBE3B3B)
-private val EDGE_GESTURE_WIDTH = 32.dp
-private val EDGE_GESTURE_DISTANCE = 48.dp
 private const val LARGE_FONT_SCALE: Float = 1.2f
 
 data class OverviewScreenActions(
@@ -105,39 +101,19 @@ fun OverviewScreen(
         )
     Box(
         modifier =
-            Modifier.fillMaxSize().background(PageGray).testTag("overview-root").detectAccountDrawerGestures(
-                state.isAccountDrawerOpen,
-                actions.accountDrawerChanged,
-            ),
+            Modifier
+                .fillMaxSize()
+                .background(PageGray)
+                .testTag("overview-root")
+                .detectDrawerEdgeGestures(
+                    state.isAccountDrawerOpen,
+                    actions.accountDrawerChanged,
+                    onOpenNavigationDrawer = actions.openNavigationDrawer,
+                ),
     ) {
         OverviewScreenScaffold(state, contentState, actions)
     }
 }
-
-private fun Modifier.detectAccountDrawerGestures(
-    isDrawerOpen: Boolean,
-    onDrawerChanged: (Boolean) -> Unit,
-): Modifier =
-    pointerInput(isDrawerOpen) {
-        var dragStartX: Float = 0f
-        var dragAmount: Float = 0f
-        detectHorizontalDragGestures(
-            onDragStart = { offset ->
-                dragStartX = offset.x
-                dragAmount = 0f
-            },
-            onHorizontalDrag = { change, amount ->
-                dragAmount += amount
-                change.consume()
-            },
-            onDragEnd = {
-                if (dragStartX > size.width - EDGE_GESTURE_WIDTH.toPx() && dragAmount < -EDGE_GESTURE_DISTANCE.toPx()) {
-                    onDrawerChanged(true)
-                }
-                if (isDrawerOpen && dragAmount > EDGE_GESTURE_DISTANCE.toPx()) onDrawerChanged(false)
-            },
-        )
-    }
 
 @Composable
 @Suppress("ktlint:standard:no-unit-return")
@@ -155,18 +131,17 @@ private fun OverviewScreenScaffold(
         )
         if (!contentState.useStackedActions) ReferenceQuickActions(actions.create, actions.createTransfer, false)
     }
-    if (state.isAccountDrawerOpen) {
-        ReferenceAccountDrawer(
-            state,
-            ReferenceAccountDrawerActions(
-                close = { actions.accountDrawerChanged(false) },
-                monthChanged = actions.monthChanged,
-                accountToggled = actions.overviewAccountToggled,
-                allAccountsToggled = actions.overviewAllAccountsToggled,
-                accountOrderChanged = actions.accountOrderChanged,
-            ),
-        )
-    }
+    ReferenceAccountDrawer(
+        state,
+        ReferenceAccountDrawerActions(
+            close = { actions.accountDrawerChanged(false) },
+            monthChanged = actions.monthChanged,
+            accountToggled = actions.overviewAccountToggled,
+            allAccountsToggled = actions.overviewAllAccountsToggled,
+            accountOrderChanged = actions.accountOrderChanged,
+        ),
+        isVisible = state.isAccountDrawerOpen,
+    )
 }
 
 @Composable

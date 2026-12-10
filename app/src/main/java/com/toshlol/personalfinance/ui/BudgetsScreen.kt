@@ -60,7 +60,13 @@ fun BudgetsScreen(
 ): Unit {
     val selectedMonth: YearMonth? = runCatching { YearMonth.parse(state.budgetMonth) }.getOrNull()
     val legacyBudgets: List<CategoryBudget> = state.budgets.filter { it.month.toString() == state.budgetMonth }
-    Box(Modifier.fillMaxSize().referenceAccountDrawerGesture(state.isAccountDrawerOpen, actions.accountDrawerChanged)) {
+    Box(
+        Modifier.fillMaxSize().detectDrawerEdgeGestures(
+            state.isAccountDrawerOpen,
+            actions.accountDrawerChanged,
+            onOpenNavigationDrawer = actions.openNavigationDrawer,
+        ),
+    ) {
         Column(Modifier.fillMaxSize()) {
             BudgetHeader(state, actions)
             Box(Modifier.weight(1f)) {
@@ -71,18 +77,17 @@ fun BudgetsScreen(
                 }
             }
         }
-        if (state.isAccountDrawerOpen) {
-            ReferenceAccountDrawer(
-                state,
-                ReferenceAccountDrawerActions(
-                    close = { actions.accountDrawerChanged(false) },
-                    monthChanged = actions.monthChanged,
-                    accountToggled = actions.overviewAccountToggled,
-                    allAccountsToggled = actions.overviewAllAccountsToggled,
-                    accountOrderChanged = actions.accountOrderChanged,
-                ),
-            )
-        }
+        ReferenceAccountDrawer(
+            state,
+            ReferenceAccountDrawerActions(
+                close = { actions.accountDrawerChanged(false) },
+                monthChanged = actions.monthChanged,
+                accountToggled = actions.overviewAccountToggled,
+                allAccountsToggled = actions.overviewAllAccountsToggled,
+                accountOrderChanged = actions.accountOrderChanged,
+            ),
+            isVisible = state.isAccountDrawerOpen,
+        )
     }
 }
 

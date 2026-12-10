@@ -2243,6 +2243,9 @@ class TransactionFlowTest {
         composeRule.onNodeWithTag("budget-category-${categoryId("Dining")}").assertIsSelected()
         composeRule.onNodeWithTag("budget-tag-${tagId("Weekend")}").assertIsSelected()
         ui.clickText("Save changes")
+        composeRule.waitUntil(15_000L) {
+            composeRule.onAllNodesWithTag("budget-add").fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     @Test

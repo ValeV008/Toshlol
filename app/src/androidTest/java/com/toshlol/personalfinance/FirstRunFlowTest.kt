@@ -76,6 +76,25 @@ class FirstRunFlowTest {
         composeRule.onNodeWithText("Set up your first account").assertIsDisplayed()
     }
 
+    @Test
+    fun openNavigationDrawerByPullingFromLeftScreenEdge(): Unit {
+        createFirstBankAccount()
+        openNavigationDrawerFromLeftEdge()
+        composeRule.onNodeWithTag("navigation-drawer-close").assertIsDisplayed()
+        composeRule.onNodeWithTag("navigation-drawer-close").performClick()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Expenses").performClick()
+        composeRule.onNodeWithTag("ledger-tab-by-date").assertIsDisplayed()
+        openNavigationDrawerFromLeftEdge()
+        composeRule.onNodeWithTag("navigation-drawer-close").assertIsDisplayed()
+        composeRule.onNodeWithTag("navigation-drawer-close").performClick()
+        composeRule.onNodeWithTag("open-navigation-drawer").performClick()
+        composeRule.onNodeWithTag("drawer-Budgets").performClick()
+        composeRule.onNodeWithTag("budgets-screen").assertIsDisplayed()
+        openNavigationDrawerFromLeftEdge()
+        composeRule.onNodeWithTag("navigation-drawer-close").assertIsDisplayed()
+    }
+
     private fun createFirstBankAccount(): Unit {
         waitForText("Set up your first account")
         composeRule.onNodeWithContentDescription("Currency").performClick()
@@ -271,6 +290,16 @@ class FirstRunFlowTest {
         }
     }
 
+    private fun openNavigationDrawerFromLeftEdge(): Unit {
+        composeRule.onRoot().performTouchInput {
+            swipe(
+                start = center.copy(x = NAVIGATION_DRAWER_SWIPE_EDGE_INSET),
+                end = center.copy(x = center.x * NAVIGATION_DRAWER_SWIPE_END_X_SCALE),
+                durationMillis = DRAWER_SWIPE_DURATION_MILLIS,
+            )
+        }
+    }
+
     private fun closeOverviewDrawer(): Unit {
         composeRule.onNodeWithTag("account-drawer-close").performClick()
         composeRule.waitUntil(WAIT_FOR_DRAWER_TIMEOUT_MILLIS) {
@@ -302,6 +331,8 @@ class FirstRunFlowTest {
         const val DRAWER_SWIPE_START_X_SCALE: Float = 2f
         const val DRAWER_SWIPE_END_X_SCALE: Float = 0.8f
         const val DRAWER_SWIPE_EDGE_OFFSET: Float = 1f
+        const val NAVIGATION_DRAWER_SWIPE_EDGE_INSET: Float = 1f
+        const val NAVIGATION_DRAWER_SWIPE_END_X_SCALE: Float = 1.6f
         const val SCREENSHOT_SETTLE_DELAY_MILLIS: Long = 300L
         const val SCREENSHOT_QUALITY: Int = 100
     }

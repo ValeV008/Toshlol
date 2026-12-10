@@ -1,13 +1,17 @@
 ﻿package com.toshlol.personalfinance.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +31,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -160,15 +165,20 @@ private class AccountDrawerAutoScroller(
 fun ReferenceAccountDrawer(
     state: TransactionsUiState,
     actions: ReferenceAccountDrawerActions,
+    isVisible: Boolean,
 ): Unit {
-    BackHandler { actions.close() }
+    BackHandler(enabled = isVisible) { actions.close() }
     val activeAccounts: List<Account> = state.accounts.filterNot(Account::isArchived)
     val coroutineScope: CoroutineScope = rememberCoroutineScope()
     val scrollState: ScrollState = rememberScrollState()
     val accountOrder: SnapshotStateList<String> =
-        remember(state.accountDisplayOrder) {
+        remember {
             mutableStateListOf<String>().also { order: SnapshotStateList<String> -> order.addAll(state.accountDisplayOrder) }
         }
+    LaunchedEffect(isVisible, state.accountDisplayOrder) {
+        accountOrder.clear()
+        accountOrder.addAll(state.accountDisplayOrder)
+    }
     val accountRowBounds: SnapshotStateMap<String, Rect> = remember { mutableStateMapOf<String, Rect>() }
     val accountNameBounds: SnapshotStateMap<String, Rect> = remember { mutableStateMapOf<String, Rect>() }
     val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
@@ -216,7 +226,7 @@ fun ReferenceAccountDrawer(
                     onDraggedAccountChanged = { draggedAccountId = it },
                 ),
         )
-    AccountDrawerContent(state, actions, activeAccounts, orderedAccounts, scrollState, reorderActions)
+    AccountDrawerContent(state, actions, activeAccounts, orderedAccounts, scrollState, reorderActions, isVisible)
 }
 
 @Composable
@@ -228,29 +238,42 @@ private fun AccountDrawerContent(
     orderedAccounts: List<Account>,
     scrollState: ScrollState,
     reorderActions: AccountDrawerReorderActions,
+    isVisible: Boolean,
 ): Unit {
     val areAllAccountsSelected: Boolean = activeAccounts.isNotEmpty() && activeAccounts.all { it.id in state.selectedOverviewAccountIds }
     val selectedMonth: YearMonth = parseSelectedMonth(state.selectedMonth)
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f)), contentAlignment = Alignment.CenterEnd) {
-        Column(
-            Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(0.86f)
-                .shadow(12.dp)
-                .background(Color.White)
-                .onGloballyPositioned { coordinates: LayoutCoordinates ->
-                    reorderActions.geometry.onDrawerViewportBoundsChanged(coordinates.boundsInRoot())
-                }.verticalScroll(scrollState)
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(ACCOUNT_ROW_SPACING),
+    Box(Modifier.fillMaxSize()) {
+        AnimatedVisibility(visible = isVisible, enter = fadeIn(), exit = fadeOut()) {
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f)))
+        }
+        AnimatedVisibility(
+            visible = isVisible,
+            modifier = Modifier.fillMaxSize(),
+            enter = slideInHorizontally(initialOffsetX = { fullWidth: Int -> fullWidth }),
+            exit = slideOutHorizontally(targetOffsetX = { fullWidth: Int -> fullWidth }),
         ) {
-            AccountDrawerHeader(actions)
-            AccountDrawerMonthNavigation(actions, selectedMonth)
-            AccountDrawerAllAccountsSwitch(areAllAccountsSelected, actions)
-            if (activeAccounts.isEmpty()) {
-                Text("No active Accounts", style = MaterialTheme.typography.bodyMedium)
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
+                Column(
+                    Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(0.86f)
+                        .shadow(12.dp)
+                        .background(Color.White)
+                        .onGloballyPositioned { coordinates: LayoutCoordinates ->
+                            reorderActions.geometry.onDrawerViewportBoundsChanged(coordinates.boundsInRoot())
+                        }.verticalScroll(scrollState)
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(ACCOUNT_ROW_SPACING),
+                ) {
+                    AccountDrawerHeader(actions)
+                    AccountDrawerMonthNavigation(actions, selectedMonth)
+                    AccountDrawerAllAccountsSwitch(areAllAccountsSelected, actions)
+                    if (activeAccounts.isEmpty()) {
+                        Text("No active Accounts", style = MaterialTheme.typography.bodyMedium)
+                    }
+                    AccountDrawerRows(orderedAccounts, state, actions, reorderActions)
+                }
             }
-            AccountDrawerRows(orderedAccounts, state, actions, reorderActions)
         }
     }
 }
@@ -512,29 +535,4 @@ private fun resolveAutoScrollDirection(
         pointerY < viewportBounds.top + edgeScrollThreshold -> AutoScrollDirection.UP
         pointerY > viewportBounds.bottom - edgeScrollThreshold -> AutoScrollDirection.DOWN
         else -> AutoScrollDirection.NONE
-    }
-
-fun Modifier.referenceAccountDrawerGesture(
-    isDrawerOpen: Boolean,
-    onDrawerChanged: (Boolean) -> Unit,
-): Modifier =
-    pointerInput(isDrawerOpen) {
-        var dragStartX: Float = 0f
-        var dragAmount: Float = 0f
-        val edgeWidth: Float = 32.dp.toPx()
-        val openDistance: Float = 48.dp.toPx()
-        detectHorizontalDragGestures(
-            onDragStart = { offset ->
-                dragStartX = offset.x
-                dragAmount = 0f
-            },
-            onHorizontalDrag = { change, amount ->
-                dragAmount += amount
-                change.consume()
-            },
-            onDragEnd = {
-                if (dragStartX > size.width - edgeWidth && dragAmount < -openDistance) onDrawerChanged(true)
-                if (isDrawerOpen && dragAmount > openDistance) onDrawerChanged(false)
-            },
-        )
     }

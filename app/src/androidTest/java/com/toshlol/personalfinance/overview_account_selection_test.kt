@@ -76,6 +76,7 @@ class OverviewAccountSelectionTest {
         const val ACCOUNT_REORDER_DRAG_STEP_COUNT: Int = 24
         const val ACCOUNT_REORDER_RETURN_DRAG_STEP_COUNT: Int = 48
         const val ACCOUNT_REORDER_DRAG_DURATION_MS: Long = 900L
+        const val ACCOUNT_DRAWER_SETTLED_TOLERANCE_PX: Float = 80f
     }
 
     private val composeRule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity> = createAndroidComposeRule()
@@ -352,6 +353,23 @@ class OverviewAccountSelectionTest {
 
     private fun openAccountDrawer(): Unit {
         composeRule.onNodeWithTag("open-account-drawer").performClick()
+        composeRule.waitUntil(5_000L) {
+            val closeButton: SemanticsNodeInteraction =
+                composeRule
+                    .onNodeWithTag("account-drawer-close")
+            val closeButtonRight: Float =
+                closeButton
+                    .fetchSemanticsNode()
+                    .boundsInRoot
+                    .right
+            val rootRight: Float =
+                composeRule
+                    .onRoot()
+                    .fetchSemanticsNode()
+                    .boundsInRoot
+                    .right
+            closeButtonRight <= rootRight + ACCOUNT_DRAWER_SETTLED_TOLERANCE_PX
+        }
     }
 
     private fun accountIdByName(accountName: String): String {

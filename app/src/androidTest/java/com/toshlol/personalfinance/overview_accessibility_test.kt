@@ -76,6 +76,41 @@ class OverviewAccessibilityTest {
         assertActivityOrder()
     }
 
+    @Test
+    fun verifyAccountDrawerSlidesInAndOut(): Unit {
+        composeRule.mainClock.autoAdvance = false
+        renderLargeFontOverview()
+        advanceDrawerAnimationToEnd()
+        composeRule.onNodeWithTag("account-drawer-close").assertDoesNotExist()
+        openAccountDrawer()
+        composeRule.mainClock.advanceTimeBy(DRAWER_ANIMATION_SAMPLE_MILLIS)
+        val openingLeft: Float =
+            composeRule
+                .onNodeWithTag("account-drawer-close")
+                .fetchSemanticsNode()
+                .boundsInRoot
+                .left
+        advanceDrawerAnimationToEnd()
+        val openLeft: Float =
+            composeRule
+                .onNodeWithTag("account-drawer-close")
+                .fetchSemanticsNode()
+                .boundsInRoot
+                .left
+        assertTrue("Account drawer slides in from the right", openingLeft > openLeft)
+        composeRule.onNodeWithTag("account-drawer-close").performClick()
+        composeRule.mainClock.advanceTimeBy(DRAWER_ANIMATION_SAMPLE_MILLIS)
+        val closingLeft: Float =
+            composeRule
+                .onNodeWithTag("account-drawer-close")
+                .fetchSemanticsNode()
+                .boundsInRoot
+                .left
+        advanceDrawerAnimationToEnd()
+        assertTrue("Account drawer slides out to the right", closingLeft > openLeft)
+        composeRule.onNodeWithTag("account-drawer-close").assertDoesNotExist()
+    }
+
     private fun renderLargeFontOverview(): Unit {
         composeRule.setContent { LargeFontOverviewFixture() }
     }
@@ -111,6 +146,11 @@ class OverviewAccessibilityTest {
         composeRule.onNodeWithTag("overview-root").assertIsDisplayed().performTouchInput {
             swipe(start = center.copy(x = center.x * 2f - 1f), end = center.copy(x = center.x * 0.8f), durationMillis = 450)
         }
+    }
+
+    private fun advanceDrawerAnimationToEnd(): Unit {
+        composeRule.mainClock.advanceTimeBy(DRAWER_ANIMATION_COMPLETE_MILLIS)
+        composeRule.waitForIdle()
     }
 
     private fun selectDrawerAccount(): Unit {
@@ -231,6 +271,11 @@ class OverviewAccessibilityTest {
 
     private val monthDate: String = LocalDate.now().withDayOfMonth(20).toString()
     private val olderDate: String = LocalDate.now().withDayOfMonth(19).toString()
+
+    private companion object {
+        const val DRAWER_ANIMATION_SAMPLE_MILLIS: Long = 60L
+        const val DRAWER_ANIMATION_COMPLETE_MILLIS: Long = 1_000L
+    }
 
     private fun createTransaction(
         id: String,

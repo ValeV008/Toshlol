@@ -63,6 +63,7 @@ data class MonthlyLedgerActions(
     val accountDrawerChanged: (Boolean) -> Unit,
     val overviewAllAccountsToggled: () -> Unit = {},
     val accountOrderChanged: (List<String>) -> Unit = {},
+    val openNavigationDrawer: () -> Unit = {},
 )
 
 private data class LedgerDayActivity(
@@ -137,7 +138,11 @@ fun MonthlyLedgerScreen(
         Modifier
             .fillMaxSize()
             .background(LedgerPage)
-            .referenceAccountDrawerGesture(state.isAccountDrawerOpen, actions.accountDrawerChanged),
+            .detectDrawerEdgeGestures(
+                state.isAccountDrawerOpen,
+                actions.accountDrawerChanged,
+                onOpenNavigationDrawer = actions.openNavigationDrawer,
+            ),
     ) {
         Column(Modifier.fillMaxSize()) {
             LedgerHeader(month, accent, selectedAccountNames, totalMinor, state, actions)
@@ -169,18 +174,17 @@ fun MonthlyLedgerScreen(
             }
             ReferenceQuickActions(actions.create, actions.createTransfer, LocalDensity.current.fontScale >= 1.2f)
         }
-        if (state.isAccountDrawerOpen) {
-            ReferenceAccountDrawer(
-                state,
-                ReferenceAccountDrawerActions(
-                    close = { actions.accountDrawerChanged(false) },
-                    monthChanged = actions.monthChanged,
-                    accountToggled = actions.overviewAccountToggled,
-                    allAccountsToggled = actions.overviewAllAccountsToggled,
-                    accountOrderChanged = actions.accountOrderChanged,
-                ),
-            )
-        }
+        ReferenceAccountDrawer(
+            state,
+            ReferenceAccountDrawerActions(
+                close = { actions.accountDrawerChanged(false) },
+                monthChanged = actions.monthChanged,
+                accountToggled = actions.overviewAccountToggled,
+                allAccountsToggled = actions.overviewAllAccountsToggled,
+                accountOrderChanged = actions.accountOrderChanged,
+            ),
+            isVisible = state.isAccountDrawerOpen,
+        )
     }
 }
 

@@ -13,6 +13,8 @@ Before editing, establish the task's review base and identify existing task chan
 
 Use the TDD skill where possible, at pre-agreed seams. Run focused checks during implementation, following the repository's [execution loop](../../../docs/research/ai-ui-testing.md#execution-loop).
 
+Before running tests or a test suite, check how many Android emulators are available and ready. When multiple are ready, split independent test work across them and run the partitions in parallel using the repository's supported test runner; collect and inspect the results from every emulator used. If only one is ready, use it.
+
 Before final verification, use the code-review skill for independent standards and spec reviews in parallel. Supply the review base, ticket or user specification, parent spec when applicable, and complete task changes. Override its default committed-only diff: use `git diff <base>` for tracked changes and inspect task-related untracked files separately, excluding unrelated changes. Resolve valid findings and run affected focused checks. Review affected portions again if fixes materially change the reviewed behavior or design.
 
 After implementation and review fixes are finished, pass the full [ticket completion checklist](../../../docs/research/ai-ui-testing.md#ticket-completion) against the finished changes. Focused runs do not replace the final checklist. Reuse passing results that remain valid; committing or pushing alone does not require another run.
